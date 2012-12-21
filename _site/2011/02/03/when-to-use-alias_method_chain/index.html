@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>When to use alias_method_chain</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">When to use alias_method_chain</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Recently, I stumbled upon a fork of one of my projects in which someone made a really intelligent-sounding commit: &quot;Remove needless indirection of alias_method_chain.&quot; He used the term <em>indirection</em>, so I was duly impressed, and my curiosity was piqued: had I sinned against the programming gods and used an alias_method_chain when it wasn&#39;t needed? No, I hadn&#39;t. alias_method_chain is frequently abused in the Rails world, but it wouldn&#39;t exist if there wasn&#39;t a valid use case.</p>
+
+<h2 id="toc_0">A Quick History Lesson</h2>
+
+<p>The debate over the proper usage of alias_method_chain is nothing new. In fact, if you <a href="http://www.google.com/search?q=alias_method_chain">google the term</a>, you&#39;ll come up with plenty of articles around the subject. Perhaps the best one, and the one that I think most well-intentioned people out to eradicate a_m_c from their code are inspired by, is <a href="http://yehudakatz.com/2009/03/06/alias_method_chain-in-models/">this post from almost 2 years ago</a> by <a href="http://twitter.com/wycats">Yehuda Katz</a>, Rails core team member and one half of the superpowered coding entity known as <a href="https://github.com/carlhuda/">Carlhuda</a>. In this article, Yehuda explains that we shouldn&#39;t be abusing alias_method_chain when inheritance and super will do the same job more effectively.</p>
+
+<p>At this point, I think that a lot of people stop reading and promptly go about their code removing all calls to a_m_c, ignoring the interesting discussion about valid uses for the method in the <a href="http://yehudakatz.com/2009/03/06/alias_method_chain-in-models/#comments">comments</a>. For most of them, this ends up working out just fine.</p>
+
+<h2 id="toc_1">Method Resolution (it&#39;s all about ancestry)</h2>
+
+<p>There are some cases, however, where inheritance and super can&#39;t quite do the job, and they mainly revolve around cases where you don&#39;t have control of the class whose behavior you&#39;re trying to modify. This is frequently the case in Rails plugins, as you might imagine, as they frequently monkey-... I mean, <em>freedom-patch</em> Rails core classes, like ActiveRecord::Base. Then, things start to get a bit complicated. Whether or not you can get away with using super instead of alias_method_chain depends on where the method you&#39;re trying to modify was originally defined. Was it defined In the class itself, or in a module that was included into the class?</p>
+
+<p>Let&#39;s look at a simple example, a Person class, that includes a Greetings module:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">module Greetings
+  def hello
+    &quot;Hello&quot;
+  end
+end
+
+class Person
+  include Greetings
+end
+
+person = Person.new
+
+person.hello # =&gt; &quot;Hello&quot;
+</code></pre></div>
+<p>`</p>
+
+<p>So far, so good. Our Person can say hello. Now, let&#39;s say we&#39;d like to make our person be more neighborly:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">module Flanderizer
+  def hello
+    &quot;#{super}-diddly&quot;
+  end
+end
+
+# FOR FREEDOM!!!
+Person.send :include, Flanderizer
+
+flanders = Person.new
+
+flanders.hello # =&gt; &quot;Hello-diddly&quot;
+</code></pre></div>
+<p>`</p>
+
+<p>This also works as we would expect. We&#39;re able to call the previous implementation of our hello method and modify its output. But what if the situation were slightly different?</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">class Person
+  def hello
+    &quot;Hello&quot;
+  end
+end
+
+module Flanderizer
+  def hello
+    &quot;#{super}-diddly&quot;
+  end
+end
+
+# FOR FREEDOM!!!
+Person.send :include, Flanderizer
+
+flanders = Person.new
+
+flanders.hello # =&gt; &quot;Hello&quot;
+</code></pre></div>
+<p>`</p>
+
+<p>That wasn&#39;t very neighborly, at all. What happened? Well, in Ruby, much like a monarchy, it&#39;s all about ancestry.</p>
+
+<p>When you call a method on an object, if that object&#39;s class contains a matching method definition, the method resolution stops right there, and the object responds. Otherwise, the call continues up the object&#39;s ancestor chain.</p>
+
+<h2 id="toc_2">Creating the Family Tree</h2>
+
+<p>So, how does a class get a new ancestor?</p>
+
+<p>The first way is obvious -- inheritance. For instance, Person implicitly inherits from Object, so it gets all the methods defined on Objects automatically. If we had used class Person &lt; MyClass in our class definition, then we&#39;d have inherited the methods of the MyClass class, which itself would inherit from either Object or another superclass, and so on.</p>
+
+<p>The second way is less obvious. Including a module into a class inserts that module as the most immediate ancestor of the class.</p>
+
+<p>So, in the first case, our Person class included Greetings, then included Flanderizer, which gave us the following:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">flanders.class.ancestors # =&gt; [Person, Flanderizer, Greetings, Object, Kernel]
+</code></pre></div>
+<p>`</p>
+
+<p>Person didn&#39;t have a hello method defined, so up the ancestry chain the method call went, encountering the hello method defined in the module Flanderizer, which called super, capturing the return value from the hello defined in the next ancestor, the Greetings module.</p>
+
+<p>In the second example. we defined a hello method on the Person class. Our ancestry looked like...</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">flanders.class.ancestors # =&gt; [Person, Flanderizer, Object, Kernel]
+</code></pre></div>
+<p>`</p>
+
+<p>...but our flanderized hello was never called, because Person responded to it directly. And it&#39;s a good thing, too, as our call to super in Flanderizer would have been asking for the output of Object&#39;s hello method, which won&#39;t help us out much.</p>
+
+<h2 id="toc_3">Enter alias_method_chain</h2>
+
+<p>What&#39;s the solution? Well, we control the code in Person, Greetings, and Flanderizer, so the solution is to structure our code as it was in the first example, and use super. But let&#39;s assume for a moment that we don&#39;t control the source of the Person class. What if it&#39;s gone and done something silly like defining the hello method, but we still want to make it more neighborly, anyway? Well, given what we&#39;ve already discussed, the only route we can take to alter the behavior of a method already defined in the class is to:</p>
+
+<ol>
+<li><p>hop inside the offending class</p></li>
+<li><p>alias the original method to a new name</p></li>
+<li><p>make the original method name call our updated code</p></li>
+</ol>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">class Person
+  def hello
+    &quot;Hello&quot;
+  end
+end
+
+module Flanderizer
+  def self.included(base)
+    base.class_eval do
+      alias_method :hello_without_flanderizer, :hello
+      alias_method :hello, :hello_with_flanderizer
+    end
+  end
+
+  def hello_with_flanderizer
+    &quot;#{hello_without_flanderizer}-diddly&quot;
+  end
+end
+
+# FOR FREEDOM!!!
+Person.send :include, Flanderizer
+
+flanders = Person.new
+
+flanders.hello # =&gt; &quot;Hello-diddly&quot;
+
+flanders.class.ancestors # =&gt; [Person, Flanderizer, Object, Kernel]
+</code></pre></div>
+<p>`</p>
+
+<p>And <em>this is exactly what alias_method_chain encapsulates,</em> which is why it&#39;s just fine to use alias_method_chain in this case.</p>
+
+<p>I hope this helps to clear up any confusion. I know that there have been a ton of posts on this subject, but since I still see this mistake made frequently by those with the best intentions, I thought it might help to write &quot;just one more post on alias_method_chain&quot;.</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

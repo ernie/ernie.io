@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Valium 0.4.0 released, now with 100% more English</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Valium 0.4.0 released, now with 100% more English</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Just a quick update about Valium <a href="https://github.com/ernie/valium/tree/v0.4.0">0.4.0</a>. In <a href="https://github.com/ernie/valium/tree/v0.3.0">0.3.0</a>, I enabled support for extracting attribute values from associations (a la User.posts[:id]). That was awesome, but as it turns out, <a href="https://github.com/ernie/valium/issues/4">not too compatible with 3.0.x associations</a>.</p>
+
+<h2 id="toc_0">The solution</h2>
+
+<p>I figure this is going to be the tip of the iceberg in terms of potential gotchas, so before we get anywhere near to 1.0, I&#39;m pulling out the [] syntax, but adding a new alias: values_of. This is just to help code read better -- the functionality is exactly the same. So now, instead of:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text"># Don&#39;t do this. It won&#39;t work anymore. :(
+User.where(:name =&gt; &#39;ernie&#39;)[:id]
+User.where(:name =&gt; &#39;ernie&#39;)[:id, :email]
+</code></pre></div>
+<p>`</p>
+
+<p>You will write:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text"># Do this:
+User.where(:name =&gt; &#39;ernie&#39;).value_of :id
+User.where(:name =&gt; &#39;ernie&#39;).values_of :id, :email
+</code></pre></div>
+<p>`</p>
+
+<p>Sorry for the inconvenience. Of course, you&#39;re always free to alias these to whatever you want, in your own code. Just don&#39;t blame me if things randomly blow up.</p>
+
+<p>And Pratik, if you&#39;re reading this: Yes, you <a href="https://twitter.com/lifo/status/106485857481015297">told me so</a>.</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

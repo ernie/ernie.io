@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Accessing Instance Variables in Squeel (or, Fun with Bindings and instance_eval)</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Accessing Instance Variables in Squeel (or, Fun with Bindings and instance_eval)</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>In the spirit of the recent <a href="http://erniemiller.org/2012/05/30/sql-literals-in-squeel-or-overriding-backticks-in-ruby/">post</a> on the ` method, I thought I might write a little bit about another interesting bit in the Squeel DSL. Again, less for the benefit of the Squeel user, and more from the &quot;hey, this is a useful trick to have up your sleeve as a Ruby programmer&quot; angle. If a few less people ask me how to access instance variables or methods from a Squeel DSL block, that&#39;s just a bonus.</p>
+
+<h2 id="toc_0">The Problem</h2>
+
+<p>So, before we get started, a reminder: <strong>The Squeel DSL is instance_evaled.</strong> This means that throughout your DSL block, self an instance of Squeel::DSL, not whatever it was outside your block. Your instance variables and instance methods will not work like you think they might. That is, you might expect to be able to write something like this:</p>
+
+<p><strong>This does not work (so don&#39;t you go trying it)</strong></p>
+<div class="highlight"><pre><code class="text">class ArticlesController &lt; ApplicationController
+  def show
+    @article = Article.where{id == params[:id]}.first
+  end
+end
+</code></pre></div>
+<p>OK, you would probably just write Article.find(params[:id]), but let&#39;s pretend you wouldn&#39;t. Anyway, this example won&#39;t work (as you may have read somewhere recently, like, a few lines up). Outside your DSL block, params is an instance method available to your ArticlesController instance. Inside the DSL block, it hits method_missing, generating a Stub, and things go horribly wrong from there. You will end up with something like the following, in fact:</p>
+
+<p>ActiveRecord::StatementInvalid: SQLite3::SQLException: no such column: params.id: SELECT  &quot;articles&quot;.* FROM &quot;articles&quot;  WHERE &quot;articles&quot;.&quot;id&quot; = <a href="%22params%22.%22id%22"></a> LIMIT 1</p>
+
+<p>Yeah. Pretty messed up, right? Right. So, one workaround (as outlined in the <a href="https://github.com/ernie/squeel/wiki/Common-issues">wiki</a>) is to assign the values to a local variable. Those will still be available in an instance_evaled block. Not very practical. though. Squeel would really suck if there weren&#39;t some way to easily access your class&#39;s instance variables and methods. Thankfully, there is.</p>
+
+<h2 id="toc_1">my{hero}</h2>
+
+<p>The assignment above can be rewritten like this, and work as expected:</p>
+
+<p><strong>This works (so you can totally try it)</strong></p>
+<div class="highlight"><pre><code class="text">@article = Article.where{id == my{params[:id]}}.first
+</code></pre></div>
+<p>What&#39;s this my{} stuff all about? Well, it effectively breaks out of the Squeel DSL and back into the context that exists outside of the instance_eval, where things like params and @shaved_llama behave as expected.</p>
+
+<p>By the way, if you&#39;re here for the Squeel stuff, you can stop reading now. Thus endeth the lesson.</p>
+
+<p>Still here? Good. Moving on.</p>
+
+<h2 id="toc_2">That sounds like a pretty handy thing to know. How does that work?</h2>
+
+<p>Pretty much every class in Ruby (aside from 1.9&#39;s BasicObject) inherits the Kernel#binding method. This method allows you to do a really neat, and probably questionable, thing. It returns an object of class Binding. What&#39;s a binding? To quote the <a href="http://www.ruby-doc.org/core-1.9.3/Binding.html">docs</a>:</p>
+
+<blockquote>
+<p>Objects of class Binding encapsulate the execution context at some particular place in the code and retain this context for future use. The variables, methods, value of self, and possibly an iterator block that can be accessed in this context are all retained.</p>
+</blockquote>
+
+<p>This is seriously neat stuff. So, how do we actually execute code inside the my{} block against the previous context? Well, bindings are designed to be used with Kernel#eval (with the Binding as the second parameter), or by calling Binding#eval with the code to eval as a parameter. Unfortunately, both of these methods require a string of Ruby code, and won&#39;t accept a block, so we still have some work to do.</p>
+
+<h2 id="toc_3">How Squeel does it</h2>
+
+<p>So, in Squeel&#39;s case, when you write Article.where{[...]}, what happens behind the scenes is that your block is sent to Squeel::DSL.eval and the result of this block is sent to the default ActiveRecord where method. Here&#39;s a look at DSL.eval:</p>
+
+<p><strong>lib/squeel/dsl.rb</strong></p>
+<div class="highlight"><pre><code class="text">def self.eval(&amp;block;)
+  if block.arity &gt; 0
+    yield self.new(block.binding)
+  else
+    self.new(block.binding).instance_eval(&amp;block;)
+  end
+end
+</code></pre></div>
+<p>Ignore the first part -- that&#39;s for another instance method/variable workaround, <a href="https://github.com/ernie/squeel/wiki/Common-issues">covered in the wiki</a>, in which we avoid using instance_eval and instead yield the DSL instance. We&#39;re going to focus on the second one, which uses instance_eval. We pass the block&#39;s binding to the Squeel::DSL initializer, which makes use of Binding#eval to capture the caller:</p>
+
+<p><strong>lib/squeel/dsl.rb</strong></p>
+<div class="highlight"><pre><code class="text">def initialize(caller_binding)
+  @caller = caller_binding.eval &#39;self&#39;
+end
+</code></pre></div>
+<p>Since we can only eval a string, we eval &#39;self&#39; to get the object that originally called us. It almost feels like cheating. From that point, you can probably see where we&#39;re going with this. Here&#39;s the implementation of Squeel::DSL#my, complete with comments:</p>
+
+<p><strong>lib/squeel/dsl.rb</strong></p>
+<div class="highlight"><pre><code class="text"># If you really need to get at an instance variable or method inside
+# a DSL block, this method will let you do it. It passes a block back
+# to the DSL&#39;s caller for instance_eval.
+#
+# It&#39;s also pretty evil, so I hope you enjoy using it while I&#39;m burning in
+# programmer hell.
+#
+# @param &amp;block; A block to instance_eval against the DSL&#39;s caller.
+# @return The results of evaluating the block in the instance of the DSL&#39;s caller.
+def my(&amp;block;)
+  @caller.instance_eval &amp;block;
+end
+</code></pre></div>
+<p>With the object that originally called the DSL available, another instance_eval call flips self back to its previous value, giving the appearance of &quot;escaping&quot; the instance_eval, like magic.</p>
+
+<h2 id="toc_4">Why &quot;my&quot;?</h2>
+
+<p>I came to Ruby from Perl. In Perl, my is used to declare variables to be local within a given scope. I always liked Perl&#39;s &quot;my,&quot; as it is both concise and expressive: &quot;This is <em>my</em> variable. Don&#39;t even think about touching it!&quot;</p>
+
+<p>In Squeel, though my performs a different function, I find it similarly expressive: &quot;Give me <em>my</em> params and <em>my</em> @shaved_llama.&quot;</p>
+
+<p>I hope you&#39;ve found this post useful! If you&#39;d like to read more about bindings, you should really check out <a href="http://onestepback.org/index.cgi/Tech/Ruby/RubyBindings.rdoc">this post</a> by Jim Weirich. All the way back in 2003, Jim was already writing about these nifty tricks, proving that he is, indeed, the man.</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

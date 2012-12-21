@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>MetaSearch, MetaWhere, and Rails 3.0.3</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">MetaSearch, MetaWhere, and Rails 3.0.3</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Well, Rails 3.0.3 is out, and it includes all of that ARel 2.x goodness I was rambling about a few weeks ago. Anyway, I just wanted to make a quick post here because I haven&#39;t gotten around to updating docs with details on how to use all the new toys.</p>
+
+<h2 id="toc_0">MetaWhere</h2>
+
+<ul>
+<li><p>You can say :association.inner and :association.outer in your joins, to force a LEFT OUTER JOIN without resorting to includes.</p></li>
+<li><p>Having clauses allow MetaWhere conditions now.</p></li>
+<li><p>You can call SQL functions with :function_name.func() and (if symbols are enabled) :function_name[].</p></li>
+</ul>
+
+<p><strong>Extra credit:</strong>
+ If you&#39;re really adventurous, you can try the <a href="https://github.com/ernie/meta_where/tree/activerecord_values">experimental &quot;ActiveRecord values&quot; branch</a> out. Something that has bugged me for a while is that you can&#39;t say stuff like Post.joins(:comments).where(:comments =&gt; @comment), or Comment.where(:post =&gt; @post). With this branch, you can. Here are some samples from the tests:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">#belongs_to
+Developer.where(:company =&gt; Company.first)
+=&gt; SELECT &quot;developers&quot;.* FROM &quot;developers&quot; WHERE &quot;developers&quot;.&quot;company_id&quot; = 1
+
+# Polymorphic belongs_to
+Note.where(:notable =&gt; Developer.first).to_sql
+=&gt; SELECT &quot;notes&quot;.* FROM &quot;notes&quot; WHERE &quot;notes&quot;.&quot;notable_id&quot; = 1
+   AND &quot;notes&quot;.&quot;notable_type&quot; = &#39;Developer&#39;
+
+# Polymorphic has_many
+Developer.joins(:notes).where(:notes =&gt; Note.first).to_sql
+=&gt; SELECT &quot;developers&quot;.* FROM &quot;developers&quot;
+   INNER JOIN &quot;notes&quot; ON &quot;notes&quot;.&quot;notable_id&quot; = &quot;developers&quot;.&quot;id&quot;
+   AND &quot;notes&quot;.&quot;notable_type&quot; = &#39;Developer&#39;
+   WHERE &quot;notes&quot;.&quot;notable_id&quot; = 1 AND &quot;notes&quot;.&quot;notable_type&quot; = &#39;Developer&#39;
+
+# has_and_belongs_to_many
+Developer.joins(:projects).where(:projects =&gt; Project.first).to_sql
+=&gt; SELECT &quot;developers&quot;.* FROM &quot;developers&quot;
+   INNER JOIN &quot;developers_projects&quot;
+   ON &quot;developers_projects&quot;.&quot;developer_id&quot; = &quot;developers&quot;.&quot;id&quot;
+   INNER JOIN &quot;projects&quot;
+   ON &quot;projects&quot;.&quot;id&quot; = &quot;developers_projects&quot;.&quot;project_id&quot;
+   WHERE &quot;projects&quot;.&quot;id&quot; = 1
+</code></pre></div>
+<p>`</p>
+
+<p>You can also supply an array of ActiveRecord objects, as well. It even works with polymorphic belongs_to:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">dev1 = Developer.first
+dev2 = Developer.last
+project = Project.first
+company = Company.first
+Note.where(:notable =&gt; [dev1, dev2, project, company]).to_sql
+=&gt; SELECT &quot;notes&quot;.* FROM &quot;notes&quot;
+   WHERE ((((&quot;notes&quot;.&quot;notable_id&quot; IN (1, 8) AND &quot;notes&quot;.&quot;notable_type&quot; = &#39;Developer&#39;)
+   OR (&quot;notes&quot;.&quot;notable_id&quot; = 1 AND &quot;notes&quot;.&quot;notable_type&quot; = &#39;FixedBidProject&#39;))
+   OR (&quot;notes&quot;.&quot;notable_id&quot; = 1 AND &quot;notes&quot;.&quot;notable_type&quot; = &#39;Company&#39;)))
+</code></pre></div>
+<p>`</p>
+
+<h2 id="toc_1">MetaSearch</h2>
+
+<ul>
+<li><p>You can override the key for search parameters that sort_link will use -- just pass the :search_key option at the end of your call to Model.search</p></li>
+<li><p>You can define your own custom sort scopes. Define scopes named &quot;sort_by__asc&quot; and &quot;sort_by__desc&quot; and sort_link @search, :name will work as you might expect.</p></li>
+<li><p>Localization. First, for sort_link, it will localize the attribute names in the links it creates. More importantly, you can define your own localizations for form labels using the i18n key under meta_search.attributes, similarly to activerecord.attributes (under the model name). If one doesn&#39;t exist here, MetaSearch will look under meta_search.predicates.predicate_name -- the latter will localize the predicate name and use the AR localization for the attribute, if available. See lib/meta_search/locale/en.yml for an example. A big thanks to Marc-Antoine Duhaime for his donation in support of this functionality.</p></li>
+</ul>
+
+<p>That&#39;s about it! I&#39;m excited about the updates, and I hope you find them useful!</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

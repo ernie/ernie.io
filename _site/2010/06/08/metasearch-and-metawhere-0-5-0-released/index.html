@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>MetaSearch and MetaWhere 0.5.0 released!</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">MetaSearch and MetaWhere 0.5.0 released!</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>With the <a href="http://weblog.rubyonrails.org/2010/6/8/rails-3-0-beta-4-now-rc-in-days">release</a> of Rails 3.0.0.beta4 and Arel 0.4.0, all of the pieces have come together in gem form to allow a new gem release of both <a href="http://erniemiller.org/projects/metasearch/">MetaSearch</a> and <a href="http://erniemiller.org/projects/metawhere/">MetaWhere</a>.</p>
+
+<p>I&#39;m really excited about these releases, as they&#39;ve been a long time coming. The last MetaSearch gem release was way back in March, while the last MetaWhere gem was released in April -- this felt like an eternity in the fast-moving edge Rails world. :) I hope you enjoy the new release, and thanks in advance for <a href="http://metautonomous.lighthouseapp.com/">submitting any bugs</a> you find!</p>
+
+<p>Now, on to what&#39;s new since the last gem releases...</p>
+
+<h2 id="toc_0">MetaSearch 0.5.0</h2>
+
+<p>Changes since 0.3.0 (released March 16th, 2010):</p>
+
+<ul>
+<li><p>Refactoring to make use of Arel predicates in query creation</p></li>
+<li><p>Addition of validators -- customizable code blocks to determine whether a supplied value is sufficient to use as a search term</p></li>
+<li><p>Improvements to check_boxes and collection_check_boxes to make them easier to style</p></li>
+<li><p>Attribute and association exclusion syntax has been updated, and a whitelist version has been added as well (attr_searchable/attr_unsearchable and assoc_searchable/assoc_unsearchable)</p></li>
+<li><p>Support for custom search methods -- any class method which returns a relation can be used. This, of course, includes scopes</p></li>
+<li><p>sort_link helper added. Supply a MetaSearch::Builder instance and the name of the attribute to sort on to generate sort links (similar to Searchlogic in Rails 2.3). This works across associations as well.</p></li>
+<li><p>Multi-level association support. Can go up to 5 levels deep, including the search base.</p></li>
+<li><p>Searches can be built against a relation with pre-existing where conditions to search across a narrowed scope</p></li>
+</ul>
+
+<h2 id="toc_1">MetaWhere 0.5.0</h2>
+
+<p>Changes since 0.3.3 (released April 30th, 2010):</p>
+
+<ul>
+<li><p>Smarter order clauses: Company.joins(:developers).order(:developers =&gt; :salary.desc)</p></li>
+<li><p>Operator overloads on symbols are now opt-in, via MetaWhere.operator_overload!</p></li>
+<li><p>Multiple self-referencing joins are supported</p></li>
+<li><p>Relations scope new records properly when equality conditions exist (same as stock AR but supporting all equality predicate syntax)</p></li>
+<li><p>Support for merging relations with a different base</p></li>
+</ul>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

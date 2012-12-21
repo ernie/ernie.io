@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Prevent GoogleBot Overload with Default Nofollow</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Prevent GoogleBot Overload with Default Nofollow</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Here&#39;s a quick tip to exert greater control over which parts of your site a search engine should crawl: modify your link_to helper to make links rel=&quot;nofollow&quot; by default. It&#39;s easy:</p>
+
+<h2 id="toc_0">The Code</h2>
+
+<p>Just add this to your app&#39;s application_helper:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  def link_to(*args, &amp;block;)
+    unless block_given?
+      html_options = args[2] || {}
+
+      unless html_options.delete(:follow)
+        if html_options[:rel]
+          html_options[:rel] += &#39; nofollow&#39;
+        else
+          html_options[:rel] = &#39;nofollow&#39;
+        end
+      end
+
+      args[2] = html_options
+    end
+
+    super(*args)
+  end
+</code></pre></div>
+<p>`</p>
+
+<p>Use WillPaginate? You may also want to add the following (adapted from <a href="http://stackoverflow.com/questions/4592489/adding-rel-nofollow-to-will-paginate-links-in-rails">this StackOverflow post</a>):</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  def will_paginate(*args)
+    options = args.extract_options!
+    options[:renderer] = PaginationNoFollow unless options[:renderer] || options.delete(:follow)
+    super(args.first, options)
+  end
+</code></pre></div>
+<p>`</p>
+
+<p>Set PaginationNoFollow up with an initializer:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">require &#39;will_paginate/view_helpers/link_renderer&#39;
+
+class PaginationNoFollow &lt; WillPaginate::ViewHelpers::LinkRenderer
+  def rel_value(page)
+    case page
+    when @collection.previous_page; &#39;prev nofollow&#39; + (page == 1 ? &#39; start nofollow&#39; : &#39;&#39;)
+    when @collection.next_page; &#39;next nofollow&#39;
+    when 1; &#39;start nofollow&#39;
+    else
+      &#39;nofollow&#39;
+    end
+  end
+end
+</code></pre></div>
+<p>`</p>
+
+<p>Now, all of your app&#39;s links will default to rel=&quot;nofollow&quot;, but obviously you will want <em>some</em> of your links to be crawled. Just add :follow =&gt; true to the options hash of either link_to or will_paginate to opt-in specific links for search engine crawling.</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Recursive Hash#fetch</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Recursive Hash#fetch</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Recently, I found myself wishing for a recursive version of Hash#fetch that would get all values from a nested hash structure. I looked around for a while, and couldn&#39;t find one, so I made a little mixin called Hash#fetch_all. It returns an array containing all values matching a given key from any level within such a structure. It definitely still feels like it could be improved on, but it works.</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">class Hash
+  def fetch_all(key)
+    results = []
+    hashfinder = lambda {|h|
+      arrayfinder = lambda {|a|
+        a.each do |v|
+          hashfinder[v] if v.is_a?(Hash)
+          arrayfinder[v] if v.is_a?(Array)
+        end
+      }
+      if h.has_key?(key)
+        results &lt;&lt; h.fetch(key)
+      end
+      h.values.each do |v|
+        hashfinder[v] if v.is_a?(Hash)
+        arrayfinder[v] if v.is_a?(Array)
+      end
+    }
+    hashfinder.call(self)
+    results
+  end
+end
+</code></pre></div>
+<p>`</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

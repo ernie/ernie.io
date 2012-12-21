@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>MetaWhere 0.5.2 - Debug your SQL</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">MetaWhere 0.5.2 - Debug your SQL</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>I just pushed version 0.5.2 of MetaWhere after some <a href="http://groups.google.com/group/rubyonrails-core/browse_thread/thread/cd51596294dbd897">discussion on the Rails core mailing list</a>, adding the debug_sql method. What&#39;s the difference between debug_sql and to_sql, you ask?</p>
+
+<p>While the to_sql method is a handy way to show your query, but <a href="http://erniemiller.org/2010/05/11/activerecord-relation-vs-arel/#to_sql">as I&#39;ve written about before</a>, it has its shortcomings. When your query is going to eager load some records and has conditions referencing the eager loaded tables, ActiveRecord changes its generated query, but to_sql is none the wiser. Enter debug_sql:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">ruby-1.9.2-head &gt; Article.includes(:comments).where(:comments =&gt; {:body =&gt; &#39;hey&#39;}).to_sql
+ =&gt; SELECT &quot;articles&quot;.* FROM &quot;articles&quot; WHERE (&quot;comments&quot;.&quot;body&quot; = &#39;hey&#39;)
+#
+# LIES!!!
+#
+ruby-1.9.2-head &gt; Article.includes(:comments).where(:comments =&gt; {:body =&gt; &#39;hey&#39;}).debug_sql
+ =&gt; SELECT &quot;articles&quot;.&quot;id&quot; AS t0_r0, &quot;articles&quot;.&quot;title&quot; AS t0_r1,
+           &quot;articles&quot;.&quot;body&quot; AS t0_r2, &quot;articles&quot;.&quot;created_at&quot; AS t0_r3,
+           &quot;articles&quot;.&quot;updated_at&quot; AS t0_r4, &quot;articles&quot;.&quot;lookup_id&quot; AS t0_r5,
+           &quot;comments&quot;.&quot;id&quot; AS t1_r0, &quot;comments&quot;.&quot;article_id&quot; AS t1_r1,
+           &quot;comments&quot;.&quot;body&quot; AS t1_r2, &quot;comments&quot;.&quot;created_at&quot; AS t1_r3,
+           &quot;comments&quot;.&quot;updated_at&quot; AS t1_r4
+    FROM   &quot;articles&quot; LEFT OUTER JOIN &quot;comments&quot;
+           ON &quot;comments&quot;.&quot;article_id&quot; = &quot;articles&quot;.&quot;id&quot;
+    WHERE  (&quot;comments&quot;.&quot;body&quot; = &#39;hey&#39;)
+# The (ugly) truth!
+</code></pre></div>
+<p>`</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

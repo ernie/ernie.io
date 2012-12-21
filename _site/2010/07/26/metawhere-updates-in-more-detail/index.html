@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>MetaWhere updates, in more detail</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">MetaWhere updates, in more detail</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>With <a href="http://weblog.rubyonrails.org/2010/7/26/rails-3-0-release-candidate">Rails 3.0 RC released</a>, I decided I&#39;d better step up the pace on the <a href="http://erniemiller.org/2010/06/30/scoping-searches-with-metasearch/">promise</a> I made to cover recent updates to MetaWhere and MetaSearch in more detail prior to Rails 3 final. Tonight, I&#39;d like to spend some time on detailing the changes to MetaWhere since 0.3.3.</p>
+
+<h2 id="toc_0">Smarter Order Clauses</h2>
+
+<p>This one is pretty simple. ActiveRecord 3.0 query syntax normally dictates that you supply a valid SQL string to the order method, like so:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">Article.joins(:comments).order(&#39;comments.created_at desc&#39;)
+=&gt; &quot;SELECT &quot;articles&quot;.* FROM &quot;articles&quot;
+   INNER JOIN &quot;comments&quot; ON &quot;comments&quot;.&quot;article_id&quot; = &quot;articles&quot;.&quot;id&quot;
+   ORDER BY comments.created_at desc&quot; 
+</code></pre></div>
+<p>`</p>
+
+<p>With MetaWhere, you can supply your order clauses in Ruby, instead of SQL. Since you&#39;re supplying hashes, the same inference about table names is in effect here as in your where clauses, meaning that multiple joins of the same table will reference the proper table alias automatically, and (of course) you can use autojoin.</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">Article.order(:comments =&gt; :created_at.desc).autojoin.to_sql
+=&gt; &quot;SELECT &quot;articles&quot;.* FROM &quot;articles&quot;
+   INNER JOIN &quot;comments&quot; ON &quot;comments&quot;.&quot;article_id&quot; = &quot;articles&quot;.&quot;id&quot;
+   ORDER BY &quot;comments&quot;.&quot;created_at&quot; DESC&quot; 
+</code></pre></div>
+<p>`</p>
+
+<p>Speaking of table aliasing...</p>
+
+<h2 id="toc_1">Multiple Self-referencing Join Support</h2>
+
+<p>Let&#39;s say you have a model called Person. A person belongs_to a parent and has_many children, both of which are also instances of Person (unless biology has changed significantly since when I learned it). Now, you want to search your people for people whose grandchildren are named &quot;Jacob&quot; (this is yanked straight from the MetaWhere test suite by the way):</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">Person.where(:children =&gt; {:children =&gt; {:name =&gt; &#39;Jacob&#39;}}).autojoin
+=&gt; &quot;SELECT &quot;people&quot;.* FROM &quot;people&quot;
+   INNER JOIN &quot;people&quot; &quot;children_people&quot;
+     ON &quot;children_people&quot;.&quot;parent_id&quot; = &quot;people&quot;.&quot;id&quot;
+   INNER JOIN &quot;people&quot; &quot;children_people_2&quot;
+     ON &quot;children_people_2&quot;.&quot;parent_id&quot; = &quot;children_people&quot;.&quot;id&quot;
+   WHERE (&quot;children_people_2&quot;.&quot;name&quot; = &#39;Jacob&#39;)&quot;
+</code></pre></div>
+<p>`</p>
+
+<p>As you can see, MetaWhere takes care of figuring out which table alias you want your condition to apply to. This works in both directions, so, for example, assuming a Person belongs_to both a father and mother, this will let you get a person whose father is named Abraham and mother is named Sarah:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">Person.where(
+  :father =&gt; {:name =&gt; &#39;Abraham&#39;},
+  :mother =&gt; {:name =&gt; &#39;Sarah&#39;}
+)
+</code></pre></div>
+<p>`</p>
+
+<p>Very readable.</p>
+
+<h2 id="toc_2">Opt-in Operators</h2>
+
+<p>Overriding operators is a very polarizing thing. Some people get really bent out of shape over it, claiming it&#39;s a surefire way to earn yourself a one-way ticket to coder hell. Personally, I think that if the overrides suit your problem domain, then go for it. Still, I can respect the concern that an override on Symbol operators stands a good chance of conflicting with someone else&#39;s code, so they are off by default in MetaWhere. If you want to use operators in your conditions (such as :created_at &gt;= 1.week.ago instead of :created_at.gteq =&gt; 1.week.ago you will need to add <strong>MetaWhere.operator_overload!</strong> to an initializer in your application.</p>
+
+<p>That&#39;s it for now! I hope you&#39;re enjoying Rails 3 as much as I am, and I hope that MetaWhere proves to be a useful tool in your Rails 3 development!</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

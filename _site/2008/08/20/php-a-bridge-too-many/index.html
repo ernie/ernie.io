@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>PHP: A Bridge Too Many?</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">PHP: A Bridge Too Many?</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Development language preferences are funny things. I&#39;m well aware of the benefits that come from being familiar with many languages, not least of which is the perspective needed to discern the right tool for each job. As they say, when the only tool you have is a hammer, everything looks like a nail. I&#39;ve had exposure (in varying degrees) to a fair number of programming languages in my time: BASIC, Pascal, Ada, C, Bourne Shell, Perl, Python, PHP, Java, Javascript, VB, and Ruby among them, so I feel as though I do have some general ideas about the kinds of features I look for in a language.</p>
+
+<p>All that being said, there are some tools that I can&#39;t help but wonder about. PHP is one of them.</p>
+
+<h2 id="toc_0">Hold it right there.</h2>
+
+<p>I am aware of the irony in what I&#39;m saying, because the very software that powers this weblog is written in PHP, and it&#39;s a fine piece of software, indeed. So let me be clear:</p>
+
+<ul>
+<li><p>I&#39;m not saying great PHP software isn&#39;t written every day.</p></li>
+<li><p>I&#39;m not saying PHP doesn&#39;t drive some of the most awesome sites on the web.</p></li>
+<li><p>Most importantly, I&#39;m not saying that PHP developers are bad developers.</p></li>
+</ul>
+
+<p>If you had already run to the shed in your backyard to grab your pitchforks and torches, please return them to their proper resting place.</p>
+
+<p>What I <em>am</em> saying is that for me, what constitutes a &quot;good&quot; programming language has nothing to do with how many companies are using it, nor how many great applications are written in it. Sure, those are awesome reasons to check out a language, because usually, where there&#39;s smoke, there&#39;s fire. That&#39;s led me to look at PHP again and again in the past 10 years or so, almost every time I read an article about how &quot;mature&quot; PHP has become. But I keep walking away wondering what all the fuss is about.</p>
+
+<h2 id="toc_1">Pittsburgh: Hypertext Preprocessor?</h2>
+
+<p>Quick aside: I lived nearly 25 years near Pittsburgh, Pennsylvania before I moved to Louisville. Pittsburgh is an awesome city. Great skyline, lots to do, and wonderful people. No matter how long I live elsewhere, it&#39;ll always feel like my hometown.</p>
+
+<p>But it has bridges.
+<em>Lots</em> of bridges.
+<strong>446 bridges</strong>, to be exact.
+<strong><em>More bridges than Venice, Italy.</em></strong></p>
+
+<p>I used to joke that it was like we built a small town at the center of three rivers when rivers were a primary means of transporting goods, then were taken completely by surprise when it grew. Bridges just kept popping up everywhere, and you can&#39;t help but think that if someone − <em>anyone</em> − would have just taken a step back and looked at the big picture (you know, somewhere around bridge #250?) that there would be a lot fewer bridges, and people would still get around just fine.</p>
+
+<p>I only mention this because that&#39;s kind of how I think of PHP. A great community, with a ton of nice people who have nothing but the best of intentions. Yet, when I compare PHP to something like Perl or Ruby, I always come away feeling like PHP just kept building new bridges as it grew, without taking a step back and looking at the big picture.</p>
+
+<h2 id="toc_2">Madness? This... is... the global namespace!!</h2>
+
+<p>Consider this: A typical PHP installation today has over 3,000 functions in its global namespace, and there isn&#39;t even a clear naming convention to be found among them. Have a look at <a href="http://www.php.net/quickref.php">the &quot;Quick Reference&quot;</a>. Now, poking through the <a href="http://www.php.net/manual/en/ref.strings.php">list of string functions</a>, here are a few examples of what I&#39;m talking about:</p>
+
+<ul>
+<li><p>addslashes - Quote string with slashes</p></li>
+<li><p>addcslashes - Quote string with slashes in a C style</p></li>
+<li><p>stripslashes - Un-quotes a quoted string</p></li>
+<li><p>stripcslashes - Un-quote string quoted with addcslashes</p></li>
+<li><p>stripos - Find position of first occurrence of a case-insensitive string</p></li>
+<li><p>strpos - Find position of first occurrence of a string</p></li>
+<li><p>strripos - Find position of last occurrence of a case-insensitive string in a string</p></li>
+<li><p>strrpos - Find position of last occurrence of a char in a string</p></li>
+<li><p>parse_str - Parses the string into variables</p></li>
+<li><p>strtok - Tokenize string</p></li>
+<li><p>str_split - Convert a string to an array</p></li>
+<li><p>similar_text - Calculate the similarity between two strings</p></li>
+</ul>
+
+<p>You get the idea. A global namespace with over 3,000 functions would be bad enough if the function names were chosen with some predictable pattern, but <em>I dare you</em> to find a method to the madness here. When I compare this the the simple elegance in Ruby, Python, or Perl (yes, Perl!) I&#39;m just baffled by the design decisions (if they can be called that) made by the PHP team.</p>
+
+<h2 id="toc_3">Let&#39;s burn some bridges.</h2>
+
+<p>It&#39;s really frustrating to me as a developer, because PHP is one of those languages which I truly feel does try to address a problem space I work in regularly. It just feels so clunky that I can&#39;t make myself love it the way I do other languages. I can&#39;t imagine that I&#39;m the only one who feels this way, even including those in the PHP community.</p>
+
+<p>At what point will the community stand up and collectively make the call to stop building new bridges before they&#39;re sure that they&#39;re building in the right spot? Maybe even take a step back decide there are some bridges that deserve to be burned, as well?</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

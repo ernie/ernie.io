@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Parsing the WoW Armory with Rails</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Parsing the WoW Armory with Rails</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>So, in the not-too-distant future, I&#39;m going to need to tie this app I just deployed into a third-party API that exposes data via XML. In the interest of familiarizing myself with working with XML output from non-ActiveResource sources in Rails, I decided to use a publicly-accessible resource many of you may be familiar with: <a href="http://www.wowarmory.com">The World of Warcraft Armory</a>. Since my actual source API isn&#39;t available yet, seems as good a choice as any. Plus, given the notorious unreliability of the armory, it also gave me a good chance to see how exception handling needs to be set up.</p>
+
+<p>We want to be able to make a call like this:
+`</p>
+<div class="highlight"><pre><code class="text">my_character = Character.new(:realm =&gt; &quot;Realm Name&quot;,
+                             :name =&gt; &quot;Charname&quot;,
+                             :armory_server =&gt; &quot;us&quot;)
+</code></pre></div>
+<p>` and then have any number of methods for getting at this data in different ways. Let&#39;s first have a look at the model.</p>
+
+<p><strong>app/models/character.rb:</strong>
+`</p>
+<div class="highlight"><pre><code class="text">require &#39;net/http&#39;
+
+class Character
+  TAB_URLS = [&quot;/character-sheet.xml&quot;, &quot;/character-reputation.xml&quot;,
+              &quot;/character-skills.xml&quot;, &quot;/character-talents.xml&quot;,
+              &quot;/character-arenateams.xml&quot;]
+  ARMORY_SERVERS = { &quot;us&quot; =&gt; &quot;www.wowarmory.com&quot;,
+                     &quot;eu&quot; =&gt; &quot;eu.wowarmory.com&quot; }
+  attr_reader :rawdata
+
+  def initialize(options)
+    return nil unless options.has_key?(:realm) and options.has_key?(:name)
+    options[:armory_server] ||= &quot;us&quot;
+    @rawdata = Hash.new
+    http = Net::HTTP.new(ARMORY_SERVERS[options[:armory_server]])
+    http.open_timeout = 5
+    http.read_timeout = 5
+    realm = URI.escape(options[:realm])
+    name = URI.escape(options[:name])
+    TAB_URLS.each do |url|
+      result = http.get(&quot;#{url}?r=#{realm}&amp;n;=#{name}&quot;,
+                        &quot;User-Agent&quot; =&gt; &quot;Mozilla/5.0 Gecko/20070219 Firefox/2.0.0.2&quot;)
+      @rawdata.merge! Hash.from_xml(result.body)[&#39;page&#39;][&#39;characterInfo&#39;]
+    end
+
+  rescue Timeout::Error
+    @rawdata[&quot;errCode&quot;] = &quot;connectionTimeout&quot;
+
+  rescue =&gt; e
+    @rawdata[&quot;errCode&quot;] = &quot;armoryError: #{e.message}&quot;
+
+  ensure @rawdata.freeze
+  end
+end
+</code></pre></div>
+<p>`
+For brevity&#39;s sake, only the initialize method has been implemented, with one reader method to get at the collected data, which gets stored in an instance variable, @rawdata. It&#39;s pretty trivial to add additional readers from here, and any other methods you might want to to in order to get at different parts of the data. Anyway, here&#39;s the breakdown:</p>
+
+<ul>
+<li><p>The armory only exposes certain parts of a character&#39;s data depending on the &quot;tab&quot; we&#39;re accessing, so we go ahead and preload them all, merging them into one, by iterating through the TAB_URLS array.</p></li>
+<li><p>We set up a reasonable timeout for HTTP sessions, so that we don&#39;t end up with ridiculously long queries during the inevitable armory downtime.</p></li>
+<li><p>We make sure to use URI.escape to ensure that server names like &quot;Argent Dawn&quot; get handled properly, along with all those funky accented characters that europeans and people on US servers who think they&#39;re extra clever (tip: they&#39;re not) use.</p></li>
+<li><p>The armory is sometimes too smart for its own good. If you don&#39;t specify a User-Agent that it knows can interpret styled XML, it won&#39;t send results in XML format. We&#39;re spoofing Firefox 2, to make sure we get XML output.</p></li>
+<li><p>Getting this data into a hash is really easy, thanks to the Hash.from_xml mixin provided by Rails. We pull from a couple levels deep in the data structure because &quot;page&quot; and &quot;characterInfo&quot; are common to all of the results, to strip those out of our merged hash.</p></li>
+<li><p><strong>IMPORTANT:</strong> If we don&#39;t specifically rescue Timeout::Error, an HTTP timeout will <strong>kill</strong> our process, booting us to a command prompt even if testing from an irb session, because Timeout::Error is an Interrupt, not a StandardError, which a normal rescue will catch.</p></li>
+<li><p>Since the armory stores error codes (such as noCharacter, for when the character doesn&#39;t exist) in a standard location in the data structure already, we&#39;re opting to store our errors there in the event that we rescue one. Yes, this would overwrite the armory-generated error message, but in the event that we have errors thrown in our code, I&#39;d rather see those anyway.</p></li>
+</ul>
+
+<p>It&#39;s that easy! We can now do something like the call above, and once our code pulls down the character data, we can do stuff like:
+`</p>
+<div class="highlight"><pre><code class="text">&gt;&gt; my_character.rawdata[&quot;character&quot;][&quot;name&quot;]
+=&gt; &quot;Character&quot;
+&gt;&gt; my_character.rawdata[&quot;character&quot;][&quot;level&quot;]
+=&gt; &quot;70&quot;
+&gt;&gt; my_character.rawdata[&quot;character&quot;][&quot;race&quot;]
+=&gt; &quot;Orc&quot;
+&gt;&gt; my_character.rawdata[&quot;character&quot;][&quot;gender&quot;]
+=&gt; &quot;Male&quot;
+&gt;&gt; my_character.rawdata[&quot;characterTab&quot;][&quot;pvp&quot;]
+=&gt; {&quot;lifetimehonorablekills&quot;=&gt;{&quot;value&quot;=&gt;&quot;19662&quot;},
+   &quot;arenacurrency&quot;=&gt;{&quot;value&quot;=&gt;&quot;2066&quot;}}
+&gt;&gt; my_character.rawdata[&quot;skillTab&quot;][&quot;skillCategory&quot;][0]
+=&gt; {&quot;name&quot;=&gt;&quot;Professions&quot;, &quot;skill&quot;=&gt;[
+   {&quot;name&quot;=&gt;&quot;Enchanting&quot;, &quot;max&quot;=&gt;&quot;375&quot;, &quot;value&quot;=&gt;&quot;363&quot;, &quot;key&quot;=&gt;&quot;enchanting&quot;},
+   {&quot;name&quot;=&gt;&quot;Tailoring&quot;, &quot;max&quot;=&gt;&quot;375&quot;, &quot;value&quot;=&gt;&quot;375&quot;, &quot;key&quot;=&gt;&quot;tailoring&quot;}
+   ], &quot;key&quot;=&gt;&quot;professions&quot;}
+</code></pre></div>
+<p>`
+You get the idea. Anyway, from here, the sky&#39;s the limit. :)</p>
+
+<p>Hope this helps someone out there!</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

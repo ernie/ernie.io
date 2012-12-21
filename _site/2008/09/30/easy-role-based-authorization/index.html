@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Easy Role-Based Authorization in Rails</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Easy Role-Based Authorization in Rails</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Once user authentication has been added to your Rails app, authorization isn&#39;t far behind. In fact, very basic authorization functionality exists the moment you implement user authentication. At that point, users who are logged in will have authorization to access areas of your application that others do not. The next common step is to add a boolean attribute to the User model to track whether a user is a &quot;normal&quot; user or someone who should have access to administer the application as well, yielding a convenient syntax like @user.admin?.</p>
+
+<p>Adding an attribute to track a user&#39;s administrator status may well be enough for a simple application, but at some point you will want something more flexible. After all, you don&#39;t want to go adding a new column to your user table for every single possible authorization level, do you? Here&#39;s one very easy way to handle things.</p>
+
+<h2 id="toc_0">A good role model</h2>
+
+<p>So our user might be an admin. But perhaps he is just a plain old user, or a deactivated user, or a superhero, or... You get the idea. We want to be able to add new &quot;roles&quot; as the need for them arises, so we will generate a Role model with a few basic attributes:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">script/generate model Role name:string description:string
+</code></pre></div>
+<p>`</p>
+
+<p>Once we&#39;ve added a role_id column to the user table and told Rails that User belongs_to :role, we&#39;ll now be able to do something like @user.role.name == &#39;admin&#39;. Well, that&#39;s functional, but really ugly. It&#39;d be a lot better if we could say something like @user.is_an_admin?. That&#39;s not too tricky at all.</p>
+
+<h2 id="toc_1">Our old friend method_missing</h2>
+
+<p>Since we have no idea what kind of roles we may eventually be adding to the database, it doesn&#39;t make sense to code a special method for each and every one. Let&#39;s use method_missing instead.</p>
+
+<p><strong>app/models/user.rb:</strong>
+`</p>
+<div class="highlight"><pre><code class="text">  def method_missing(method_id, *args)
+    if match = matches_dynamic_role_check?(method_id)
+      tokenize_roles(match.captures.first).each do |check|
+        return true if role.name.downcase == check
+      end
+      return false
+    else
+      super
+    end
+  end
+
+  private
+
+  def matches_dynamic_role_check?(method_id)
+    /^is_an?_([a-zA-Z]\w*)\?$/.match(method_id.to_s)
+  end
+
+  def tokenize_roles(string_to_split)
+    string_to_split.split(/_or_/)
+  end
+</code></pre></div>
+<p>`
+A quick regular expression check of the method called lets us capture the last part of any method starting with is_a_ or is_an_ and a quick split on &quot;_or_&quot; lets us do something like @user.is_an_admin_or_superhero?. Pretty slick, and very simple!</p>
+
+<h2 id="toc_2">But wait, there&#39;s more!</h2>
+
+<p>So, that&#39;s kind of nice. But of course, as your app grows, it&#39;s likely that you&#39;ll want to expose certain functionality to users with a bunch of different roles. For instance, users who are disabled shouldn&#39;t be allowed to log in at all, but everyone else should, and you don&#39;t want to go around writing code like this:
+`</p>
+<div class="highlight"><pre><code class="text">def login
+  if @user.is_a_user_or_admin_or_superhero_or_demigod_or_chuck_norris?
+    # log in
+  else
+    # do something else
+  end
+end
+</code></pre></div>
+<p>`
+&quot;No problem,&quot; you say. &quot;I&#39;ll just use method_missing to handle is_not_a_whatever?!&quot; That, my friend, is a slippery slope. There is a better way.</p>
+
+<h2 id="toc_3">Permission to come aboard</h2>
+
+<p>So we have certain roles, and they have permission to do certain things, which sometimes overlap, but not always. Why not create a Permission model, then create an association between roles and permissions? Let&#39;s do that.</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">script/generate model Permission name:string description:string
+script/generate migration CreatePermissionsRoles
+</code></pre></div>
+<p>`</p>
+
+<p>Then, in the migration:
+`</p>
+<div class="highlight"><pre><code class="text">  def self.up
+    create_table :permissions_roles, :id =&gt; false do |t|
+      t.integer :permission_id
+      t.integer :role_id
+    end
+  end
+</code></pre></div>
+<p>`</p>
+
+<p>And in the models:
+`</p>
+<div class="highlight"><pre><code class="text">class Role &lt; ActiveRecord::Base
+  has_and_belongs_to_many :permissions
+end
+
+class Permission &lt; ActiveRecord::Base
+  has_and_belongs_to_many :roles
+end
+</code></pre></div>
+<p>`</p>
+
+<p>So now we can get to whatever permissions we have assigned to the role of the user by doing something like @user.role.permissions and do a find_by_name, or whatever our hearts desire. I think you see where we&#39;re going from here.</p>
+
+<p>First, while it&#39;s entirely accurate to say that the user&#39;s role has certain permissions, isn&#39;t it also accurate to say that the user himself has those permissions? Let&#39;s add a little bit of syntactical sugar by using delegate:</p>
+
+<p><strong>app/models/user.rb:</strong>
+`</p>
+<div class="highlight"><pre><code class="text">class User &lt; ActiveRecord::Base
+  belongs_to :role
+  delegate :permissions, :to =&gt; :role
+  # ...
+end
+</code></pre></div>
+<p>`</p>
+
+<p>Now we can say @user.permissions, which is a bit more readable. Now, let&#39;s modify our dynamic role check to handle permissions as well:
+`</p>
+<div class="highlight"><pre><code class="text">  def method_missing(method_id, *args)
+    if match = matches_dynamic_role_check?(method_id)
+      tokenize_roles(match.captures.first).each do |check|
+        return true if role.name.downcase == check
+      end
+      return false
+    elsif match = matches_dynamic_perm_check?(method_id)
+      return true if permissions.find_by_name(match.captures.first)
+    else
+      super
+    end
+  end
+
+  private
+
+  # previous methods omitted
+  def matches_dynamic_perm_check?(method_id)
+    /^can_([a-zA-Z]\w*)\?$/.match(method_id.to_s)
+  end
+</code></pre></div>
+<p>`</p>
+
+<p>Done! Now, we can ask our user objects to tell us what they can do, such as @user.can_login?, @user.can_administer_users?, or, in the case of our superhero role, maybe we&#39;ll clean up our view a little bit:
+`</p>
+<div class="highlight"><pre><code class="text">&lt;%= link_to_if(@user.can_fly?, &#39;Fly!&#39;,
+               {:controller =&gt; &#39;users&#39;, :action =&gt; &#39;fly&#39; }) %&gt;
+</code></pre></div>
+<p>`</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

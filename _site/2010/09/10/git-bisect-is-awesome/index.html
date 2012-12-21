@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Git Bisect is Awesome</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Git Bisect is Awesome</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>As the sole developer on most of the projects I use git with, I generally know who breaks my code: me. However, when attempting to maintain <a href="http://erniemiller.org/projects/">Rails plugins</a> that do some <a href="http://github.com/ernie/meta_where/blob/master/lib/meta_where/relation.rb">pretty intrusive stuff</a> in core Rails functionality, I find myself waking up some mornings, doing a git pull in my vendor/rails submodule, and finding a bunch of failing tests. Then, I go get some coffee, and spend a bit of time scratching my head over what just caused the breakage. It comes with the territory. Still, better to track 3-0-stable as changes come along than scramble to figure this stuff out all at once and release a new version of MetaWhere every time a new Rails gem is released, right? Thus began my love affair with git bisect.</p>
+
+<h2 id="toc_0">What&#39;s git bisect?</h2>
+
+<p>I&#39;m glad you asked.</p>
+<div class="highlight"><pre><code class="text">GIT-BISECT(1)                     Git Manual                     GIT-BISECT(1)
+
+NAME
+       git-bisect - Find by binary search the change that introduced a bug
+</code></pre></div>
+<p>Well, that sounds helpful. And &quot;binary search&quot; sounds very technical and impressive, indeed.</p>
+
+<h2 id="toc_1">That&#39;s great. Now: what&#39;s git bisect?</h2>
+
+<p>OK, so let&#39;s put it another way. You know that guessing game where someone picks a number, another person guesses a number, and is then told whether they are high or low? It&#39;s kind of like that. Except instead of numbers, you&#39;re guessing code revisions, and neither you nor the computer actually knows what the magic number is.</p>
+
+<h2 id="toc_2">So, how do I use it?</h2>
+
+<p>Well, in my case, I knew the version of Rails tagged &quot;v3.0.0&quot; worked properly. I knew my currently checked out HEAD didn&#39;t work. The bug sits somewhere in the middle. So here&#39;s the lay of the land.
+<a href="http://erniemiller.org/wp-content/uploads/2010/09/start.png"><img src="http://erniemiller.org/wp-content/uploads/2010/09/start.png" alt=""></a></p>
+
+<p>Let&#39;s tell git a little bit about what we know.</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">Neo:meta_where emiller$ cd vendor/rails
+Neo:rails emiller$ git bisect start
+Neo:rails emiller$ git bisect bad
+Neo:rails emiller$ git bisect good v3.0.0
+Bisecting: 51 revisions left to test after this (roughly 6 steps)
+[6a60387dce327b038ab16e1950d723e7b02a063d] Add two integration tests for
+GeneratedAttribute missing type error. [#5461 state:resolved]
+</code></pre></div>
+<p>`</p>
+
+<p>What I&#39;ve done is to tell git to start bisecting, tell it my currently checked out revision is bad, and tell it that the revision tagged v3.0.0 is good. So, git does what any computer trying to win a guessing game would do, and does the most logical thing, splits the known revisions down the middle, then checks the middle one out.</p>
+
+<p><a href="http://erniemiller.org/wp-content/uploads/2010/09/first-guess.png"><img src="http://erniemiller.org/wp-content/uploads/2010/09/first-guess.png" alt=""></a></p>
+
+<p>I then go back and run my tests:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">Neo:rails emiller$ cd ../..
+Neo:meta_where emiller$ rake test
+(in /Users/emiller/Documents/Projects/meta_where)
+/Users/emiller/.rvm/rubies/ruby-1.9.2-p0/bin/ruby 
+-I&quot;lib:lib:test:vendor/rails/activerecord/lib:vendor/rails/activesupport/lib:
+vendor/arel/lib&quot; &quot;/Users/emiller/.rvm/gems/ruby-1.9.2-p0/gems/rake-
+0.8.7/lib/rake/rake_test_loader.rb&quot; &quot;test/test_base.rb&quot; &quot;test/test_relations.rb&quot; 
+(... some testing fun ...)
+</code></pre></div>
+<p>`</p>
+
+<p>...and I still find that the test fails.</p>
+
+<p>So, back we go:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">Neo:meta_where emiller$ cd vendor/rails/
+Neo:rails emiller$ git bisect bad
+Bisecting: 25 revisions left to test after this (roughly 5 steps)
+[c2a87b45b8dab6e0b928333beca627f607690625] Change relation
+merging to always append select, group and order values
+</code></pre></div>
+<p>`</p>
+
+<p>Git now knows that any revisions after the one we just tested are bad...</p>
+
+<p><a href="http://erniemiller.org/wp-content/uploads/2010/09/first-results.png"><img src="http://erniemiller.org/wp-content/uploads/2010/09/first-results.png" alt=""></a></p>
+
+<p>...so it splits the revisions before the one it had just guessed in two (binary search, get it?) and tries again.
+<a href="http://erniemiller.org/wp-content/uploads/2010/09/second-guess.png"><img src="http://erniemiller.org/wp-content/uploads/2010/09/second-guess.png" alt=""></a></p>
+
+<p>This time, I find my tests pass, so I go back into my vendor/rails directory and say git bisect good. Git&#39;s view of the world now looks like this:</p>
+
+<p><a href="http://erniemiller.org/wp-content/uploads/2010/09/third-guess.png"><img src="http://erniemiller.org/wp-content/uploads/2010/09/third-guess.png" alt=""></a></p>
+
+<p>We continue the game, telling git whether each revision it &quot;guesses&quot; is good or bad, by our silly, arbitrary standards of &quot;tests pass.&quot; :)
+<a href="http://erniemiller.org/wp-content/uploads/2010/09/fourth-guess.png"><img src="http://erniemiller.org/wp-content/uploads/2010/09/fourth-guess.png" alt=""></a>
+<a href="http://erniemiller.org/wp-content/uploads/2010/09/fifth-guess.png"><img src="http://erniemiller.org/wp-content/uploads/2010/09/fifth-guess.png" alt=""></a>
+<a href="http://erniemiller.org/wp-content/uploads/2010/09/sixth-guess.png"><img src="http://erniemiller.org/wp-content/uploads/2010/09/sixth-guess.png" alt=""></a></p>
+
+<p><a href="http://erniemiller.org/wp-content/uploads/2010/09/sixth-results.png"><img src="http://erniemiller.org/wp-content/uploads/2010/09/sixth-results.png" alt=""></a></p>
+
+<p>And thus, we find the change that introduced the bug, and the bug gets squished.</p>
+
+<p>A quick git bisect reset sends us back to our previous HEAD revision, and we write a blog post extolling the awesomeness of git bisect.</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

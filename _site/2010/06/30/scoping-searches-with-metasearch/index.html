@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Scoping Searches with MetaSearch</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Scoping Searches with MetaSearch</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Earlier this month, <a href="http://erniemiller.org/2010/06/08/metasearch-and-metawhere-0-5-0-released/">I released new gems</a> of <a href="http://erniemiller.org/projects/metasearch/">MetaSearch</a> and <a href="http://erniemiller.org/projects/metawhere/">MetaWhere</a>. These gems were important personal milestones for me, because with the release of Rails 3 beta 4 and Arel 0.4.0, I was finally able to make a gem release of the work I&#39;d been putting in on GitHub the past few months. I gave a few summary release notes, and then all fell silent on this blog. Part of this is because I&#39;ve been busy at <a href="http://www.missiondata.com">the office</a>, working on a new iPhone app for a client of ours. Starting tonight, and in preparation for Rails 3 final, I&#39;m going to cover some of the features in more detail. First up: scoping searches.</p>
+
+<h2 id="toc_0">Why scope searches?</h2>
+
+<p>While the simplest (and probably most common) use case for MetaSearch is a simple Model.search(params[:search]) in an admin form, there are plenty of cases in which your general user base should be able to search your data, too. The difference between Joe User and an admin, however, is that Joe probably shouldn&#39;t be able to search every record in your database.</p>
+
+<h2 id="toc_1">Well, duh. So how do I do it?</h2>
+
+<p>I&#39;m glad you asked! :)</p>
+
+<p>So, let&#39;s say you have a bunch of Projects in your database, and you&#39;ve already set up a scope to limit visibility. Maybe your scope looks something like this, assuming you&#39;re using MetaWhere -- you <em>are</em> using MetaWhere, right?</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">scope :visible_to_user,
+      lambda {|user| where(:user_id.eq % user.id | :public.eq % true)}
+</code></pre></div>
+<p>`</p>
+
+<p>You&#39;re also probably using something like José Valim&#39;s excellent <a href="http://github.com/plataformatec/devise">Devise</a> for authentication, so you&#39;ll have a current_user method. Now it&#39;s just a matter of filtering your results to projects visible to that user when they do a search.</p>
+
+<p>Prior to 0.5.0, MetaSearch always started searches with a blank slate, which meant that if you wanted to further scope a search, you had to do so by accessing the underlying ActiveRecord::Relation object, like so:</p>
+
+<p><strong>Prior to 0.5.0 (don&#39;t use now!):</strong>
+`</p>
+<div class="highlight"><pre><code class="text">@search = Project.search(params[:search])
+@projects = @search.relation.visible_to_user(current_user)
+</code></pre></div>
+<p>`</p>
+
+<p>That&#39;s not so bad, but it&#39;s not very intuitive, either. We can do better. And so we shall. As of MetaSearch 0.5.0:</p>
+
+<p><strong>The new hotness:</strong>
+`</p>
+<div class="highlight"><pre><code class="text">@search = Project.visible_to_user(current_user).search(params[:search])
+@projects = @search # Or maybe @search.paginate(...)
+</code></pre></div>
+<p>`</p>
+
+<p>Now, we&#39;re doing what should come naturally -- scoping the search before we ever hand it off to MetaSearch to begin with. It&#39;s that simple!</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Benchmarking Ruby's Enumerable</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Benchmarking Ruby's Enumerable</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Lately, I&#39;ve been spending some time filtering data sets in Ruby. A common pattern when filtering data on multiple criteria involves short-circuiting processing at the first match or non-match, depending on whether conditions are being evaluated in an any/or or all/and context, respectively. As a result, I thought I&#39;d run a few quick benchmarks on several implementations of this pattern. The results surprised me, so I thought I would share them here.</p>
+
+<h2 id="toc_0">Disclaimer</h2>
+
+<p>This benchmark, like most benchmarks, is contrived. However, I didn&#39;t set out to prove any specific Ruby implementation was better than any other. For that matter, I didn&#39;t even initially set out to compare Ruby implementations, at all. I wanted to see which implementation of the logic I outlined above performed the best, in general. It&#39;s just that <a href="https://rvm.beginrescueend.com/">RVM</a> is so freaking awesome that it made compiling a comparison of Ruby implementations dead simple, so, hey, why not?</p>
+
+<h2 id="toc_1">Methodology</h2>
+
+<p>The data set is the set of positive integers from 1 to 1,000,000. I searched this set for 100 integers in multiples of 10,000, using 4 different implementations of the pattern described above:</p>
+
+<ol>
+<li><p>Enumerable#detect</p></li>
+<li><p>Array#each (doing the each inside a method that returns true on the first match)</p></li>
+<li><p>Enumerable#any?</p></li>
+<li><p>Enumerable#include? (This last one is obviously going to be the winner in any case where a block is unnecessary, but I included for curiosity&#39;s sake)</p></li>
+</ol>
+
+<p>Additionally, I passed each &quot;needle&quot; to be found in the haystack in two different ways:</p>
+
+<ol>
+<li><p>By computing the &quot;needle&quot; via iteration number * 10,000 in the block itself</p></li>
+<li><p>By pre-computing the needles outside the block</p></li>
+</ol>
+
+<p>You can <a href="https://gist.github.com/1086770">have a look at the benchmark script and its raw results, with the rehearsals removed.</a> I ran this under MRI 1.9.2 and 1.8.7, JRuby 1.6.3, and Rubinius head.</p>
+
+<h2 id="toc_2">Results</h2>
+
+<p>We&#39;ll only be looking at the &quot;total&quot; column, for the purposes of this discussion. N1 and N2 refer to the two numbered approaches to supplying the needle to search for, above.</p>
+<div class="highlight"><pre><code class="text">  MRI 1.9.2
+  MRI 1.8.7
+  JRuby 1.6.3
+  Rubinius head
+
+
+
+
+
+  N1
+  N2
+  N1
+  N2
+  N1
+  N2
+  N1
+  N2
+</code></pre></div>
+<p>detect</p>
+
+<p>7.650000</p>
+
+<p>6.400000</p>
+
+<p>71.040000</p>
+
+<p>63.290000</p>
+
+<p>4.736000</p>
+
+<p><strong>3.052000</strong></p>
+
+<p>6.754449</p>
+
+<p>5.665881</p>
+
+<p>each</p>
+
+<p>5.390000</p>
+
+<p>5.370000</p>
+
+<p>14.680000</p>
+
+<p>14.660000</p>
+
+<p><strong>3.080000</strong></p>
+
+<p>3.127000</p>
+
+<p>3.442154</p>
+
+<p>3.280476</p>
+
+<p>any?</p>
+
+<p>7.340000</p>
+
+<p>6.040000</p>
+
+<p>71.790000</p>
+
+<p>63.860000</p>
+
+<p>4.755000</p>
+
+<p><strong>3.667000</strong></p>
+
+<p>6.444793</p>
+
+<p>5.590638</p>
+
+<p>include?</p>
+
+<p>2.620000</p>
+
+<p>2.620000</p>
+
+<p>3.410000</p>
+
+<p>3.410000</p>
+
+<p>0.390000</p>
+
+<p><strong>0.389000</strong></p>
+
+<p>0.729475</p>
+
+<p>0.729746</p>
+
+<h2 id="toc_3">Observations</h2>
+
+<p>Well, for starters, let&#39;s just state the obvious: <em>LOL MRI 1.8.7</em>! Maybe I haven&#39;t been following things as closely as I thought, but I was definitely surprised to see how horrendously this (admittedly contrived) benchmark performed on MRI 1.8.7. I expected poor performance, but not on the order of <strong>10x slower</strong> in some cases!</p>
+
+<p>Now, with that out of the way, let&#39;s see what else these numbers tell us.</p>
+
+<h3 id="toc_4">JRuby is FAST</h3>
+
+<p>Seriously fast. So fast that I initially suspected it was using both CPU cores without any specific requests for threading, which it wasn&#39;t. I don&#39;t claim to be a JRuby expert, but the ridiculous discrepancy in numbers, particularly in the case of Enumerable#include? lead me to think that the JVM is cheating somehow. :) Maybe something to do with the JVM supporting ints as a primitive type? Whatever it&#39;s doing, I wholeheartedly approve.</p>
+
+<h3 id="toc_5">Rubinius is fast, too!</h3>
+
+<p>Perhaps not as markedly so as JRuby, but Rubinius is also a much younger Ruby than JRuby is.</p>
+
+<h3 id="toc_6">Some implementations are more forgiving than others</h3>
+
+<p>It&#39;s not a good idea to use the N1 strategy outlined above, because the block which gets executed (in each case but include?) will calculate 10_000 * n for each element in the haystack array that must be evaluated. That being said, the performance hit from this sub-optimized code was more notable in some Ruby implementations than others.</p>
+<div class="highlight"><pre><code class="text">  Speedup from N1 to N2
+
+
+
+
+
+  MRI 1.9.2
+  MRI 1.8.7
+  JRuby 1.6.3
+  Rubinius head
+</code></pre></div>
+<p>detect</p>
+
+<p>16.3%</p>
+
+<p>10.9%</p>
+
+<p><strong>35.6%</strong></p>
+
+<p>16.1%</p>
+
+<p>each</p>
+
+<p>0.4%</p>
+
+<p>0.1%</p>
+
+<p>-1.5% (?)</p>
+
+<p><strong>4.7%</strong></p>
+
+<p>any?</p>
+
+<p>17.7%</p>
+
+<p>11.0%</p>
+
+<p><strong>22.9%</strong></p>
+
+<p>13.3%</p>
+
+<p>include?</p>
+
+<p>0%</p>
+
+<p>0%</p>
+
+<p><strong>0.3%</strong></p>
+
+<p>0%</p>
+
+<p>In this benchmark, JRuby punishes poorly-optimized code the most severely. Or, I suppose you could say that it rewards well-optimized code most generously, if you&#39;re the glass-half-full type. In either case, it&#39;s interesting to note.</p>
+
+<h3 id="toc_7">Array#each performs better than Enumerable#any?</h3>
+
+<p>This was perhaps the most surprising result, for me, as I suspected that the internal implementation of Enumerable#any? was essentially a C implementation of the same kind of short-circuit logic I implemented in the benchmark:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">module EachDetector
+  def self.find(haystack, needle)
+    haystack.each do |v|
+      return true if v == needle
+    end
+    false
+  end
+end
+</code></pre></div>
+<p>`</p>
+
+<p>Nothing fancy here. Just stop what we&#39;re doing and return true if we get a match. As it turns out, a quick look at MRI 1.9.2&#39;s enum.c seems to validate my assumption:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">DEFINE_ENUMFUNCS(any)
+{
+    if (RTEST(result)) {
+    *memo = Qtrue;
+    rb_iter_break();
+    }
+    return Qnil;
+}
+
+static VALUE
+enum_any(VALUE obj)
+{
+    VALUE result = Qfalse;
+
+    rb_block_call(obj, id_each, 0, 0, ENUMFUNC(any), (VALUE)&amp;result;);
+    return result;
+}
+</code></pre></div>
+<p>`</p>
+
+<p>If I understand what I&#39;m reading correctly (and I very well may not -- the MRI code is a maze of defines for the uninitiated like me) it looks like it comes down to the overhead involved in having Enumerable#any? call Array#each anyway, and ENUMFUNC(any) (any_iter_i to his friends) being more involved than simply returning early from a method. I&#39;d welcome any correction from someone who has a better grasp of Ruby internals than I do.</p>
+
+<p><strong>UPDATE:</strong> So, to further clarify what&#39;s going on with each vs any?, Ruby is basically doing something very similar to this (although in C code):</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">module Enumerable
+  def any?(&amp;block;)
+    self.each do |v|
+      return true if yield(v)
+    end
+
+    false
+  end
+end
+</code></pre></div>
+<p>`</p>
+
+<p>For reference, the implementation of EachDetector.find in the benchmark code looked like this:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">module EachDetector
+  def self.find(haystack, needle)
+    haystack.each do |v|
+      return true if v == needle
+    end
+    false
+  end
+end
+</code></pre></div>
+<p>`</p>
+
+<p>So, by &quot;hard-coding&quot; the short-circuit condition inside the block passed to each, as opposed to needing to yield to the block, we&#39;ve avoided a small bit of overhead and, as a result, end up with the performance gain. The pure-Ruby version of any? shown above does indeed perform more slowly than the C implementation, as expected.</p>
+
+<p>Thanks to <a href="http://gnuu.org/">Loren Segal</a> for the assist!</p>
+
+<h2 id="toc_8">Conclusion</h2>
+
+<p>Wait, I have to draw a conclusion? Well, OK, my conclusion is one that&#39;s been drawn before, though. Benchmarking and profiling are indispensable tools to any Rubyist who wants to write performant code. If I learned one thing from this experiment, it&#39;s that we shouldn&#39;t take anything for granted, even stuff that seems like it should be common sense.</p>
+
+<p>Thanks for reading!</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

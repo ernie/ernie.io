@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Mobile Devices and Rails: Maintaining your Sanity</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Mobile Devices and Rails: Maintaining your Sanity</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>The &quot;mobile web&quot; may look more like the web we know and love as devices get more powerful, but there will always be a place for a bit of customization in the name of improved UX on mobile browsers. CSS media queries go a long way toward accomplishing this, but you may find yourself wanting to do more. Ask around or do some searches, and you&#39;ll find the usual answer to supporting mobile devices in Rails involves adding a MIME alias for text/html named &quot;iphone&quot; or &quot;mobile&quot; with register_alias, then forcing a mobile request&#39;s format to this MIME for use with respond_to. This can work, but it&#39;s a huge pain in the neck, and I believe there&#39;s a better way. Read on.</p>
+
+<h2 id="toc_0">Q. Why buck the trend?</h2>
+
+<p><strong>A.</strong> I am lazy.</p>
+
+<p>Let me explain: If you specify a custom format for a request, <em>your app needs a corresponding template for every single action a mobile browser might access</em>, or you&#39;ll get a fun error message like this:
+[caption id=&quot;attachment_686&quot; align=&quot;aligncenter&quot; width=&quot;454&quot; caption=&quot;More like Template FAIL&quot;]<img src="http://erniemiller.org/wp-content/uploads/2011/01/template_missing.png" alt="">[/caption]</p>
+
+<p>There&#39;s no way I&#39;m gonna create two files for each action, even when they&#39;re identical. My ideal solution should use a mobile template if it&#39;s available, but fall back to a sensible default if not. Convention over configuration, right? Right.</p>
+
+<p>So, let&#39;s tackle this in two main steps. First, let&#39;s set up our mobile app at m.mydomain.com. Requests made to the &quot;m&quot; subdomain will use our mobile templates, if they exist. Once we have that working, we&#39;ll handle user agent detection and allow toggling between the mobile and full version of our app (because sites that don&#39;t allow you to get at the full version even when your device is capable of rendering it are downright rude).</p>
+
+<h2 id="toc_1">View Paths</h2>
+
+<p>When Rails sets out to render one of our templates it looks for them in our controller&#39;s array of view paths. Normally, this is going to contain app/views. View paths work much like the $PATH environment variable in your shell. If you type a command into your shell, your system goes through the directories listed in your $PATH, in order, and runs the first executable of the given name that it finds. Similarly, if Rails wants to render the action for widgets/index, it goes through your view paths in order, looking for a suitable candidate. If it finds app/views/widgets/index.html.erb, it will stop looking and render this file.</p>
+
+<p>This means that if we prepend app/mobile_views to the array of view paths, we can place our custom mobile view for our widget index into app/mobile_views/widgets/index.html.erb. When Rails finds this file, it won&#39;t bother looking in app/views for our default template. However, if we don&#39;t bother creating an app/mobile_views/widgets/show.html.erb file, we can fall back to using the one in app/views. Laziness satisfied!</p>
+
+<h2 id="toc_2">Prepending our Mobile View Path</h2>
+
+<p>Let&#39;s get started. In our ApplicationController, we just need to add a few lines:</p>
+
+<p><strong>app/controllers/application_controller.rb</strong>:
+`</p>
+<div class="highlight"><pre><code class="text">  before_filter :prepend_view_path_if_mobile
+
+  private
+
+  def prepend_view_path_if_mobile
+    if mobile_request?
+      prepend_view_path Rails.root + &#39;app&#39; + &#39;mobile_views&#39;
+    end
+  end
+
+  def mobile_request?
+    request.subdomains.first == &#39;m&#39;
+  end
+  helper_method :mobile_request?
+</code></pre></div>
+<p>`</p>
+
+<p>At this point, we can connect to m.mydomain.com (assuming our server is properly configured -- I&#39;d suggest <a href="https://github.com/bjeanes/ghost">ghosting</a> m.[yourhostname].local if you&#39;re testing locally on OS X) and our app will render from app/mobile_views before falling back to the standard app/views.</p>
+
+<p>If you&#39;re OK with telling people to access another URL for the mobile version of your site, I guess you could stop here. It&#39;s that easy. But it&#39;s not much harder to handle toggling back and forth, so let&#39;s do that, too.</p>
+
+<h2 id="toc_3">Device Autodetection and Site Preferences</h2>
+
+<p>We&#39;ll need to add some methods and a couple more before_filters to our ApplicationController, for starters -- here&#39;s what the full file will look like:</p>
+
+<p><strong>app/controllers/application_controller.rb</strong>:
+`</p>
+<div class="highlight"><pre><code class="text">class ApplicationController &lt; ActionController::Base
+  protect_from_forgery
+
+  before_filter :set_mobile_preferences
+  before_filter :redirect_to_mobile_if_applicable
+  before_filter :prepend_view_path_if_mobile
+
+  private
+
+  def set_mobile_preferences
+    if params[:mobile_site]
+      cookies.delete(:prefer_full_site)
+    elsif params[:full_site]
+      cookies.permanent[:prefer_full_site] = 1
+      redirect_to_full_site if mobile_request?
+    end
+  end
+
+  def prepend_view_path_if_mobile
+    if mobile_request?
+      prepend_view_path Rails.root + &#39;app&#39; + &#39;mobile_views&#39;
+    end
+  end
+
+  def redirect_to_full_site
+    redirect_to request.protocol + request.host_with_port.gsub(/^m\./, &#39;&#39;) +
+                request.request_uri and return
+  end
+
+  def redirect_to_mobile_if_applicable
+    unless mobile_request? || cookies[:prefer_full_site] || !mobile_browser?
+      redirect_to request.protocol + &quot;m.&quot; + request.host_with_port.gsub(/^www\./, &#39;&#39;) +
+                  request.request_uri and return
+    end
+  end
+
+  def mobile_request?
+    request.subdomains.first == &#39;m&#39;
+  end
+  helper_method :mobile_request?
+
+  def mobile_browser?
+    request.env[&quot;HTTP_USER_AGENT&quot;] &amp;&amp; request.env[&quot;HTTP_USER_AGENT&quot;][/(iPhone|iPod|iPad|Android)/]
+  end
+  helper_method :mobile_browser?
+end
+</code></pre></div>
+<p>`</p>
+
+<p>There&#39;s nothing too complex going on here. We&#39;re going to check if a user has specifically requested the mobile or full site in set_mobile_preferences, and if the user&#39;s asked for the full site, we&#39;ll store a &quot;permanent&quot; cookie that says so -- this way the next time they visit our application from this device, they&#39;ll immediately be in their preferred viewing format, because the next filter,  redirect_to_mobile_if_applicable, only redirects if the request isn&#39;t already being made to m.mydomain.com, the user hasn&#39;t previously stored a cookie that says they&#39;d like the full site, and the user agent appears to be a browser we&#39;d like to redirect to the mobile site. You may want to season your mobile_browser? method to taste. The one I used here works well for my needs.</p>
+
+<p>The only thing that remains is to place a link allowing the mobile user to toggle between sites. I put mine in the footer of my application layouts. For the mobile page, it&#39;s a simple link_to.</p>
+
+<p><strong>app/mobile_views/layouts/application.html.erb</strong>:
+`</p>
+<div class="highlight"><pre><code class="text">&lt;%= link_to &quot;View full site&quot;, url_for(:full_site =&gt; 1) %&gt;
+</code></pre></div>
+<p>`</p>
+
+<p>On the full page, we only want to display the link &quot;back&quot; to the mobile site if the user is on a mobile browser:</p>
+
+<p><strong>app/views/layouts/application.html.erb</strong>:
+`</p>
+<div class="highlight"><pre><code class="text">&lt;%= link_to &quot;View mobile site&quot;, url_for(:mobile_site =&gt; 1) if mobile_browser? %&gt;
+</code></pre></div>
+<p>`</p>
+
+<p>That&#39;s it!</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

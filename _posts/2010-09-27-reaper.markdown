@@ -1,0 +1,15 @@
+---
+comments: true
+date: 2010-09-27 20:41:22
+layout: post
+slug: reaper
+title: Reaper
+wordpress_id: 596
+categories:
+- Blog
+tags:
+- coding
+- reaper
+---
+
+If you get a free moment, and don't mind parting with one of your Twitter follows (OK, you can always navigate away if you chicken out) try out [Reaper](http://reaper.metautonomo.us), my latest little Twitter toy. Twitter app development is really a lot of fun, compared to Facebook apps. I think I'm addicted. :)

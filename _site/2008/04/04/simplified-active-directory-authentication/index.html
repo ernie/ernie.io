@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Simplified Active Directory User Authentication</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Simplified Active Directory User Authentication</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>A central source for user authentication is a worthwhile thing for a company to have. Unfortunately, for much of the corporate world, this means Microsoft Active Directory. Hey, it&#39;s not all bad. At least Ruby applications can access Active Directory with the ruby-net-ldap gem. Still, code in a Rails application which has to deal with LDAP attributes can look downright foreign next to all of your nifty English-looking attribute names, and ActiveLdap, while very cool, is overkill for simple tasks. Sometimes you just want a simple way to get at a few key attributes about your users once they log in. Maybe you&#39;re looking to cache that info in a local database table so that you can enforce database integrity checks, for instance? Here&#39;s a single file you can just drop into your Rails (or plain old Ruby) project and use any way you see fit.</p>
+
+<h2 id="toc_0">Authenticating is half the battle</h2>
+
+<p>In my case, most of my Rails projects end up having an ActiveRecord-based User model. I&#39;m not looking at giving that up anytime soon -- pretty much every app I write maintains some sort of concept of &quot;ownership&quot; over tickets, notes, or <em>something</em>, and I like keeping that in the database for the convenience of has_many and belongs_to and foreign key constraints. Still, if I&#39;m going to go through the hassle of authenticating against the corporate directory server anyway, there&#39;s no reason not to take a few more steps to make the thing more readily reusable by my coworkers, and make certain user attributes more readily available for database caching by exposing them using attribute names similar to what we tend to use in ActiveRecord.</p>
+
+<p>And hey, while we&#39;re at it, some of the values stored in these attributes are just downright goofy in format. Let&#39;s provide a configurable way to override the values we get back from the Net::LDAP::Entry in our accessors.</p>
+
+<h2 id="toc_1">Authentication. Nothing to see here.</h2>
+
+<p>OK, so we want this thing to behave much like one of the typical ActiveRecord-based user authentication schemes. This means we&#39;re going to want to call it like so:
+`</p>
+<div class="highlight"><pre><code class="text">user = ActiveDirectoryUser.authenticate(&#39;username&#39;,&#39;password&#39;)
+</code></pre></div>
+<p>`</p>
+
+<p>And then be able to call things like user.first_name, user.last_name, user.login, and so forth. So let&#39;s get the boring part out of the way first, the simple authentication. There are a bunch of tutorials about doing authentication against an LDAP directory, but unfortunately many of them stop after that. We&#39;ll build something a little bit more useful. But first, let&#39;s get the boring stuff out of the way:
+`</p>
+<div class="highlight"><pre><code class="text">require &#39;net/ldap&#39; # gem install ruby-net-ldap
+
+class ActiveDirectoryUser
+  ### BEGIN CONFIGURATION ###
+  SERVER = &#39;ad01.company.com&#39;   # Active Directory server name or IP
+  PORT = 389                    # Active Directory server port (default 389)
+  BASE = &#39;DC=company,DC=com&#39;    # Base to search from
+  DOMAIN = &#39;company.com&#39;        # For simplified user@domain format login
+  ### END CONFIGURATION ###
+
+  def self.authenticate(login, pass)
+    return false if login.empty? or pass.empty?
+
+    conn = Net::LDAP.new :host =&gt; SERVER,
+                         :port =&gt; PORT,
+                         :base =&gt; BASE,
+                         :auth =&gt; { :username =&gt; &quot;#{login}@#{DOMAIN}&quot;,
+                                    :password =&gt; pass,
+                                    :method =&gt; :simple }
+    if conn.bind
+      return true
+    else
+      return false
+    end
+  # If we don&#39;t rescue this, Net::LDAP is decidedly ungraceful about failing
+  # to connect to the server. We&#39;d prefer to say authentication failed.
+  rescue Net::LDAP::LdapError =&gt; e
+    return false
+  end
+end
+</code></pre></div>
+<p>`</p>
+
+<p>This is the basic authentication code you&#39;ll see most of the time. It just tries to bind using the supplied username and password, and if it succeeds, returns true. That&#39;s suitable if you just want a yes/no answer as to whether the person knows their password, but somewhat less useful if you intend to actually do anything that in anyway involves information about this user. Let&#39;s change a few lines:
+`</p>
+<div class="highlight"><pre><code class="text">    if conn.bind and user = conn.search(:filter =&gt; &quot;sAMAccountName=#{login}&quot;).first
+      return self.new(user)
+    else
+      return nil
+    end
+</code></pre></div>
+<p>`</p>
+
+<p>Nothing magic going on here. We&#39;re just pulling back the user&#39;s LDAP entry if we succeed in logging in. sAMAccountName is the Active Directory attribute that matches the user&#39;s login name, and Net::LDAP&#39;s search method returns results in an array, so by grabbing its first element, we&#39;ll get the Net::LDAP::Entry object instead (and conveniently return nil if we didn&#39;t find anything, since we don&#39;t want to log in if the user somehow authenticated but doesn&#39;t have a sAMAccountName). While we&#39;re at it, we&#39;ll also switch those other places where we were returning false to instead return nil. Nice! Now we&#39;re attempting to return a new instance of ActiveDirectoryUser instantiated with the LDAP entry!</p>
+
+<p>Which, of course, doesn&#39;t work, because we haven&#39;t written an initialize method.</p>
+
+<h2 id="toc_2">A more flexible initialize</h2>
+
+<p>OK. So we need to do something in the class&#39;s initialize method. At the very least, we might want to assign a few instance variables from values contained in the LDAP entry we sent over. Something like:
+`</p>
+<div class="highlight"><pre><code class="text">def initialize(entry)
+  @login = entry.samaccountname # case doesn&#39;t matter to Net::LDAP
+  @first_name = entry.givenname # givenName is LDAPese for first name.
+  @email = entry.mail # Holy crap, this attribute is logical!
+end
+</code></pre></div>
+<p>`</p>
+
+<p>Then we could add some attr_readers and call it a day, right? Well, I guess. But a little bit of metaprogramming could make this thing much more easily configurable for new attributes. How about placing a hash or something up top, in that configuration section? Something with our desired attribute names as keys, and the goofy LDAP attributes as values. Then, we could use some Ruby magic to generate readers for anything we like.</p>
+
+<p>Of course, if you&#39;ve ever used an LDAP browser, you&#39;ll know there are single value and multi-value attributes. The difference is that the latter can have multiple occurrences in the same directory entry. For instance, a person can have only one givenName, so givenName is a single valued attribute. However, a person can belong to multiple groups, which is why memberOf is a multi-value attribute. Net::LDAP doesn&#39;t care one way or the other. It returns all attributes in an array.</p>
+
+<p>We&#39;d rather have things nice and predictable for the developer using our class, though -- let&#39;s only return an array for multi-value attributes. We&#39;ll handle single valued attributes in one configuration hash, and multi-valued in another. While we&#39;re at it, it would be really handy if we could also configure some simple preprocessing on these attributes if they aren&#39;t quite in the format we would like to work with. Let&#39;s see what we can do.</p>
+
+<p>In the configuration section:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  # ATTR_SV is for single valued attributes only. Generated readers will
+  # convert the value to a string before returning or calling your Proc.
+  ATTR_SV = {
+              :login =&gt; :samaccountname,
+              :first_name =&gt; :givenname,
+              :last_name =&gt; :sn,
+              :email =&gt; :mail
+            }
+
+
+  # ATTR_MV is for multi-valued attributes. Generated readers will always 
+  # return an array.
+  ATTR_MV = {
+              :groups =&gt; [ :memberof,
+                           # Get the simplified name of first-level groups.
+                           # TODO: Handle escaped special characters
+                           Proc.new {|g| g.sub(/.*?CN=(.*?),.*/, &#39;\1&#39;)} ]
+            }
+</code></pre></div>
+<p>`</p>
+
+<p>You&#39;ll notice that we&#39;ve decided to accomplish the preprocessing of attributes by using a Proc (optionally) on the value side of our hashes. We can check to see if a Proc was supplied in our initializer, and if so, pass the value to it, or use it as the block for an Array#collect, depending on what type of attribute we&#39;re dealing with.</p>
+
+<h2 id="toc_3">A dash of metaprogramming</h2>
+
+<p>So now we have our handy configuration section all fleshed out. The only thing left to do is set up the method generation for all of our shiny new attributes:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  def initialize(entry)
+    @entry = entry
+    self.class.class_eval do
+      generate_single_value_readers
+      generate_multi_value_readers
+    end
+  end
+
+  def self.generate_single_value_readers
+    ATTR_SV.each_pair do |k, v|
+      val, block = Array(v)
+      define_method(k) do
+        if @entry.attribute_names.include?(val)
+          if block.is_a?(Proc)
+            return block[@entry.send(val).to_s]
+          else
+            return @entry.send(val).to_s
+          end
+        else
+          return &#39;&#39;
+        end
+      end
+    end
+  end
+
+  def self.generate_multi_value_readers
+    ATTR_MV.each_pair do |k, v|
+      val, block = Array(v)
+      define_method(k) do
+        if @entry.attribute_names.include?(val)
+          if block.is_a?(Proc)
+            return @entry.send(val).collect(&amp;block;)
+          else
+            return @entry.send(val)
+          end
+        else
+          return []
+        end
+      end
+    end
+  end
+</code></pre></div>
+<p>`</p>
+
+<p>So, rather than set a bunch of instance variables for the attributes we&#39;re interested in, we&#39;re just going to store the LDAP entry, and use our custom attribute readers to pluck what we want out of it, and do whatever processing we need done. If you&#39;re unfamiliar with it, the self.class.class_eval block in initialize is one of the bread and butter features of Ruby metaprogramming. The code inside this block gets executed as though it was in the scope of the class itself, rather than an instance, which lets us use Module#define_method to set up brand new methods based on our configuration hashes.</p>
+
+<p>The code in the two generate_* methods isn&#39;t all that complicated. The only two things to note are that they are defined in the class&#39;s scope using <em>self</em>, and that we are casting the sent value to an array first, since we don&#39;t know if we&#39;ll get the optional Proc element or just a symbol. That way we can just do multiple assignment and let the block be nil if no Proc was supplied. If block is a Proc, then we go ahead and use it to format our output.</p>
+
+<p>That about covers it. Here&#39;s the finished model, fully commented: <a href="http://thebalance.metautonomo.us/wp-content/uploads/2008/04/active_directory_user.rb">ActiveDirectoryUser</a></p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

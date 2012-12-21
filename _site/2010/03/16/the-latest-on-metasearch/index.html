@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>The latest on MetaSearch</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">The latest on MetaSearch</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Version 0.3.0 of MetaSearch is out. Changes since the last time I posted include additional view helpers for gathering array input, the addition of unit tests, and easier attribute and association exclusion that honors excluded attributes through associations.</p>
+
+<h2 id="toc_0">check_boxes and collection_check_boxes</h2>
+
+<p>If you need to get an array into your where, and you don’t care about parameter order, you might choose to use a select or collection_select with multiple selection enabled, but everyone hates multiple selection boxes. MetaSearch adds a couple of additional helpers, check_boxes and collection_check_boxes to handle multiple selections in a more visually appealing manner. They can be called with or without a block, so something like this is possible when you want additional formatting around your check boxes:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  &lt;h3&gt;How many heads?&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;% f.check_boxes :number_of_heads_in,
+       [[&#39;One&#39;, 1], [&#39;Two&#39;, 2], [&#39;Three&#39;, 3]],
+       :class =&gt; &#39;checkboxy&#39; do |c| %&gt;
+    &lt;li&gt;
+      &lt;%= c[:check_box] %&gt;
+      &lt;%= c[:label] %&gt;
+    &lt;/li&gt;
+    &lt;% end %&gt;
+  &lt;/ul&gt;
+</code></pre></div>
+<p>`</p>
+
+<p>You can read more in the <a href="http://rdoc.info/projects/ernie/meta_search">rdocs</a>.</p>
+
+<h2 id="toc_1">Excluding attributes and associations</h2>
+
+<p>If you&#39;d like to prevent certain associations or attributes from being searchable, you can control this inside your models:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  class Article &lt; ActiveRecord::Base
+    metasearch_exclude_attr :some_private_data,
+                            :another_private_column
+    metasearch_exclude_assoc :an_association_that_should_not_be_searched,
+                             :and_another
+  end
+</code></pre></div>
+<p>`</p>
+
+<p>You get the idea. Excluded attributes on a model will be honored across associations, so if an Article has_many :comments and the Comment model looks something like this:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  class Comment &lt; ActiveRecord::Base
+    validates_presence_of :user_id, :body
+    metasearch_exclude_attr :user_id
+  end
+</code></pre></div>
+<p>`</p>
+
+<p>Then your call to Article.search will allow :comments_body_contains but not :comments_user_id_equals to be passed.</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

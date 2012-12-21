@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>A Belated Post on Squeel Sifters</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">A Belated Post on Squeel Sifters</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>A few weeks ago, I added an interesting feature to Squeel, and never really said much about it other than a single <a href="https://twitter.com/erniemiller/status/111280426244505600">tweet</a> and a brief reference in the <a href="https://github.com/ernie/squeel#readme">README</a>. I&#39;m calling the feature &quot;sifters&quot;, and I wanted to write a little bit about the purpose they serve.</p>
+
+<h2 id="toc_0">Scopes Fall Short</h2>
+
+<p>We can all generally agree on the principle of DRY, or &quot;Don&#39;t Repeat Yourself&quot; when it comes to writing software. In the realm of ActiveRecord, we have a really useful tool in our arsenal to enhance readability and enable easy reuse of query logic. That tool is scope, and it needs no introduction.</p>
+
+<p>In the case of adding conditions to a WHERE clause, scopes work great, so long as you want to add those conditions against the base model being used in your query. We can just write something like:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">class User &lt; ActiveRecord::Base
+  scope :name_starts_or_ends_with, 
+        lambda {|str| where{(name =~ &quot;#{str}%&quot;) | (name =~ &quot;%#{str}&quot;)}}
+end
+
+User.name_starts_or_ends_with(&#39;bob&#39;)
+# =&gt; SELECT &quot;users&quot;.* FROM &quot;users&quot;  
+     WHERE ((&quot;users&quot;.&quot;name&quot; LIKE &#39;bob%&#39; OR &quot;users&quot;.&quot;name&quot; LIKE &#39;%bob&#39;))
+</code></pre></div>
+<p>`</p>
+
+<p>This works great, for that limited case. But what if we would really like to use that condition against users, but users are part of a join? Scopes fail us, then. </p>
+
+<p>Sure, we could write a scope on, say, an Article class...</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">class Article &lt; ActiveRecord::Base
+  scope :authored_by_users_with_name_starting_or_ending_with,
+        lambda {|str| joins(:user).
+                      where{user =&gt; ((name =~ &quot;#{str}%&quot;) | (name =~ &quot;%#{str}&quot;))}
+end
+</code></pre></div>
+<p>`</p>
+
+<p>...but that&#39;s a bad idea for a few reasons, the most problematic being that now we&#39;re making assumptions about a User&#39;s column names from the article class. There&#39;s also the problem of needing a similar method on any other class we might like to filter based on user names.</p>
+
+<p>It would be great if we had a way to:</p>
+
+<ol>
+<li><p>Write a reusable bundle of conditions against a model&#39;s attributes in the code of the model it pertains to</p></li>
+<li><p>Use these condition bundles even through an association</p></li>
+<li><p>Abstract away the implementation details of the condition</p></li>
+</ol>
+
+<h2 id="toc_1">Sifters Fill the Gap</h2>
+
+<p>That&#39;s exactly what sifters are designed to solve. A sifter is defined similarly to a scope:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text"># Define a sifter via a class macro...
+sifter :name_starts_or_ends_with do |str|
+  (name =~ &quot;#{str}%&quot;) | (name =~ &quot;%#{str}&quot;)
+end
+# ...or a class method...
+def self.name_starts_or_ends_with(str)
+  squeel{(name =~ &quot;#{str}%&quot;) | (name =~ &quot;%#{str}&quot;)}
+end
+</code></pre></div>
+<p>`</p>
+
+<p>You can then use the sifter by calling sift within the Squeel DSL block, with the sifter name and its parameters (this example used only one, but you can write sifters that take as many as you like):</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">User.where{sift :name_starts_or_ends_with, &#39;bob&#39;}
+# =&gt; SELECT &quot;users&quot;.* FROM &quot;users&quot;  
+     WHERE ((&quot;users&quot;.&quot;name&quot; LIKE &#39;bob%&#39; OR &quot;users&quot;.&quot;name&quot; LIKE &#39;%bob&#39;))
+
+Article.joins(:user).where{user.sift :name_starts_or_ends_with, &#39;bob&#39;}
+# =&gt; SELECT &quot;articles&quot;.* FROM &quot;articles&quot; 
+     INNER JOIN &quot;users&quot; ON &quot;users&quot;.&quot;id&quot; = &quot;articles&quot;.&quot;person_id&quot; 
+     WHERE ((&quot;users&quot;.&quot;name&quot; LIKE &#39;bob%&#39; OR &quot;users&quot;.&quot;name&quot; LIKE &#39;%bob&#39;))
+</code></pre></div>
+<p>`</p>
+
+<p>That&#39;s about it. I hope you find sifters useful!</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

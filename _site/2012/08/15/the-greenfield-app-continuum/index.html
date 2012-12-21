@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>The Greenfield App Continuum</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">The Greenfield App Continuum</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>My last post, <a href="http://erniemiller.org/2012/07/17/persistence-is-a-solved-problem/">Persistence is a Solved Problem</a>, got some mixed responses. This post is a bit overdue, as Jeff Iacono asked me to elaborate on the previous post almost a month ago:</p>
+
+<blockquote>
+<p><a href="https://twitter.com/jeffreyiacono">@**jeffreyiacono**</a> I&#39;ll see what I can do. It&#39;ll probably end up being a separate post if/when I get the time to write it :)</p>
+
+<p>-- Ernie Miller (@erniemiller) <a href="https://twitter.com/erniemiller/status/225950063229272064">July 19, 2012</a></p>
+</blockquote>
+
+<p>Anyway, better late than never, right? Here goes. Bear with me, this post is going to be heavy on philosophy and light on code.</p>
+
+<h2 id="toc_0">Confession</h2>
+
+<p>The previous post&#39;s title was more than a little hyperbolic. With that out of the way...</p>
+
+<h2 id="toc_1">Why is &quot;Persistence is a Solved Problem&quot; a useful viewpoint to hold?</h2>
+
+<p>Imagine that you&#39;re writing a new, non-trivial application. You haven&#39;t written a line of code, yet. You&#39;re just thinking through how the application might be structured, essentially modeling the domain of the application in your head. When an application is in this stage, you start out with tremendous flexibility in how you can choose to think about the problem you&#39;re addressing.</p>
+
+<p>Now, your thought process is going to fall somewhere on a continuum between &quot;mental database schema&quot; and &quot;there is no spoon.&quot;</p>
+
+<p>[caption id=&quot;attachment_1142&quot; align=&quot;aligncenter&quot; width=&quot;700&quot;]<a href="http://erniemiller.org/wp-content/uploads/2012/08/continuum.png"><img src="http://erniemiller.org/wp-content/uploads/2012/08/continuum.png" alt=""></a> The &quot;Greenfield App Continuum&quot;.[/caption]</p>
+
+<p>I&#39;ve found that my tendencies naturally lie toward the blue-shaded area of this continuum. The result is that I voluntarily and artificially constrain my thought process to the concepts easily described in terms of my chosen persistence layer. This, of course, means that I&#39;m already deciding on implementation details (which persistence layer will I use as scaffolding for my thought process) before I&#39;ve written a line of code, which narrows my thinking considerably.</p>
+
+<p>Based on my review of many applications, especially Rails applications, I don&#39;t believe I&#39;m alone in this tendency. My taking the (admittedly extreme) view that persistence is a solved problem is an attempt to push that decision forward to some future point, removing friction while thinking about how best to model the domain.</p>
+
+<h2 id="toc_2">Why do we (as Rails developers) gravitate toward the &quot;mental database schema&quot; way of thought?</h2>
+
+<p>First, because the RDBMS and its associated concepts have been so thoroughly ingrained in us. They&#39;re like a trusty hammer. Until recent history, in fact, if I sat a group of developers down in a room, we&#39;d possibly end up in a debate about <em>which</em> RDBMS we should use for the new application, but certainly not <em>if</em> we&#39;d use one.</p>
+
+<p>Second, because of the Active Record pattern (particularly ActiveRecord, as implemented in Rails), which presents a ridiculously low barrier to entry. I love ActiveRecord for lots of reasons, and a large portion of <a href="https://github.com/ernie/">my open source work</a> relates to ActiveRecord. It makes basic CRUD operations almost effortless. But let&#39;s remember that the Active Record pattern existed before Rails was a sparkle in DHH&#39;s eye, and <a href="http://martinfowler.com/">Martin Fowler</a>, who named the pattern, had this to say, in 2002, in <a href="http://www.amazon.com/gp/product/0321127420/ref=as_li_ss_tl?ie=UTF8&amp;camp=1789&amp;creative=390957&amp;creativeASIN=0321127420&amp;linkCode=as2&amp;tag=metautonomous-20">Patterns of Enterprise Application Architecture</a><img src="http://www.assoc-amazon.com/e/ir?t=metautonomous-20&amp;l=as2&amp;o=1&amp;a=0321127420" alt=""> (emphasis mine):</p>
+
+<blockquote>
+<p><strong>Active Record is a good choice for domain logic that isn&#39;t too complex, such as creates, reads, updates, and deletes.</strong> Derivations and validations <strong>based on a single record</strong> work well in this structure.
+[...]
+<strong>Their primary problem is that they work well only if the Active Record objects correspond directly to the database tables: an isomorphic schema.</strong>
+[...]
+Another argument against Active Record is the fact that <strong>it couples the object design to the database design.</strong> This makes it more difficult to refactor either design as the project goes forward.</p>
+</blockquote>
+
+<p>(Incidentally, Martin recommends the Data Mapper pattern as an alternative that addresses these concerns. Thankfully, we have <a href="http://solnic.eu/2012/01/10/ruby-datamapper-status.html">a partial</a> -- thanks for the correction, <a href="http://twitter.com/lsegal">@lsegal</a> -- <a href="http://datamapper.org">implementation of this pattern</a> in the Ruby world, too.)</p>
+
+<p>So, the Active Record pattern excels for simple domain logic such as CRUD operations. It should come as no surprise, then, that following this particular well-worn path as we think about modeling our non-trivial application&#39;s domain may well end with us looking up to see a dark forest surrounds us, and the path has all but disappeared.</p>
+
+<p>This happens because we allow our persistence model to drive our domain model. The consequences to the resulting code will be that our system is harder to maintain. </p>
+
+<h2 id="toc_3">Achieving freedom through ignorance</h2>
+
+<p>What I&#39;ve come to believe is that this problem, allowing our persistence model to drive our domain model, doesn&#39;t manifest itself only in our tightly-coupled code. It infects our thought process.</p>
+
+<p>If you&#39;ve built at least a few web applications, consider this: what is the most significant challenge you typically face when reasoning about a new application? With exceptions for applications requiring massive scalability on day one (hint: your application doesn&#39;t), I&#39;m going to guess that &quot;how to read and write all those ones and zeroes&quot; wasn&#39;t your answer. It&#39;s probably not even in your top three, if you really think about it. Sure, <em>when</em> to persist your data, or <em>where</em> to persist it, or <em>what</em> to do once it&#39;s persisted (or read). But not <em>how</em>.</p>
+
+<p>Maybe this seems like an oversimplification.</p>
+
+<p>Have you ever inherited responsibility for a large application? Was the application a joy to maintain, or a nightmarish mudball of code with files you were frightened to even open, much less modify?</p>
+
+<p>I&#39;ve seen my fair share of both kinds of applications, and I&#39;ve come to the conclusion that <strong>the most difficult part of reasoning about a new system is, in fact, figuring out how to model a system that is easy to reason about.</strong></p>
+
+<p>If success is achieved in this area, other questions will almost seem to answer themselves. Here are a few:</p>
+
+<ul>
+<li><p>What should this internal API look like?</p></li>
+<li><p>What tests should I write?</p></li>
+<li><p>How would I extend this object&#39;s behavior?</p></li>
+</ul>
+
+<p>Of course, now that we&#39;ve decided the ideal way in which we&#39;d like to interact with our objects, there&#39;s one more big question that we can begin to make an informed decision about:</p>
+
+<ul>
+<li><strong>What is the most effective way to implement object persistence, while best enabling our ideal method of reasoning about the problem domain?</strong></li>
+</ul>
+
+<p>At this point, it is always possible that we might find ourselves without a &quot;perfect&quot; solution to our persistence problem, and we are free to make some concessions in our domain model for the sake of performance or pragmatism. But now, we find ourselves at a vantage point from which we recognize the sacrifices we are making. More importantly, because our application will be easier to reason about, we&#39;re in a stronger position to recover the ground lost by those concessions when a better option presents itself.</p>
+
+<p>Jeff (and anyone else who&#39;s still reading), I hope this better explains where I was coming from in the previous post.</p>
+
+<h2 id="toc_4">Further reading:</h2>
+
+<ul>
+<li><p><a href="http://solnic.eu/2011/08/01/making-activerecord-models-thin.html">Making ActiveRecord Models Thin</a></p></li>
+<li><p><a href="http://objectsonrails.com/">Objects on Rails</a></p></li>
+<li><p><a href="http://ohthatjames.github.com/2012/06/17/rails-without-rails/">Building a Rails App Without Rails</a></p></li>
+</ul>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

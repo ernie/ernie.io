@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>MetaUpdates</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">MetaUpdates</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p><a href="http://github.com/ernie/meta_search">MetaSearch</a> and <a href="http://github.com/ernie/meta_where">MetaWhere</a> updates, I mean. I spent some time over the weekend (and technically tonight, as well) wrapping up some nifty new features on MetaSearch and MetaWhere. Read on for the highlights.</p>
+
+<h2 id="toc_0">MetaSearch</h2>
+
+<p>It&#39;s been a few weeks since <a href="http://erniemiller.org/2010/04/03/metasearch-testers-wanted/">my last update on MetaSearch</a>, but that doesn&#39;t mean there&#39;s been no new progress. Hot on the heels of being featured in a <a href="http://www.slideshare.net/tsechingho/modelsearch">talk</a> by Tse-Ching Ho at Rubyconf Taiwan, a new release of MetaSearch incorporates the following changes.</p>
+
+<h2 id="toc_1">Checkboxy changes</h2>
+
+<p>First, I&#39;ve updated check_boxes and collection_check_boxes to return an array of MetaSearch::Checks when not passed a block. This lets you take advantage of methods like in_groups_of, for better formatting of your check boxes:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  &lt;h2&gt;How many heads?&lt;/h2&gt;
+  &lt;p&gt;
+    &lt;% f.check_boxes(:number_of_heads_in,
+       [[&#39;One&#39;, 1], [&#39;Two&#39;, 2], [&#39;Three&#39;, 3]],
+       :class =&gt; &#39;checkboxy&#39;).in_groups_of(2, false) do |checks| %&gt;
+      &lt;% checks.each do |check| %&gt;
+        &lt;%= check.box %&gt;
+        &lt;%= check.label %&gt;
+      &lt;% end %&gt;
+      &lt;br&gt;&lt;/br&gt;
+    &lt;% end %&gt;
+  &lt;/p&gt;
+</code></pre></div>
+<p>`</p>
+
+<h2 id="toc_2">Saving your fingers from pain</h2>
+
+<p>metasearch_exclude_attr and metasearch_exclude_assoc will still work, for the time being, to exclude attributes and associations from searches, but you&#39;ll hopefully appreciate their less underscore-y replacements, inspired by attr_protected: <strong>attr_unsearchable</strong> and <strong>assoc_unsearchable</strong>. More importantly, inspired by attr_accessible, we now have <strong>attr_searchable</strong> and <strong>assoc_searchable</strong>, for those of you who prefer whitelists.</p>
+
+<h2 id="toc_3">search_methods</h2>
+
+<p>Previously, the only way to add additional search types to MetaSearch was to add a new Where. Now, you can also expose certain class methods as searches. The only rule is that the method must return an ActiveRecord::Relation so that MetaSearch can continue to extend the search with other attributes. Conveniently, scopes (formerly &quot;named scopes&quot;) do this already. Want to search on backwards names or find overpaid slackers? Here ya go:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  class Company &lt; ActiveRecord::Base
+    has_many :slackers, :class_name =&gt; &quot;Developer&quot;, :conditions =&gt; {:slacker =&gt; true}
+    scope :backwards_name, lambda {|name| where(:name =&gt; name.reverse)}
+    scope :with_slackers_by_name_and_salary_range,
+      lambda {|name, low, high|
+        joins(:slackers).where(:developers =&gt; {:name =&gt; name, :salary =&gt; low..high})
+      }
+
+    search_methods :backwards_name
+    search_methods :with_slackers_by_name_and_salary_range,
+      :splat_param =&gt; true, :type =&gt; [:string, :integer, :integer]
+  end
+</code></pre></div>
+<p>`</p>
+
+<p>Head on over to <a href="http://rdoc.info/projects/ernie/meta_search/">the docs</a> for the full scoop.</p>
+
+<h2 id="toc_4">MetaWhere</h2>
+
+<p>Since <a href="http://erniemiller.org/2010/04/15/introducing-metawhere/">MetaWhere&#39;s introduction</a>, I&#39;ve been busy tweaking it to make it more helpful. Here&#39;s what I&#39;ve come up with.</p>
+
+<h2 id="toc_5">More finger-saving goodness</h2>
+
+<p>Using :column[:method] to access predicate methods required too much typing. Now, you can do it with :column.method:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  Article.where(
+    :title.matches % &#39;Hello%&#39; &amp;
+    {:created_at.lt =&gt; Time.now, :created_at.gt =&gt; 1.year.ago}
+  ).to_sql
+  =&gt; SELECT &quot;articles&quot;.* FROM  &quot;articles&quot;
+     WHERE ((&quot;articles&quot;.&quot;title&quot; LIKE &#39;Hello%&#39; AND
+     (&quot;articles&quot;.&quot;created_at&quot; &lt; &#39;2010-04-16 01:04:38.023615&#39; AND
+      &quot;articles&quot;.&quot;created_at&quot; &gt; &#39;2009-04-16 01:04:38.023720&#39;)))
+</code></pre></div>
+<p>`</p>
+
+<h2 id="toc_6">Autojoin</h2>
+
+<p>Normally, you have to be sure to join (or include, which will join if conditions warrant) any associations that you’re including in your wheres. With the latest version of MetaWhere, however, you can just build up your relation’s conditions, and tack an autojoin anywhere in the chain. MetaWhere will check out the associations you’re using in your conditions and join them automatically (if they aren’t already joined).</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">Article.where(:comments =&gt; [:body.like % &#39;%FIRST POST%&#39;]).autojoin.to_sql
+=&gt; SELECT &quot;articles&quot;.* FROM &quot;articles&quot;
+   INNER JOIN &quot;comments&quot; ON &quot;comments&quot;.&quot;article_id&quot; = &quot;articles&quot;.&quot;id&quot;
+   WHERE ((&quot;comments&quot;.&quot;body&quot; LIKE &#39;%FIRST POST%&#39;))
+</code></pre></div>
+<p>`</p>
+
+<p><strong>Remember:</strong> joins will return duplicate rows if your conditions don’t prevent it, so you might want to tack on a uniq as well.</p>
+
+<h2 id="toc_7">Intelligent hash condition mapping</h2>
+
+<p>Yeah, long name. I don&#39;t know what else to call it though.</p>
+
+<p>This is one of those things I hope you find so intuitive that you forget it wasn’t built in already.</p>
+
+<p>PredicateBuilder (the part of ActiveRecord responsible for turning your conditions hash into a valid SQL query) will allow you to nest conditions in order to specify a table that the conditions apply to:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  Article.joins(:comments).where(:comments =&gt; {:body =&gt; &#39;hey&#39;}).to_sql
+  =&gt; SELECT &quot;articles&quot;.* FROM &quot;articles&quot; INNER JOIN &quot;comments&quot;
+     ON &quot;comments&quot;.&quot;article_id&quot; = &quot;articles&quot;.&quot;id&quot;
+     WHERE (&quot;comments&quot;.&quot;body&quot; = &#39;hey&#39;)
+</code></pre></div>
+<p>`</p>
+
+<p>This feels pretty magical at first, but the magic quickly breaks down. Consider an association named :other_comments that is just a condition against comments:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  Article.joins(:other_comments).where(
+    :other_comments =&gt; {:body =&gt; &#39;hey&#39;}
+  ).to_sql
+  =&gt; ActiveRecord::StatementInvalid: No attribute named `body`
+     exists for table `other_comments`
+</code></pre></div>
+<p>`</p>
+
+<p><em>Ick.</em> This is because the query is being created against tables, and not against associations. You’d need to do…</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  Article.joins(:other_comments).where(:comments =&gt; {:body =&gt; &#39;hey&#39;})
+</code></pre></div>
+<p>`</p>
+
+<p>...instead. But not with MetaWhere:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  Article.joins(:other_comments).where(
+    :other_comments =&gt; {:body =&gt; &#39;hey&#39;}
+  ).to_sql
+  =&gt; SELECT &quot;articles&quot;.* FROM &quot;articles&quot;
+     INNER JOIN &quot;comments&quot; ON &quot;comments&quot;.&quot;article_id&quot; = &quot;articles&quot;.&quot;id&quot;
+     WHERE ((&quot;comments&quot;.&quot;body&quot; = &#39;hey&#39;))
+</code></pre></div>
+<p>`</p>
+
+<p>Of course, it’s even simpler with autojoin, but the general idea is that if an association with the name provided exists, MetaWhere::PredicateBuilder will build the conditions against that association’s table, before falling back to a standard table name scheme. It also handles nested associations:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">  Article.where(
+    :comments =&gt; {
+      :body =&gt; &#39;yo&#39;,
+      :moderations =&gt; [:value &lt; 0]
+    },
+    :other_comments =&gt; {:body =&gt; &#39;hey&#39;}
+  ).autojoin.to_sql
+  =&gt; SELECT &quot;articles&quot;.* FROM &quot;articles&quot;
+     INNER JOIN &quot;comments&quot; ON &quot;comments&quot;.&quot;article_id&quot; = &quot;articles&quot;.&quot;id&quot;
+     INNER JOIN &quot;moderations&quot; ON &quot;moderations&quot;.&quot;comment_id&quot; = &quot;comments&quot;.&quot;id&quot;
+     INNER JOIN &quot;comments&quot; &quot;other_comments_articles&quot;
+       ON &quot;other_comments_articles&quot;.&quot;article_id&quot; = &quot;articles&quot;.&quot;id&quot;
+    WHERE ((&quot;comments&quot;.&quot;body&quot; = &#39;yo&#39; AND &quot;moderations&quot;.&quot;value&quot; &lt; 0
+      AND &quot;other_comments_articles&quot;.&quot;body&quot; = &#39;hey&#39;))
+</code></pre></div>
+<p>`</p>
+
+<p>I&#39;ll admit this is a contrived example, but I hope it illustrates the feature all the same. I&#39;m sure you&#39;ll find some uses for this. For instance, it lets you dynamically build up a conditions hash traversing your model associations, without worrying about what the eventual table aliases will be. MetaWhere will work all of that out for you.</p>
+
+<p>That&#39;s it for now. Let me know what you think, either in this post, or on <a href="http://twitter.com/erniemiller">Twitter</a>!</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

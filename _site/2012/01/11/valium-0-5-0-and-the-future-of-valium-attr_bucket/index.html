@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Valium 0.5.0, and the future of Valium/attr_bucket</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Valium 0.5.0, and the future of Valium/attr_bucket</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>I just released Valium 0.5.0. If you were getting single-element array values back when using value(s)_of against a loaded collection, this is now fixed. Thanks to <a href="https://github.com/gamov">gamov</a> for the report! In other news, if you&#39;ve been following Rails 3.2 news, you may have noticed that Rails core is getting functionality very similar to Valium and attr_bucket, two of my smaller gems. What&#39;s that mean for these gems?</p>
+
+<h2 id="toc_0">Pluckety pluck pluck</h2>
+
+<p>First up, Rails 3.2 has added a pluck method, which functions a lot like Valium, minus the ability to re-use already-loaded attributes and select multiple columns. I <a href="https://github.com/rails/rails/pull/3871">made an attempt</a> to get the Valium implementation in to replace pluck, but it was rejected. Valium is currently working just fine for all 3.x versions of Rails, so given the missing functionality (and unfortunate naming) of pluck, I&#39;ll continue to maintain it. It&#39;s a small enough library that the maintenance overhead is minimal.</p>
+
+<h2 id="toc_1">The attribute store</h2>
+
+<p>Rails 3.2 has also added something called the <a href="http://edgeguides.rubyonrails.org/3_2_release_notes.html#active-record">Active Record Store</a>. At first glance, it looks pretty similar to <a href="http://erniemiller.org/projects/attr_bucket/">attr_bucket</a>, a library I cooked up last year to satisfy a need in one of my own apps. It allows for a simple database-backed key-value store that piggybacks on the AR serialized attribute support.</p>
+
+<p>Based on a quick review of the <a href="https://github.com/rails/rails/blob/master/activerecord/lib/active_record/store.rb">Active Record Store code</a>, the implementation in core is, similarly to pluck, pretty simplistic. At this point, I plan to continue to maintain attr_bucket as well. It&#39;s way overdue for some love to allow the use of alternate coders and such in 3.1+.</p>
+
+<h2 id="toc_2">Conclusion</h2>
+
+<p>In the end, the increased visibility for this kind of functionality in core should only be good for Valium and attr_bucket, as people who may not have been aware that such functionality had already been developed will now have reason to go looking for gems when they exhaust the core implementations&#39; capabilities. As is so often the case in open source, everyone wins. :)</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

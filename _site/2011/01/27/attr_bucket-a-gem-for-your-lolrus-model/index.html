@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>attr_bucket, A Gem for Your Lolrus Model</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">attr_bucket, A Gem for Your Lolrus Model</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Good evening, Internet! I hope you had a wonderful and productive workday. Now, with those pleasantries out of the way, I&#39;d like to point you in the direction of a little gem called <a href="http://erniemiller.org/projects/attr_bucket">attr_bucket</a> that I am regretful for having written even as I type this blog post suggesting you go try it. That is because this gem, while tiny and unassuming, has tremendous potential for evil.</p>
+
+<h2 id="toc_0">Evil? Sign me up for some of that!</h2>
+
+<p>OK, then. So here&#39;s the situation.</p>
+
+<p>So you have a bunch of things you need to attach to different types of other things. &quot;Hah!&quot; you say, &quot;this looks like a job for a polymorphic association!&quot; And indeed it is. So you polymorphic-ize that stuff up before it knows what&#39;s coming. We&#39;ll call the first things attachments, and the other things attachables, because everyone knows when you are polymorphic-izing stuff up, words start ending in -able.</p>
+
+<p>So then you run into a problem. The types of things you want to attach are different. Your attachments are all <em>pretty much</em> the same, except for one or two things. These one or two things aren&#39;t particularly interesting except when it comes time to display the attachments -- a bit of text here, a number or boolean over there, but they need a place to live. You really don&#39;t want to have several different models, with several different tables, all with polymorphic belongs_to associations, mostly because you can&#39;t think of that many &quot;-able&quot; words.</p>
+
+<p>So you want to use STI, but now you&#39;re looking at doing some kind of filthy hack, just to handle those one-off attributes. Do you put extra columns, properly named, for each of the extra attributes in the different types of attachments? Maybe you create a couple of generic string columns, a couple of booleans, and so on, and give them the proper &quot;names&quot; via virtual attributes?</p>
+
+<p>Sure, that would work, but something about it would feel wrong. And you just <em>know</em> the client is going to want to add more types of stuff, with lots more wrongness down the road. So, what&#39;s a hacker to do? I&#39;ll tell you what: <strong>Embrace the wrongness, and go all out with it.</strong></p>
+
+<h2 id="toc_1">Enter attr_bucket</h2>
+
+<p>So, it occurs to you that you don&#39;t really need to search by any of these extra bits of data. They just need to be there when you ask for them once you&#39;ve loaded up the attachment. It&#39;d be great if you could just throw them all in some sort of... bucket... and they would come along for the ride when you loaded the attachment. Well, you could normalize the crap out of things and have an extra_attributes table with attribute names and extra joins and pivots and... and... argh. No. How about some creative (ab)use of serialization?</p>
+
+<p>So you start serializing a bucket text attribute, and throwing stuff in a hash in it, but then you need to be sure to make these &quot;bucket&quot; attributes act enough like &quot;real&quot; attributes to do validations, which means you need to create accessors for them, and whatnot. Then you write a gem, and you call it <a href="http://erniemiller.org/projects/attr_bucket">attr_bucket</a>.</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">class Attachment &lt; ActiveRecord::Base
+  belongs_to :attachable, :polymorphic =&gt; true
+  # t.integer :attachable_id
+  # t.string :attachable_type
+  # t.string :type
+  # t.string :subtype
+  # t.string :title
+  # t.text :bucket
+  # t.string :data_file_name
+  # t.string :data_content_type
+  # t.integer :data_file_size
+  # t.datetime :data_updated_at
+end
+
+class Link &lt; Attachment
+  attr_bucket :bucket =&gt; [:url, :short_title]
+  validates_presence_of :title, :url # :title is a &quot;real&quot; attribute, :url isn&#39;t
+end
+
+class PurchaseableThingWithImage &lt; Attachment
+  attr_bucket :bucket =&gt; [:details, :purchase_url]
+
+  validates_presence_of :title, :purchase_url
+
+  has_attached_file :data
+end
+</code></pre></div>
+<p>`</p>
+
+<p>You get the idea. There&#39;s a hash syntax as well, for specifying typecasts. Anyway, go bask in the evil at the <a href="http://erniemiller.org/projects/attr_bucket">project page</a>, or check it out at <a href="http://github.com/ernie/attr_bucket">GitHub</a>.</p>
+
+<p>One last note: of course, attr_bucket is aliased as i_has_a_bucket. You&#39;re welcome, Internet.</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

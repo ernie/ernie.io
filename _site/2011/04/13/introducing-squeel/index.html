@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Introducing Squeel!</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Introducing Squeel!</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Not too long ago, I <a href="http://erniemiller.org/2011/04/01/ransack-the-library-formerly-known-as-metasearch-2-0/">mentioned</a> that a rename for MetaWhere 2.0 was coming. It&#39;s here, and the new name is <a href="https://github.com/ernie/squeel">Squeel</a>. A lot has happened since my <a href="http://erniemiller.org/2011/02/18/the-metawhere-2-0-rewrite/">post about the rewrite</a> a couple months ago, but before we get into that, a bit about the name...</p>
+
+<h2 id="toc_0">Why Squeel?</h2>
+
+<p>A few reasons:</p>
+
+<ol>
+<li>It&#39;s fun to say. Go ahead. Try it. SQUEEEEEEEEEL!</li>
+<li>It&#39;s an anagram for &quot;sequel,&quot; which is the way most folks seem to pronounce SQL. I contend that squeel is as valid a pronunciation as sequel, since there isn&#39;t a vowel to be found in that acronym. Or squirrel. Before you ask, I checked with <a href="http://twitter.com/jeremyevans0">Jeremy Evans</a>, lead developer of <a href="http://sequel.rubyforge.org/">Sequel</a>, and he was totally cool with the name choice.</li>
+<li>SQL is a pig. Squeel makes an attempt to put some lipstick on it. (this slogan <a href="https://gist.github.com/915852#gistcomment-26930">inspired</a> by @tenderlove)</li>
+</ol>
+
+<h2 id="toc_1">So, what&#39;s new?</h2>
+
+<p>For starters, you can now toss predicates, ANDs, ORs, etc on the value side of a conditions hash, and Squeel will know that the key must be an association name. This is useful shorthand to place multiple conditions against a single association, like this:</p>
+<div class="highlight"><pre><code class="ruby">    <span class="no">Person</span><span class="o">.</span><span class="n">joins</span><span class="p">{</span><span class="n">articles</span><span class="o">.</span><span class="n">comments</span><span class="p">}</span><span class="o">.</span>
+           <span class="n">where</span><span class="p">{</span> <span class="p">{</span>
+             <span class="n">articles</span><span class="o">.</span><span class="n">comments</span> <span class="o">=&gt;</span> <span class="p">(</span>
+               <span class="nb">id</span><span class="o">.</span><span class="n">in</span><span class="p">(</span><span class="o">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="o">]</span><span class="p">)</span> <span class="o">|</span> <span class="n">body</span><span class="o">.</span><span class="n">matches</span><span class="p">(</span><span class="s1">&#39;First post!%&#39;</span><span class="p">)</span>
+             <span class="p">)</span>
+           <span class="p">}}</span><span class="o">.</span><span class="n">to_sql</span>
+    <span class="o">=&gt;</span> <span class="no">SELECT</span> <span class="s2">&quot;people&quot;</span><span class="o">.</span><span class="n">*</span> <span class="no">FROM</span> <span class="s2">&quot;people&quot;</span>
+       <span class="no">INNER</span> <span class="no">JOIN</span> <span class="s2">&quot;articles&quot;</span> <span class="no">ON</span> <span class="s2">&quot;articles&quot;</span><span class="o">.</span><span class="s2">&quot;person_id&quot;</span> <span class="o">=</span> <span class="s2">&quot;people&quot;</span><span class="o">.</span><span class="s2">&quot;id&quot;</span>
+       <span class="no">INNER</span> <span class="no">JOIN</span> <span class="s2">&quot;comments&quot;</span> <span class="no">ON</span> <span class="s2">&quot;comments&quot;</span><span class="o">.</span><span class="s2">&quot;article_id&quot;</span> <span class="o">=</span> <span class="s2">&quot;articles&quot;</span><span class="o">.</span><span class="s2">&quot;id&quot;</span>
+       <span class="no">WHERE</span> <span class="p">((</span><span class="s2">&quot;comments&quot;</span><span class="o">.</span><span class="s2">&quot;id&quot;</span> <span class="no">IN</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+         <span class="no">OR</span> <span class="s2">&quot;comments&quot;</span><span class="o">.</span><span class="s2">&quot;body&quot;</span> <span class="no">LIKE</span> <span class="s1">&#39;First post!%&#39;</span><span class="p">))</span>
+</code></pre></div>
+<h2 id="toc_2">Operators</h2>
+
+<p>You can also use operators against columns as you can in regular SQL:</p>
+<div class="highlight"><pre><code class="ruby">    <span class="n">relation</span> <span class="o">=</span> <span class="no">Person</span><span class="o">.</span><span class="n">select</span><span class="p">{</span><span class="o">[</span><span class="nb">id</span><span class="p">,</span> <span class="p">(</span><span class="nb">id</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">as</span><span class="p">(</span><span class="s1">&#39;id_plus_one&#39;</span><span class="p">)</span><span class="o">]</span><span class="p">}</span><span class="o">.</span>
+                      <span class="n">where</span><span class="p">(</span><span class="s1">&#39;id_plus_one = 2&#39;</span><span class="p">)</span>
+    <span class="n">relation</span><span class="o">.</span><span class="n">to_sql</span>
+    <span class="o">=&gt;</span> <span class="no">SELECT</span> <span class="s2">&quot;people&quot;</span><span class="o">.</span><span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="s2">&quot;people&quot;</span><span class="o">.</span><span class="s2">&quot;id&quot;</span> <span class="o">+</span> <span class="mi">1</span> <span class="no">AS</span> <span class="n">id_plus_one</span> <span class="no">FROM</span> <span class="s2">&quot;people&quot;</span>
+       <span class="no">WHERE</span> <span class="p">(</span><span class="n">id_plus_one</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">relation</span><span class="o">.</span><span class="n">first</span><span class="o">.</span><span class="n">id</span>
+    <span class="o">=&gt;</span> <span class="mi">1</span>
+</code></pre></div>
+<p>Standard mathematical operators (+, -, *, /) are supported, but you can also use other operators with #op. For example, here&#39;s one with the standard SQL concatenation operator:</p>
+<div class="highlight"><pre><code class="ruby">    <span class="n">relation</span> <span class="o">=</span> <span class="no">Person</span><span class="o">.</span><span class="n">select</span><span class="p">{</span><span class="nb">name</span><span class="o">.</span><span class="n">op</span><span class="p">(</span><span class="s1">&#39;||&#39;</span><span class="p">,</span> <span class="s1">&#39;-diddly&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">as</span><span class="p">(</span><span class="n">flanderized_name</span><span class="p">)}</span>
+    <span class="n">relation</span><span class="o">.</span><span class="n">to_sql</span>
+    <span class="o">=&gt;</span> <span class="no">SELECT</span> <span class="s2">&quot;people&quot;</span><span class="o">.</span><span class="s2">&quot;name&quot;</span> <span class="o">||</span> <span class="s1">&#39;-diddly&#39;</span> <span class="no">AS</span> <span class="n">flanderized_name</span> <span class="no">FROM</span> <span class="s2">&quot;people&quot;</span>
+    <span class="n">relation</span><span class="o">.</span><span class="n">first</span><span class="o">.</span><span class="n">flanderized_name</span>
+    <span class="o">=&gt;</span> <span class="s2">&quot;Aric Smith-diddly&quot;</span>
+</code></pre></div>
+<h2 id="toc_3">Subqueries</h2>
+
+<p>A longstanding request for MetaWhere, you can now easily use subqueries as a value for an IN query. Just pass an ActiveRecord::Relation as the value:</p>
+<div class="highlight"><pre><code class="ruby">    <span class="n">relation</span> <span class="o">=</span> <span class="no">Article</span><span class="o">.</span><span class="n">where</span><span class="p">{</span><span class="n">person_id</span><span class="o">.</span><span class="n">in</span><span class="p">(</span>
+      <span class="no">Person</span><span class="o">.</span><span class="n">select</span><span class="p">{</span><span class="nb">id</span><span class="p">}</span><span class="o">.</span><span class="n">where</span><span class="p">{</span><span class="nb">name</span><span class="o">.</span><span class="n">in</span><span class="p">(</span><span class="o">[</span><span class="s1">&#39;Aric Smith&#39;</span><span class="p">,</span> <span class="s1">&#39;Gladyce Kulas&#39;</span><span class="o">]</span><span class="p">)}</span>
+    <span class="p">)}</span>
+    <span class="n">relation</span><span class="o">.</span><span class="n">to_sql</span>
+    <span class="o">=&gt;</span> <span class="no">SELECT</span> <span class="s2">&quot;articles&quot;</span><span class="o">.</span><span class="n">*</span> <span class="no">FROM</span> <span class="s2">&quot;articles&quot;</span>
+       <span class="no">WHERE</span> <span class="s2">&quot;articles&quot;</span><span class="o">.</span><span class="s2">&quot;person_id&quot;</span> <span class="no">IN</span> <span class="p">(</span>
+         <span class="no">SELECT</span> <span class="s2">&quot;people&quot;</span><span class="o">.</span><span class="s2">&quot;id&quot;</span> <span class="no">FROM</span> <span class="s2">&quot;people&quot;</span>
+         <span class="no">WHERE</span> <span class="s2">&quot;people&quot;</span><span class="o">.</span><span class="s2">&quot;name&quot;</span> <span class="no">IN</span> <span class="p">(</span><span class="s1">&#39;Aric Smith&#39;</span><span class="p">,</span> <span class="s1">&#39;Gladyce Kulas&#39;</span><span class="p">)</span>
+       <span class="p">)</span>
+</code></pre></div>
+<p>That&#39;s it for now. If you&#39;re using edge Rails, please give it a try. Or, just clone the repo and play around in rake console. I hope to have Squeel ready for production use by the time I attend RailsConf next month. Let me know what you&#39;d like to see!</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

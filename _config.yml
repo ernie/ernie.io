@@ -1,0 +1,13 @@
+auto: true
+markdown: redcarpet
+redcarpet:
+  extensions: ["no_intra_emphasis", "fenced_code_blocks", "autolink", "strikethrough", "superscript", "with_toc_data"]
+permalink: /:year/:month/:day/:title
+pygments: true
+url: http://erniemiller.org
+name: Ernie Miller
+description: 'No, I don&#039;t work in NYC, DC, or the valley, and I&#039;m cool with that.'
+exclude:
+- Gemfile
+- Gemfile.lock
+- README.md

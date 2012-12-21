@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Ruby Tidbit: Include vs Extend with Module Class Variables</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Ruby Tidbit: Include vs Extend with Module Class Variables</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Ruby class variables don&#39;t see a lot of use, largely due to one of their more interesting properties -- inheriting classes see (and modify) the same object as their parent. Still, you will at some point find yourself using them, so it&#39;s good to understand as much as possible about their behavior. Since modules can have &quot;class variables&quot;, I ran a quick experiment last night to see how they behaved. I found the result a little surprising, so I thought I would share.</p>
+
+<h2 id="toc_0">Modules are Inheritance</h2>
+
+<p>First, a quick reminder. Module inclusion in Ruby is inheritance. To demonstrate:</p>
+<div class="highlight"><pre><code class="text">module Foo
+  @@foo = &#39;foo&#39;
+end
+
+class Bar
+  include Foo
+end
+
+Bar.ancestors.include?(Foo) # =&gt; true
+</code></pre></div>
+<p>Module extension adds the module&#39;s methods to the extending object&#39;s singleton class. So, as you might expect:</p>
+<div class="highlight"><pre><code class="text">class Baz
+  extend Foo
+end
+
+Baz.singleton_class.ancestors.include?(Foo) # =&gt; true
+</code></pre></div>
+<p>This is because extending the Foo module on Baz is the same as:</p>
+<div class="highlight"><pre><code class="text">Baz.singleton_class.send :include, Foo
+</code></pre></div>
+<p>When I say &quot;the same,&quot; I mean it. Here&#39;s the relevant code from MRI (eval.c):</p>
+<div class="highlight"><pre><code class="text">void
+rb_extend_object(VALUE obj, VALUE module)
+{
+    rb_include_module(rb_singleton_class(obj), module);
+}
+</code></pre></div>
+<h2 id="toc_1">So?</h2>
+
+<p>Yeah, you know all this. OK, fine. Did you expect this? I didn&#39;t.</p>
+<div class="highlight"><pre><code class="text">Bar.class_variable_get :@@foo # =&gt; &quot;foo&quot;
+Baz.singleton_class.class_variable_get :@@foo
+# =&gt; NameError: uninitialized class variable @@foo in Class
+</code></pre></div>
+<p>I did a bit more digging, and it would appear that rb_include_module (which, by the way, is known as Module#append_features in Ruby-land, in a clear attempt to screw with my brain) doesn&#39;t actually append constants and class variables from a module to a singleton, but does add the module&#39;s instance methods. This is from experimentation only -- mentally parsing through the many #defines invoked in rb_include_module and include_class_new (which does the actual appending) was giving me a headache, and I suspect digging deeper would turn this from a Tidbit post into something more substantial, which I don&#39;t have time to write up, anyway. I&#39;d welcome explanation from someone with deeper insight into MRI internals, though! :)</p>
+
+<p>Anyway, that&#39;s it for now -- hope you found this little tidbit as interesting as I did!</p>
+
+<h2 id="toc_2">[Update] BUT WAIT, THERE&#39;S MORE!!</h2>
+
+<p>So, I had a few minutes to play around this evening, and I decided to see how JRuby and Rubinius handled this situation. I&#39;m glad I did! As it turns out, both JRuby and Rubinius do what I initially expected to see:</p>
+<div class="highlight"><pre><code class="text">Baz.singleton_class.class_variable_get :@@foo # =&gt; &quot;foo&quot;
+</code></pre></div>
+<p>So, now I guess the question (in absence of an official Ruby spec) is whether or not this means the behavior in MRI is a bug.</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

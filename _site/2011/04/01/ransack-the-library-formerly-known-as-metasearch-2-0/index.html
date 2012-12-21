@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Ransack, the library formerly known as MetaSearch 2.0</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Ransack, the library formerly known as MetaSearch 2.0</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>A couple of nights ago, I pushed <a href="https://github.com/ernie/ransack">Ransack</a> to GitHub. What&#39;s Ransack? Well, previously I was calling it MetaSearch 2.0, and it&#39;s a complete rewrite, not unlike the MetaWhere 2.0 development in the <a href="https://github.com/ernie/meta_where/tree/rewrite">rewrite</a> branch (a name change is also forthcoming for MW 2.0, if you&#39;re curious). Why change names? A few reasons:</p>
+
+<h2 id="toc_0">The current name sucks</h2>
+
+<p>Let&#39;s get this one out of the way early. I chose the name for MetaSearch as a minor tie-in to this blog&#39;s URL, and because &quot;metasearch&quot; was a real word. The downside? The real meaning of &quot;metasearch&quot; is something entirely different, but still search-related. This means the name is unintentionally misleading.</p>
+
+<h2 id="toc_1">&quot;Ransack&quot; is an awesome word</h2>
+
+<p>It just is. Come on. Plus, this morning I saw this in my GitHub stream, which just screams with anarchic excellence.</p>
+
+<p><a href="http://erniemiller.org/wp-content/uploads/2011/04/madman-ransack.png"><img src="http://erniemiller.org/wp-content/uploads/2011/04/madman-ransack.png" alt=""></a></p>
+
+<h2 id="toc_2">Freedom to reinvent</h2>
+
+<p>There are going to be a whole lot of changes between how Ransack works, and how MetaSearch worked. A name change frees me up from preconceptions in a way that even a major version number increment just can&#39;t do. Since I&#39;ve already established that the old name sucked, it was an easy choice.</p>
+
+<h2 id="toc_3">Changes? What kind of changes?</h2>
+
+<p>I&#39;m still sorting those out.</p>
+
+<p>The most obvious, though, will be an attempt at decoupling the library from ActiveRecord as much as possible. I&#39;m not intimately familiar with DataMapper internals, but my aim is to give someone who is familiar with DM the tools they need to make this happen, via a suitable <a href="https://github.com/ernie/ransack/blob/master/lib/ransack/adapters/active_record/context.rb">context</a>. To support this change, I won&#39;t be making any assumptions about what should be delegated to the underlying AR::Relation anymore -- because it may not even be a relation. You&#39;ll get at the search result object by calling @search.result, and you can do with it whatever you like. The goal of any adapter&#39;s context should be to return an object that makes sense for this adapter.</p>
+
+<p>Additionally, I&#39;ll be rethinking the way that associations and attributes are authorized for search, and how to approach custom search methods.</p>
+
+<p>The biggest change, though, is the move toward enabling more complex search forms through Rails&#39; support for nested attributes in parameters. While Ransack will continue to support ghost methods for setting search parameters in a simple fashion, such as...</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">&lt;%= search_form_for @q do |f| %&gt;
+  &lt;%= f.label :title_contains %&gt;
+  &lt;%= f.text_field :title_contains %&gt;
+&lt;% end %&gt;
+</code></pre></div>
+<p>`</p>
+
+<p>...it will be adding support for building up a query using collections that largely mimic the way that ActiveRecord&#39;s nested attributes work with fields_for, matched with some customized form helpers. For example:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">&lt;%= search_form_for @q, :url =&gt; search_people_path, :html =&gt; {:method =&gt; :post} do |f| %&gt;
+  &lt;%= content_for :document_ready do %&gt;
+    &lt;%= grouping_templates f %&gt;
+  &lt;% end %&gt;
+
+  &lt;%= f.sort_fields do |s| %&gt;
+    &lt;%= render &#39;sort_fields&#39;, :f =&gt; s %&gt;
+  &lt;% end %&gt;
+  &lt;p&gt;&lt;%= link_to_add_fields &quot;Add Sort&quot;, f, :sort %&gt;&lt;/p&gt;
+
+  &lt;%= f.condition_fields do |c| %&gt;
+    &lt;%= render &#39;condition_fields&#39;, :f =&gt; c %&gt;
+  &lt;% end %&gt;
+  &lt;p&gt;&lt;%= link_to_add_fields &quot;Add Condition&quot;, f, :condition %&gt;&lt;/p&gt;
+
+  &lt;%= f.and_fields do |n| %&gt;
+    &lt;%= render &#39;and_fields&#39;, :f =&gt; n %&gt;
+  &lt;% end %&gt;
+  &lt;p&gt;&lt;%= link_to_add_fields &quot;Add And&quot;, f, :and %&gt;&lt;/p&gt;
+
+  &lt;%= f.or_fields do |o| %&gt;
+    &lt;%= render &#39;or_fields&#39;, :f =&gt; o %&gt;
+  &lt;% end %&gt;
+  &lt;p&gt;&lt;%= link_to_add_fields &quot;Add Or&quot;, f, :or %&gt;&lt;/p&gt;
+
+  &lt;%= f.submit %&gt;
+&lt;% end %&gt;
+</code></pre></div>
+<p>`</p>
+
+<p>The bad news: nested attributes make for some seriously verbose parameters, which means we need to submit via POST instead of the more RESTfully-correct GET. :( The good news? Advanced search forms with functionality like this (excuse the ugly -- this is a proof of concept, not a fashion show):</p>
+
+<p>This will allow you to provide advanced search form capabilities that are far beyond what is easily possible with MetaSearch, today.</p>
+
+<p>That&#39;s all I&#39;ve got, for now. Thanks for reading/watching!</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

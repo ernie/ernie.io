@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Ruby Tidbit: String, the original value object</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Ruby Tidbit: String, the original value object</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Recently, a really great article was published over on the <a href="http://blog.codeclimate.com/">Code Climate Blog</a>. Titled <a href="http://blog.codeclimate.com/blog/2012/10/17/7-ways-to-decompose-fat-activerecord-models/">&quot;7 Patterns to Refactor Fat ActiveRecord Models&quot;</a>, it&#39;s a must read for everyone who works with Rails. If you haven&#39;t read it, go do so.</p>
+
+<p>Seriously. I&#39;ll wait.</p>
+
+<p>Anyway, at the very top of this list is a recommendation to extract value objects, and it got me thinking about a pattern I really like, which I wanted to share with you today.</p>
+
+<p>In my day to day work, my value objects most often represent some special kind of string. A &quot;slug&quot; for a URL, a tag name, a specially formatted record name... whatever. </p>
+
+<p>When that formatting logic needs to be reused, I&#39;ve often seen code that places it into a mixin. Instead, I&#39;ve taken to creating a value object by subclassing string, allowing simple reuse of the formatting logic anywhere in the codebase, and the ability to check the class of the object, to see if it&#39;s been formatted. A couple of examples:</p>
+
+<p>Aformentioned &quot;slug&quot;:</p>
+<div class="highlight"><pre><code class="text">class Slug &lt; String
+
+  def initialize(object)
+   object = object.to_s.downcase.gsub(/[^0-9a-z]+/, &#39;-&#39;).gsub(/^-|-$/, &#39;&#39;)
+   super
+  end
+
+end
+</code></pre></div>
+<p>A formatted &quot;record name&quot; (name attribute on an ActiveRecord object) -- I use a unique index on the column, so I want to make sure the records are formatted consistently to avoid differences in spacing (that people might not immediately notice) from causing success/failure:</p>
+<div class="highlight"><pre><code class="text">class RecordName &lt; String
+
+  def initialize(object)
+   object = object.to_s.strip.gsub(/\s+/, &#39; &#39;)
+   super
+  end
+
+end
+</code></pre></div>
+<p>Ruby treats String subclasses just like strings. Unlike the kinds of equality tests you might implement in your own objects, no check is first made that both classes are the same, and it doesn&#39;t matter which side of the operator you put them on. So:</p>
+<div class="highlight"><pre><code class="text">Slug.new(&quot;Unformatted Text!&quot;) == &#39;unformatted-text&#39; # =&gt; true
+&#39;unformatted-text&#39; == Slug.new(&quot;Unformatted Text!&quot;) # =&gt; true
+</code></pre></div>
+<p>Now, you can check that the string you&#39;re receiving has been formatted elsewhere in the codebase without a regexp, and format it if needed:</p>
+<div class="highlight"><pre><code class="text">str = Slug.new(str) unless str.is_a? Slug
+</code></pre></div>
+<p>If you&#39;re concerned about mutability, you can always freeze in the initializer -- I prefer to adhere to a contract that I won&#39;t mutate these objects. Or, with some additional work, the mutator methods could be updated to support the formatting requirements, too.</p>
+
+<p>Now, a final example that yields somewhat mixed results: a refactoring of the Rating class in the article at Code Climate.</p>
+
+<p>A case could be made that a Rating is, in fact, a special kind of string. It has a value from A-F, allows comparison against other things in string form, hashes like its string value, etc. The comparison order being reversed, however, removes much of the benefit of &quot;being a string,&quot; since we can&#39;t use strings and ratings on either side of all operators, as above.</p>
+<div class="highlight"><pre><code class="text">class Rating &lt; String
+
+  def initialize(object)
+    object = cost_to_rating(object) if Numeric === object
+    object = object.to_s.upcase
+    raise ArgumentError, &quot;Ratings are A-F!&quot; unless (&#39;A&#39;..&#39;F&#39;).include? object
+    super
+  end
+
+  def &lt;=&gt;(other)
+    val = super and -val
+  end
+  alias better_than? &gt;
+  alias worse_than? &lt;
+
+  private
+
+  def cost_to_rating(cost)
+    case cost
+    when 0..2
+      &#39;A&#39;
+    when 2..4
+      &#39;B&#39;
+    when 4..8
+      &#39;C&#39;
+    when 8..16
+      &#39;D&#39;
+    else
+      &#39;F&#39;
+    end
+  end
+
+end
+</code></pre></div>
+<p>To be clear, if your object differs significantly enough from a string (as above) then you probably want to reconsider using this pattern. For quick and easily reusable formatting consistency that fits your domain model, however? The original value object, String, is hard to beat.</p>
+
+<p>[Update] To be even clearer, this pattern is for value objects -- that is, you shouldn&#39;t be changing them. As nicholaides correctly points out in the comments below, Ruby does some voodoo to optimize certain string operations. Don&#39;t expect your custom initializer to be called on objects instantiated as a result of things like String#gsub.</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

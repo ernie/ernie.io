@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Why your Ruby class macros (might) suck (mine did)</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Why your Ruby class macros (might) suck (mine did)</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>An <a href="https://github.com/ernie/ransack/issues/96">issue on GitHub</a> just reminded me of a feature I added to Ransack a long while ago, but never got around to documenting. Sorry! :( Anyway, here&#39;s a quick writeup. I&#39;ll try and find time to get something written up for the official documentation as well, soon, if Ryan doesn&#39;t beat me to it. But this post is about more than how to limit searches in Ransack. It&#39;s about how I was stupid, and how I learned to be less stupid.</p>
+
+<h2 id="toc_0">How it worked in MetaSearch</h2>
+
+<p>So, with MetaSearch, you could just use the attr_searchable and assoc_searchable class macros in order to define a list of attributes or associations that could be searched/traversed on a given base model. This was one of those things I did that seemed clever at the time, but was really pretty stupid of me. Sorry, again. :(</p>
+
+<h2 id="toc_1">Why was it stupid to use a class macro?</h2>
+
+<p>It was stupid to use a class macro because Ruby already gives us all of the tools we need to exert much more powerful control over accessible attributes and associations: inheritance and super.</p>
+
+<h2 id="toc_2">How it works in Ransack</h2>
+
+<p>ActiveRecord::Base has a default implementation of two methods: ransackable_attributes and ransackable_associations. They&#39;re really simple. Here they are:</p>
+<div class="highlight"><pre><code class="text">def ransackable_attributes(auth_object = nil)
+  column_names + _ransackers.keys
+end
+
+def ransackable_associations(auth_object = nil)
+  reflect_on_all_associations.map {|a| a.name.to_s}
+end
+</code></pre></div>
+<p>That&#39;s it! They return the string names of all columns and any defined ransackers, or the names of all associations, respectively.</p>
+
+<p>You&#39;ll also note the acceptance of a single parameter, auth_object. When you call the search or ransack method on your model, you can provide a value for an :auth_object key in the options hash, which can be used in your own overridden methods. Putting this all together, you get the following example:</p>
+<div class="highlight"><pre><code class="text">class Article
+  def self.ransackable_attributes(auth_object = nil)
+    if auth_object == &#39;admin&#39;
+      super
+    else
+      super &amp; [&#39;title&#39;, &#39;body&#39;]
+    end
+  end
+end
+
+&gt; Article
+=&gt; Article(id: integer, person_id: integer, title: string, body: text) 
+&gt; Article.ransackable_attributes
+=&gt; [&quot;title&quot;, &quot;body&quot;] 
+&gt; Article.ransackable_attributes(&#39;admin&#39;)
+=&gt; [&quot;id&quot;, &quot;person_id&quot;, &quot;title&quot;, &quot;body&quot;] 
+&gt; Article.search(:id_eq =&gt; 1).result.to_sql
+=&gt; SELECT &quot;articles&quot;.* FROM &quot;articles&quot;  # Note that search param was ignored!
+&gt; Article.search({:id_eq =&gt; 1}, :auth_object =&gt; &#39;admin&#39;).result.to_sql
+=&gt; SELECT &quot;articles&quot;.* FROM &quot;articles&quot;  WHERE &quot;articles&quot;.&quot;id&quot; = 1
+</code></pre></div>
+<p>That&#39;s it! Hopefully, the next time you&#39;re writing a class macro, you&#39;ll pause a moment to consider whether there&#39;s a better way. If not, well... hey, now you know how to whitelist/blacklist attributes in Ransack, at least!</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

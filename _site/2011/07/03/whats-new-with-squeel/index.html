@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>What's new with Squeel?</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">What's new with Squeel?</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>Why, I&#39;m glad you asked! It&#39;s been a while since I&#39;ve made any updates about Squeel -- since before RailsConf, actually! A lot&#39;s been added since then.</p>
+
+<h2 id="toc_0">Improvements to in/not in with empty arrays</h2>
+
+<p>ARel converts an empty array to (NULL).  This means that calling Model.where{attribute.in []} would generate SQL that looks for a value IN (NULL). Equality tests against NULL are undefined, so IN queries work like you might expect -- none of the comparisons are true, so nothing is returned. NOT IN, however, is a different beast. Since equality tests against NULL are undefined, if you have a NULL in a NOT IN list, you will never get a row back, because while undefined isn&#39;t true, it isn&#39;t actually false, either. Squeel will now force an empty array to generate a true or false SQL string (1=1 or 1=0, respectively) when used with in/not in, so things behave as you would otherwise expect.</p>
+
+<h2 id="toc_1">Enhancements to subquery support</h2>
+
+<p>ActiveRecord::Relations can be supplied as function arguments or operation operands, and they&#39;ll behave as you might expect. You can also use subqueries in your select clause, for nifty tricks like this:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">subquery = Article.where(:person_id =&gt; 1).select(:id).order{id.desc}.limit(1)
+Person.where(:id =&gt; 1).select{[id, name, subquery.as(&#39;last_article_id&#39;)]}.to_sql
+=&gt; SELECT &quot;people&quot;.&quot;id&quot;, &quot;people&quot;.&quot;name&quot;, 
+     (
+       SELECT  &quot;articles&quot;.&quot;id&quot; FROM &quot;articles&quot;  
+       WHERE &quot;articles&quot;.&quot;person_id&quot; = 1 
+       ORDER BY &quot;articles&quot;.&quot;id&quot; DESC LIMIT 1
+     ) last_article_id
+   FROM &quot;people&quot;  WHERE &quot;people&quot;.&quot;id&quot; = 1
+</code></pre></div>
+<p>`</p>
+
+<h2 id="toc_2">Shorthand for SQL literals</h2>
+
+<p>Want to embed some ugly, low-level SQL strings inside your Squeel DSL block? Just use backticks:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">Person.where{name.like(&#39;Ernie%&#39;) &amp; `&#39;OH HAI SQL!&#39;`}.to_sql
+=&gt; SELECT &quot;people&quot;.* FROM &quot;people&quot;
+   WHERE ((&quot;people&quot;.&quot;name&quot; LIKE &#39;Ernie%&#39; AND &#39;OH HAI SQL!&#39;))
+</code></pre></div>
+<p>`</p>
+
+<h2 id="toc_3">Now with 500% more warm fuzzies</h2>
+
+<p>Squeel is now using <a href="http://travis-ci.org/">TravisCI</a> (which rocks, by the way) for testing. You can check out its latest build status <a href="http://travis-ci.org/ernie/squeel">here</a>.  As of this writing, specs are currently passing against MRI 1.8.7, 1.9.2, and head, Ruby Enterprise Edition, and Rubinius (1.x and 2.x). They&#39;re passing on JRuby for me, as well, but the TravisCI folks are still sorting out an issue with their JRuby platform.</p>
+
+<p>Side note: I can&#39;t recommend TravisCI enough. If you aren&#39;t using it, you should be.</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>

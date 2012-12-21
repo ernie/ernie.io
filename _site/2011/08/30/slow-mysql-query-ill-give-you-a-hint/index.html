@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Your Name" />
+    <title>Slow MySQL query? I'll give you a hint.</title>
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Slow MySQL query? I'll give you a hint.</a></h1>
+    </header>
+    <section>
+      <div class="content">
+  <div id="post">
+    <h1></h1>
+    <p>I have a confession to make: I&#39;ve placed too much trust in MySQL&#39;s query planner. By the phrase, &quot;too much trust,&quot; I mean to say, &quot;any trust, at all, ever.&quot; </p>
+
+<h2 id="toc_0">Simple Schema</h2>
+
+<p>So, consider the case of... Oh, pretty much any Rails application, anywhere. For purposes of this discussion, let&#39;s consider a simple blog, with articles and comments. Here&#39;s the schema:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">ActiveRecord::Schema.define do
+
+  create_table :articles, :force =&gt; true do |t|
+    t.string   :title
+    t.text     :body
+    t.boolean  :published, :null =&gt; false, :default =&gt; false
+    t.timestamps
+  end
+
+  create_table :comments, :force =&gt; true do |t|
+    t.belongs_to :article
+    t.string     :email
+    t.text       :body
+    t.timestamps
+  end
+
+  add_index :comments, :article_id
+
+end
+</code></pre></div>
+<p>`</p>
+
+<p>No rocket science here. Article has_many :comments and Comment belongs_to :article. We put an index on the article_id column in the comments table. There&#39;s a good chance we&#39;ll end up doing something like chaining from an association scope, which will result in a query for comments by article_id.</p>
+
+<h2 id="toc_1">Simple Select</h2>
+
+<p>Now, let&#39;s say we want to do something really simple, like post a list of the 3 most recent comments on our blog&#39;s homepage. But we only want to include comments against published articles, just in case we make a mistake and need to &quot;un-publish&quot; one later -- we don&#39;t want comments against articles a person can&#39;t read showing up on our homepage!</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">Comment.joins(:article).
+        where(:articles =&gt; {:published =&gt; true}).
+        order(&#39;comments.id desc&#39;).limit(3)
+</code></pre></div>
+<p>`</p>
+
+<p>This results in a query that looks like:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">SELECT  `comments`.* FROM `comments` 
+INNER JOIN `articles` ON `articles`.`id` = `comments`.`article_id` 
+WHERE `articles`.`published` = 1 
+ORDER BY comments.id desc 
+LIMIT 3
+</code></pre></div>
+<p>`</p>
+
+<h2 id="toc_2">Surprising Sluggishness!</h2>
+
+<p>All goes well for a few months. You post a bunch of articles, some of which end up with <strong>huge</strong> comment threads, because you&#39;re a master of your craft (or a master troll). Next thing you know, you&#39;ve got 100 articles, around 20,000 comments, and a big performance problem. That simple query you wrote above is taking over half a second to execute, every single time. All of that time, just to retrieve 3 records? Something has got to be wrong with that. You fire up an EXPLAIN, and you see this in your query plan:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">Using where; Using temporary; Using filesort
+</code></pre></div>
+<p>`</p>
+
+<p>A temporary table and a filesort? Really?? Then you notice that the query planner is starting off with the articles table and using the comments table&#39;s index on article_id for the join. You wonder for a moment if there is any likely scenario in which this is the most performant optimization plan for this query, given the ORDER and LIMIT you supplied.</p>
+
+<h2 id="toc_3">Subselect or Supplementation</h2>
+
+<p>The fix is easy enough. You can split things into two queries, either using something like <a href="http://erniemiller.org/2011/08/24/the-cure-for-activerecord-instantiation-anxiety-valium/">Valium</a> to get the valid article_ids first, then eliminating the need for the join, or (preferably) using a subquery in the DB:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text"># Rails 3.1 only (Or with Squeel)
+Comment.where(:article_id =&gt; Article.where(:published =&gt; true)).
+        order(&#39;comments.id desc&#39;).
+        limit(3)
+</code></pre></div>
+<p>`</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">SELECT  `comments`.* 
+FROM `comments`  
+WHERE `comments`.`article_id` 
+  IN (
+    SELECT `articles`.`id` 
+    FROM `articles`  
+    WHERE `articles`.`published` = 1
+  ) 
+ORDER BY comments.id desc 
+LIMIT 3
+</code></pre></div>
+<p>`</p>
+
+<p>An even easier and more performant way, in this case, is to just give MySQL a nudge in the right direction:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">Comment.from(&#39;comments use index (PRIMARY)&#39;).
+        joins(:article).
+        where(:articles =&gt; {:published =&gt; true}).
+        order(&#39;comments.id desc&#39;).limit(3)
+</code></pre></div>
+<p><code>
+</code></p>
+<div class="highlight"><pre><code class="text">SELECT  `comments`.* 
+FROM comments use index (PRIMARY)
+INNER JOIN `articles` ON `articles`.`id` = `comments`.`article_id` 
+WHERE `articles`.`published` = 1 
+ORDER BY comments.id desc 
+LIMIT 3
+</code></pre></div>
+<p>`</p>
+
+<h2 id="toc_4">Rage Rising</h2>
+
+<p>It&#39;s great that we have these workarounds available, but I find it more than a little disappointing that the results of <a href="https://gist.github.com/1181915">this benchmark script</a> comparing MySQL, PostgreSQL, and SQLite (yes, SQLite!) look like this:</p>
+
+<p>`</p>
+<div class="highlight"><pre><code class="text">                user     system      total        real
+mysql       0.020000   0.010000   0.030000 (  0.617876)
+sqlite      0.000000   0.000000   0.000000 (  0.001234)
+postgresql  0.000000   0.000000   0.000000 (  0.002423)
+</code></pre></div>
+<p>`</p>
+
+<p>If the query being described were something abnormal, I&#39;d understand. I expect to need hints and goofy hacks when optimizing an edge case. Not when doing something as simple as outlined above.</p>
+
+<p>Anyway, I hope the above explanation helps you implement workarounds in your own queries, or maybe gives you the last nudge you need to finally get around to checking out PostgreSQL. :)</p>
+
+  </div>
+</div>
+
+    </section>
+  </body>
+</html>
