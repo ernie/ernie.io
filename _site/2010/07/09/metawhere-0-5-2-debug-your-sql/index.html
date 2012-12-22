@@ -4,16 +4,16 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
-    <title>MetaWhere 0.5.2 - Debug your SQL</title>
+    <title>MetaWhere 0.5.2 - Debug your SQL - Ernie Miller</title>
   </head>
   <body>
     <header>
-      <h1><a href="/">MetaWhere 0.5.2 - Debug your SQL</a></h1>
+      <h1><a href="/">Ernie Miller</a></h1>
     </header>
     <section>
       <div class="content">
   <div id="post">
-    <h1></h1>
+    <h1>MetaWhere 0.5.2 - Debug your SQL</h1>
     <p>I just pushed version 0.5.2 of MetaWhere after some <a href="http://groups.google.com/group/rubyonrails-core/browse_thread/thread/cd51596294dbd897">discussion on the Rails core mailing list</a>, adding the debug_sql method. What&#39;s the difference between debug_sql and to_sql, you ask?</p>
 
 <p>While the to_sql method is a handy way to show your query, but <a href="http://erniemiller.org/2010/05/11/activerecord-relation-vs-arel/#to_sql">as I&#39;ve written about before</a>, it has its shortcomings. When your query is going to eager load some records and has conditions referencing the eager loaded tables, ActiveRecord changes its generated query, but to_sql is none the wiser. Enter debug_sql:</p>

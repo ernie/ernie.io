@@ -4,17 +4,134 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
-    <title>Advanced ActiveRecord 3 Queries with Arel</title>
+    <title>Advanced ActiveRecord 3 Queries with Arel - Ernie Miller</title>
   </head>
   <body>
     <header>
-      <h1><a href="/">Advanced ActiveRecord 3 Queries with Arel</a></h1>
+      <h1><a href="/">Ernie Miller</a></h1>
     </header>
     <section>
       <div class="content">
   <div id="post">
-    <h1></h1>
-    
+    <h1>Advanced ActiveRecord 3 Queries with Arel</h1>
+    <p>If you’ve been playing with Rails 3, you might not know that aside from the documented ways to construct your queries (chaining wheres with SQL fragments and hash conditions), there are some other nifty tricks waiting under the hood for you to discover.</p>
+
+<h2 id="toc_0">SELECT description FROM scenarios WHERE level = 101</h2>
+
+<p>Let’s take a look at a few simple AR 3 query scenarios. First, the typical SQL fragment with substitutions:</p>
+<div class="highlight"><pre><code class="ruby"><span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">-</span><span class="n">p378</span> <span class="o">&gt;</span> <span class="n">a</span> <span class="o">=</span> <span class="no">Article</span><span class="o">.</span><span class="n">scoped</span>
+<span class="o">=&gt;</span> <span class="c1">#&lt;ActiveRecord::Relation:0x00000102319880 ...&gt;</span>
+
+<span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">-</span><span class="n">p378</span> <span class="o">&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="s1">&#39;title like ?&#39;</span><span class="p">,</span> <span class="s1">&#39;%welcome%&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">to_sql</span>
+<span class="o">=&gt;</span> <span class="s2">&quot;SELECT     </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.* FROM       </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2"></span>
+<span class="s2">    WHERE     (title like &#39;%welcome%&#39;)&quot;</span>
+</code></pre></div>
+<p>As you know, you can chain calls together to create more complex queries, and ActiveRecord won’t generate the full query until it needs to:</p>
+<div class="highlight"><pre><code class="ruby"><span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">-</span><span class="n">p378</span> <span class="o">&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="s1">&#39;title like ?&#39;</span><span class="p">,</span> <span class="s1">&#39;%welcome%&#39;</span><span class="p">)</span><span class="o">.</span>
+    <span class="n">where</span><span class="p">(</span><span class="s1">&#39;body like ?&#39;</span><span class="p">,</span> <span class="s1">&#39;%greetings%&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">to_sql</span>
+<span class="o">=&gt;</span> <span class="s2">&quot;SELECT     </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.* FROM       </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2"></span>
+<span class="s2">    WHERE     (title like &#39;%welcome%&#39;)</span>
+<span class="s2">    AND (body like &#39;%greetings%&#39;)&quot;</span>
+</code></pre></div>
+<p>This works because ActiveRecord::Relation is keeping track of the building blocks of your query behind the scenes in a bunch of arrays: @where_values, @having_values, and so on. Let’s see what that looks like:</p>
+<div class="highlight"><pre><code class="ruby"><span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">-</span><span class="n">p378</span> <span class="o">&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="s1">&#39;title like ?&#39;</span><span class="p">,</span> <span class="s1">&#39;%welcome%&#39;</span><span class="p">)</span><span class="o">.</span>
+    <span class="n">where</span><span class="p">(</span><span class="s1">&#39;body like ?&#39;</span><span class="p">,</span> <span class="s1">&#39;%greetings%&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">where_values</span>
+<span class="o">=&gt;</span> <span class="o">[</span><span class="s2">&quot;title like &#39;%welcome%&#39;&quot;</span><span class="p">,</span> <span class="s2">&quot;body like &#39;%greetings%&#39;&quot;</span><span class="o">]</span>
+</code></pre></div>
+<p>Hmm. Just an array of SQL fragments. Not very interesting. What if we use hash conditions instead?</p>
+
+<h2 id="toc_1">All right now, wasn’t that fun? Let’s try something else!</h2>
+<div class="highlight"><pre><code class="ruby"><span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">-</span><span class="n">p378</span> <span class="o">&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="ss">:title</span> <span class="o">=&gt;</span> <span class="s1">&#39;welcome&#39;</span><span class="p">,</span> <span class="ss">:body</span> <span class="o">=&gt;</span> <span class="s1">&#39;greetings&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">where_values</span>
+<span class="o">=&gt;</span> <span class="o">[</span><span class="c1">#&lt;Arel::Predicates::Equality:0x000001020ee890 @operand1=&lt;Attribute title&gt;,</span>
+    <span class="vi">@operand2</span><span class="o">=</span><span class="s2">&quot;welcome&quot;</span><span class="o">&gt;</span><span class="p">,</span> <span class="c1">#&lt;Arel::Predicates::Equality:0x000001020ee778</span>
+    <span class="vi">@operand1</span><span class="o">=&lt;</span><span class="no">Attribute</span> <span class="n">body</span><span class="o">&gt;</span><span class="p">,</span> <span class="vi">@operand2</span><span class="o">=</span><span class="s2">&quot;greetings&quot;</span><span class="o">&gt;]</span>
+</code></pre></div>
+<p>Arel::Predicates::Equality, huh? Now this is much more interesting. Of course, equality conditions, while useful, aren’t nearly so handy as some other SQL operations. A few of these, as with AR 2.x, are available by passing different types of values in the conditions hash, such as Arrays and Ranges:</p>
+<div class="highlight"><pre><code class="ruby"> <span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">-</span><span class="n">p378</span> <span class="o">&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="ss">:title</span> <span class="o">=&gt;</span> <span class="o">[</span><span class="s1">&#39;welcome&#39;</span><span class="p">,</span> <span class="s1">&#39;greetings&#39;</span><span class="o">]</span><span class="p">,</span>
+    <span class="ss">:created_at</span> <span class="o">=&gt;</span> <span class="mi">3</span><span class="o">.</span><span class="n">days</span><span class="o">.</span><span class="n">ago</span> <span class="o">.</span><span class="n">.</span> <span class="no">Time</span><span class="o">.</span><span class="n">now</span><span class="p">)</span><span class="o">.</span><span class="n">where_values</span>
+<span class="o">=&gt;</span> <span class="o">[</span><span class="c1">#&lt;Arel::Predicates::In:0x00000102c43878 @operand1=&lt;Attribute title&gt;,</span>
+    <span class="vi">@operand2</span><span class="o">=[</span><span class="s2">&quot;welcome&quot;</span><span class="p">,</span> <span class="s2">&quot;greetings&quot;</span><span class="o">]&gt;</span><span class="p">,</span> <span class="c1">#&lt;Arel::Predicates::In:0x00000102c43798</span>
+    <span class="vi">@operand1</span><span class="o">=&lt;</span><span class="no">Attribute</span> <span class="n">created_at</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="vi">@operand2</span><span class="o">=</span><span class="no">Thu</span><span class="p">,</span> <span class="mi">25</span> <span class="no">Mar</span> <span class="mi">2010</span> <span class="mi">17</span><span class="p">:</span><span class="mo">02</span><span class="p">:</span><span class="mi">42</span> <span class="no">EDT</span> <span class="o">-</span><span class="mo">04</span><span class="p">:</span><span class="mo">00</span><span class="o">.</span><span class="n">.</span><span class="mi">2010</span><span class="o">-</span><span class="mo">03</span><span class="o">-</span><span class="mi">28</span> <span class="mi">17</span><span class="p">:</span><span class="mo">02</span><span class="p">:</span><span class="mi">42</span> <span class="o">-</span><span class="mo">0400</span><span class="o">&gt;]</span>
+
+<span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">-</span><span class="n">p378</span> <span class="o">&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="ss">:title</span> <span class="o">=&gt;</span> <span class="o">[</span><span class="s1">&#39;welcome&#39;</span><span class="p">,</span> <span class="s1">&#39;greetings&#39;</span><span class="o">]</span><span class="p">,</span>
+    <span class="ss">:created_at</span> <span class="o">=&gt;</span> <span class="mi">3</span><span class="o">.</span><span class="n">days</span><span class="o">.</span><span class="n">ago</span> <span class="o">.</span><span class="n">.</span> <span class="no">Time</span><span class="o">.</span><span class="n">now</span><span class="p">)</span><span class="o">.</span><span class="n">to_sql</span>
+<span class="o">=&gt;</span> <span class="s2">&quot;SELECT     </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.* FROM       </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2"></span>
+<span class="s2">    WHERE     (</span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">title</span><span class="se">\&quot;</span><span class="s2"> IN (&#39;welcome&#39;, &#39;greetings&#39;))</span>
+<span class="s2">    AND (</span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">created_at</span><span class="se">\&quot;</span><span class="s2"> BETWEEN &#39;2010-03-25 21:03:28.210309&#39;</span>
+<span class="s2">         AND &#39;2010-03-28 21:03:28.210583&#39;)&quot;</span>
+</code></pre></div>
+<p>Both of these result in Arel::Predicates::In in the @where_values array. Arel is smart enough to handle them differently, though, generating an IN in the first case, and a BETWEEN in the second. Taking a look at activerecord/lib/active_record/relation/query_methods.rb, starting at line 123 in the current master branch from GitHub, in #build_arel:</p>
+<div class="highlight"><pre><code class="ruby">       <span class="vi">@where_values</span><span class="o">.</span><span class="n">uniq</span><span class="o">.</span><span class="n">each</span> <span class="k">do</span> <span class="o">|</span><span class="n">where</span><span class="o">|</span>
+        <span class="k">next</span> <span class="k">if</span> <span class="n">where</span><span class="o">.</span><span class="n">blank?</span>
+
+        <span class="k">case</span> <span class="n">where</span>
+        <span class="k">when</span> <span class="ss">Arel</span><span class="p">:</span><span class="ss">:SqlLiteral</span>
+          <span class="n">arel</span> <span class="o">=</span> <span class="n">arel</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">where</span><span class="p">)</span>
+        <span class="k">else</span>
+          <span class="n">sql</span> <span class="o">=</span> <span class="n">where</span><span class="o">.</span><span class="n">is_a?</span><span class="p">(</span><span class="nb">String</span><span class="p">)</span> <span class="p">?</span> <span class="n">where</span> <span class="p">:</span> <span class="n">where</span><span class="o">.</span><span class="n">to_sql</span>
+          <span class="n">arel</span> <span class="o">=</span> <span class="n">arel</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="ss">Arel</span><span class="p">:</span><span class="ss">:SqlLiteral</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">&quot;(</span><span class="si">#{</span><span class="n">sql</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">))</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+</code></pre></div>
+<p>This is cool. We’re building an Arel relation up using those @where_values assigned earlier. Notice the line where the local variable sql gets assigned. In the event that it’s already a string, as in the first case, it just gets used as is. But if it’s anything else, anything at all, to_sql is called on the object. As you might expect, Arel::Predicates respond to to_sql and generate SQL fragments as needed.</p>
+
+<p><strong>This means two very cool things.</strong></p>
+
+<h2 id="toc_2">Cool thing number one</h2>
+
+<p>The first is that any available Arel predicates can be plugged into the @where_values array. The simplest way to generate them is to chain off one of the predicate methods on an Arel::Attribute. You can do this like so:</p>
+<div class="highlight"><pre><code class="ruby"> <span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">-</span><span class="n">p378</span> <span class="o">&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">table</span><span class="o">[</span><span class="ss">:title</span><span class="o">].</span><span class="n">matches</span><span class="p">(</span><span class="s1">&#39;%welcome%&#39;</span><span class="p">)</span><span class="o">.</span>
+    <span class="ow">or</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">table</span><span class="o">[</span><span class="ss">:id</span><span class="o">].</span><span class="n">in</span><span class="p">(</span><span class="o">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="o">]</span><span class="p">))</span><span class="o">.</span>
+    <span class="ow">or</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">table</span><span class="o">[</span><span class="ss">:created_at</span><span class="o">].</span><span class="n">gteq</span><span class="p">(</span><span class="mi">3</span><span class="o">.</span><span class="n">days</span><span class="o">.</span><span class="n">ago</span><span class="p">)))</span><span class="o">.</span><span class="n">to_sql</span>
+<span class="o">=&gt;</span> <span class="s2">&quot;SELECT     </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.* FROM       </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2"></span>
+<span class="s2">    WHERE     (((</span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">title</span><span class="se">\&quot;</span><span class="s2"> LIKE &#39;%welcome%&#39;</span>
+<span class="s2">    OR </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">id</span><span class="se">\&quot;</span><span class="s2"> IN (1, 2, 3))</span>
+<span class="s2">    OR </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">created_at</span><span class="se">\&quot;</span><span class="s2"> &gt;= &#39;2010-03-25 21:22:51.822008&#39;))&quot;</span>
+
+<span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">-</span><span class="n">p378</span> <span class="o">&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">table</span><span class="o">[</span><span class="ss">:title</span><span class="o">].</span><span class="n">notmatches_all</span><span class="p">(</span><span class="s1">&#39;%hi%&#39;</span><span class="p">,</span> <span class="s1">&#39;%hello%&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;%greetings%&#39;</span><span class="p">))</span><span class="o">.</span><span class="n">to_sql</span>
+<span class="o">=&gt;</span> <span class="s2">&quot;SELECT     </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.* FROM       </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2"></span>
+<span class="s2">    WHERE     ((</span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">title</span><span class="se">\&quot;</span><span class="s2"> NOT LIKE &#39;%hi%&#39;</span>
+<span class="s2">    AND </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">title</span><span class="se">\&quot;</span><span class="s2"> NOT LIKE &#39;%hello%&#39;</span>
+<span class="s2">    AND </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">title</span><span class="se">\&quot;</span><span class="s2"> NOT LIKE &#39;%greetings%&#39;))&quot;</span>
+</code></pre></div>
+<p>Okay… to be fair, the last example was a shameless plug. As of this writing, the <a href="http://github.com/brynary/arel">current official version of Arel</a> doesn’t support negative matches (NOT LIKE) and doesn’t have the shorthand for OR/AND afforded by the _any and _all method suffixes, but <a href="http://github.com/ernie/arel">my Arel fork does</a>, and I’m hoping these updates get merged into the official project, because they’re integral to an <a href="http://github.com/ernie/meta_search">upcoming version of MetaSearch</a>.</p>
+
+<p>Of course, if my changes don’t make it in, I could always just make use of …</p>
+
+<h2 id="toc_3">Cool thing number two</h2>
+
+<p>This is probably obvious from the Relation code excerpt above, but <strong>any object that responds to <code>to_sql</code> can be used in a where!</strong></p>
+<div class="highlight"><pre><code class="ruby"> <span class="k">class</span> <span class="nc">Awesome</span> <span class="o">&lt;</span> <span class="ss">Arel</span><span class="p">:</span><span class="ss">:Predicates</span><span class="o">::</span><span class="no">Predicate</span>
+  <span class="k">def</span> <span class="nf">initialize</span><span class="p">(</span><span class="n">arel_attribute</span><span class="p">)</span>
+    <span class="vi">@arel_attribute</span> <span class="o">=</span> <span class="n">arel_attribute</span>
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="nf">to_sql</span><span class="p">(</span><span class="n">formatter</span> <span class="o">=</span> <span class="kp">nil</span><span class="p">)</span>
+    <span class="vi">@arel_attribute</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">&#39;AWESOME!!!&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">to_sql</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">-</span><span class="n">p378</span> <span class="o">&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="no">Awesome</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">table</span><span class="o">[</span><span class="ss">:title</span><span class="o">]</span><span class="p">))</span><span class="o">.</span><span class="n">where_values</span>
+<span class="o">=&gt;</span> <span class="o">[</span><span class="c1">#&lt;Awesome:0x000001023bcfe0 @arel_attribute=&lt;Attribute title&gt;&gt;]</span>
+
+<span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">-</span><span class="n">p378</span> <span class="o">&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="no">Awesome</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">table</span><span class="o">[</span><span class="ss">:title</span><span class="o">]</span><span class="p">))</span><span class="o">.</span><span class="n">to_sql</span>
+<span class="o">=&gt;</span> <span class="s2">&quot;SELECT     </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.* FROM       </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2"></span>
+<span class="s2">    WHERE     (</span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">title</span><span class="se">\&quot;</span><span class="s2"> = &#39;AWESOME!!!&#39;)&quot;</span>
+
+<span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">-</span><span class="n">p378</span> <span class="o">&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+    <span class="no">Awesome</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">table</span><span class="o">[</span><span class="ss">:title</span><span class="o">]</span><span class="p">)</span><span class="o">.</span>
+    <span class="ow">or</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">table</span><span class="o">[</span><span class="ss">:body</span><span class="o">].</span><span class="n">matches</span><span class="p">(</span><span class="s1">&#39;%AWESOME!!!%&#39;</span><span class="p">)))</span><span class="o">.</span><span class="n">to_sql</span>
+<span class="o">=&gt;</span> <span class="s2">&quot;SELECT     </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.* FROM       </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2"></span>
+<span class="s2">    WHERE     ((</span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">title</span><span class="se">\&quot;</span><span class="s2"> = &#39;AWESOME!!!&#39;</span>
+<span class="s2">    OR </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">body</span><span class="se">\&quot;</span><span class="s2"> LIKE &#39;%AWESOME!!!%&#39;))&quot;</span>
+</code></pre></div>
+<p>Obviously the example above is pointless, but this has a lot of potential to become a worthwhile companion to named scopes for encapsulation of reusable query logic.</p>
+
+<p>Now, go forth and make awesome stuff with this knowledge. :)</p>
+
   </div>
 </div>
 

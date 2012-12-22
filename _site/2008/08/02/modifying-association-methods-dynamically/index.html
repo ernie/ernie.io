@@ -4,17 +4,106 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
-    <title>Modifying Association Methods Dynamically</title>
+    <title>Modifying Association Methods Dynamically - Ernie Miller</title>
   </head>
   <body>
     <header>
-      <h1><a href="/">Modifying Association Methods Dynamically</a></h1>
+      <h1><a href="/">Ernie Miller</a></h1>
     </header>
     <section>
       <div class="content">
   <div id="post">
-    <h1></h1>
-    
+    <h1>Modifying Association Methods Dynamically</h1>
+    <p>Recently, I encountered <a href="http://rails.lighthouseapp.com/projects/8994/tickets/738">a bug in ActiveRecord’s AssociationCollection</a>. When you push a new record into an associated collection, the collection in memory is always appended to, even if :uniq is set for the association. This causes a discrepancy in such a collection’s contents until a reload from the database removes the duplicates. While waiting for feedback on the patch I submitted, I wanted to fix the problem in my application. Now, I could have just redefined the AssociationCollection class during my app’s initialization, but that wouldn’t be very interesting. Since Rails associations are full of strange and wonderful magic, this posed a fun little coding exercise for a Saturday morning.</p>
+
+<h2 id="toc_0">The Problem</h2>
+
+<p>So, the application I’m playing around with at the moment has contacts and tickets. A contact has_and_belongs_to_many tickets, and I want to avoid adding duplicate records in my HABTM table. I end up with something like:</p>
+<div class="highlight"><pre><code class="ruby"><span class="k">class</span> <span class="nc">Contact</span> <span class="o">&lt;</span> <span class="ss">ActiveRecord</span><span class="p">:</span><span class="ss">:Base</span>
+  <span class="c1"># This :insert_sql is for MySQL and sqlite.</span>
+  <span class="n">has_and_belongs_to_many</span> <span class="ss">:tickets</span><span class="p">,</span> <span class="ss">:uniq</span> <span class="o">=&gt;</span> <span class="kp">true</span><span class="p">,</span>
+    <span class="ss">:insert_sql</span> <span class="o">=&gt;</span> <span class="s1">&#39;REPLACE INTO contacts_tickets VALUES(#{id},#{record.id})&#39;</span>
+<span class="k">end</span>
+</code></pre></div>
+<p>Nifty. So we’re taking care of duplicates going in, but we’re also doing the usual :uniq, which Rails uses to take care of them on the way out. Let’s give it a shot:</p>
+<div class="highlight"><pre><code class="ruby"><span class="o">&gt;&gt;</span> <span class="n">c</span> <span class="o">=</span> <span class="no">Contact</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="o">=&gt;</span> <span class="c1">#&lt;Contact id: 1, ...&gt;</span>
+<span class="o">&gt;&gt;</span> <span class="n">c</span><span class="o">.</span><span class="n">tickets</span>
+<span class="o">=&gt;</span> <span class="o">[</span><span class="c1">#&lt;Ticket id: 1, ...&gt;, #&lt;Ticket id: 2, ...&gt;, ...]</span>
+<span class="o">&gt;&gt;</span> <span class="n">c</span><span class="o">.</span><span class="n">tickets</span><span class="o">.</span><span class="n">size</span>
+<span class="o">=&gt;</span> <span class="mi">6</span>
+<span class="o">&gt;&gt;</span> <span class="n">c</span><span class="o">.</span><span class="n">tickets</span> <span class="o">&lt;&lt;</span> <span class="no">Ticket</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="o">=&gt;</span> <span class="o">[</span><span class="c1">#&lt;Ticket id: 1, ...&gt;, #&lt;Ticket id: 2, ...&gt;, ...]</span>
+<span class="o">&gt;&gt;</span> <span class="n">c</span><span class="o">.</span><span class="n">tickets</span><span class="o">.</span><span class="n">size</span>
+<span class="o">=&gt;</span> <span class="mi">7</span>
+<span class="o">&gt;&gt;</span> <span class="n">c</span> <span class="o">=</span> <span class="no">Contact</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="o">=&gt;</span> <span class="c1">#&lt;Contact id: 1, ...&gt;</span>
+<span class="o">&gt;&gt;</span> <span class="n">c</span><span class="o">.</span><span class="n">tickets</span><span class="o">.</span><span class="n">size</span>
+<span class="o">=&gt;</span> <span class="mi">6</span>
+</code></pre></div>
+<p>And here we find our bug, in which we keep seeing our collection grow despite the :uniq option, until we reload from the database. After some experimentation, we find out that a one line change to AssociationCollection#add_record_to_target_with_callbacks will prevent adding the record to the @target array if it’s already there.</p>
+
+<p>Now, if you’ve spent any time poking around in ActiveRecord’s associations.rb, association_proxy.rb and association_collection.rb, you’ll quickly realize how deep the water you’ve just waded into is. If not, read <a href="http://errtheblog.com/posts/18-accessor-missing">this nice summary over at err.the_blog</a>, which covers just how your model receives those nifty accessors when you define an association. Of course, the accessors themselves are just one piece of it. The object that the accessors… erm… access is even more interesting. It will be one of a number of descendants of AssociationProxy, which tells us, and I quote:</p>
+
+<blockquote>
+<p>This class has most of the basic instance methods removed, and delegates unknown methods to @target via method_missing. As a corner case, it even removes the class method and that’s why you get</p>
+
+<p>blog.posts.class # =&gt; Array</p>
+
+<p>though the object behind blog.posts is not an Array, but an ActiveRecord::Associations::HasManyAssociation.</p>
+</blockquote>
+
+<p>Yeah. That’s some seriously messed up stuff. Let it sink in for a minute.</p>
+
+<p>Ready to move on? Good.</p>
+
+<p>So we know we need to get at that association and start mucking about inside it, redefining methods and having our naughty, metaprogramming way with it. And, as Chris explained in his post, we know the usual tricks for method overrides won’t work. We’re not dealing with a method on our own class, but instance methods of an object being accessed by our accessor. And, even that’s not quite right, because as the venerable why has taught us, <a href="http://whytheluckystiff.net/articles/seeingMetaclassesClearly.html">objects don’t have methods, classes have methods</a>.</p>
+
+<h2 id="toc_1">The Solution</h2>
+
+<p>Continuing on with my contrived example, overriding AssociationCollection#add_record_to_target_with_callbacks in the most difficult way possible, we first need to alias the Contact#tickets method, so that we can access the object it returns when we set about making our changes.</p>
+<div class="highlight"><pre><code class="ruby"><span class="n">alias_method</span> <span class="ss">:real_tickets</span><span class="p">,</span> <span class="ss">:tickets</span>
+</code></pre></div>
+<p>With that out of the way, we can set about defining our own #tickets method:</p>
+<div class="highlight"><pre><code class="ruby"><span class="k">def</span> <span class="nf">tickets</span>
+  <span class="k">unless</span> <span class="vi">@push_overridden</span>   <span class="c1"># No sense doing this twice</span>
+    <span class="c1"># We&#39;re doing an instance_eval on the metaclass (see why&#39;s post</span>
+    <span class="c1"># above) of the AssociationCollection object returned by</span>
+    <span class="c1"># real_tickets to mess with its methods.</span>
+    <span class="p">(</span><span class="k">class</span> <span class="o">&lt;&lt;</span> <span class="n">real_tickets</span><span class="p">;</span> <span class="nb">self</span><span class="p">;</span> <span class="k">end</span><span class="p">)</span><span class="o">.</span><span class="n">instance_eval</span> <span class="k">do</span>
+      <span class="n">define_method</span> <span class="ss">:add_record_to_target_with_callbacks</span> <span class="k">do</span> <span class="o">|</span><span class="n">record</span><span class="o">|</span>
+        <span class="n">callback</span><span class="p">(</span><span class="ss">:before_add</span><span class="p">,</span> <span class="n">record</span><span class="p">)</span>
+        <span class="k">yield</span><span class="p">(</span><span class="n">record</span><span class="p">)</span> <span class="k">if</span> <span class="nb">block_given?</span>
+        <span class="vi">@target</span> <span class="o">||=</span> <span class="o">[]</span> <span class="k">unless</span> <span class="n">loaded?</span>
+        <span class="c1"># The &quot;unless&quot; we added here will take care of dupes.</span>
+        <span class="vi">@target</span> <span class="o">&lt;&lt;</span> <span class="n">record</span> <span class="k">unless</span> <span class="vi">@reflection</span><span class="o">.</span><span class="n">options</span><span class="o">[</span><span class="ss">:uniq</span><span class="o">]</span> <span class="o">&amp;&amp;</span> <span class="vi">@target</span><span class="o">.</span><span class="n">include?</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+        <span class="n">callback</span><span class="p">(</span><span class="ss">:after_add</span><span class="p">,</span> <span class="n">record</span><span class="p">)</span>
+        <span class="n">record</span>
+      <span class="k">end</span>
+      <span class="c1"># The original version was private, let&#39;s be consistent</span>
+      <span class="kp">private</span> <span class="ss">:add_record_to_target_with_callbacks</span>
+    <span class="k">end</span>
+    <span class="vi">@push_overridden</span> <span class="o">=</span> <span class="kp">true</span>
+  <span class="k">end</span>
+  <span class="c1"># Now let&#39;s use our new, improved AssociationCollection</span>
+  <span class="n">real_tickets</span>
+<span class="k">end</span>
+</code></pre></div>
+<p>By doing that instance_eval inside the <a href="http://whytheluckystiff.net/articles/seeingMetaclassesClearly.html">metaclass</a> of our AssociationCollection object, we can have our way with the collection methods, and fix our bug:</p>
+<div class="highlight"><pre><code class="text">&gt;&gt; (c.tickets &lt;&lt; Ticket.find(1)).size
+=&gt; 6
+&gt;&gt; (c.tickets &lt;&lt; Ticket.find(1)).size
+=&gt; 6
+# Since we patched the object&#39;s method, even
+# calls to real_tickets work properly after 1 call
+# to #tickets
+&gt;&gt; (c.real_tickets &lt;&lt; Ticket.find(1)).size
+=&gt; 6
+&gt;&gt; (c.real_tickets &lt;&lt; Ticket.find(1)).size
+=&gt; 6
+</code></pre></div>
+<p>I’ll leave it as an exercise for the reader to come up with some actual uses for this. I just thought it was kind of a fun experiment. ;)</p>
+
   </div>
 </div>
 

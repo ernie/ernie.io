@@ -4,17 +4,57 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
-    <title>Why MetaWhere 0.9.2 raises errors (and why you'll thank me later)</title>
+    <title>Why MetaWhere 0.9.2 raises errors (and why you'll thank me later) - Ernie Miller</title>
   </head>
   <body>
     <header>
-      <h1><a href="/">Why MetaWhere 0.9.2 raises errors (and why you'll thank me later)</a></h1>
+      <h1><a href="/">Ernie Miller</a></h1>
     </header>
     <section>
       <div class="content">
   <div id="post">
-    <h1></h1>
-    
+    <h1>Why MetaWhere 0.9.2 raises errors (and why you'll thank me later)</h1>
+    <p>If you updated MetaWhere recently, and your application started raising MetaWhereInAssociationErrors, I’m sorry. But not <em>too</em> sorry. Because that error probably saved you from running into strange, confusing problems later. Let me explain.</p>
+
+<h2 id="toc_0">The bug hunt</h2>
+
+<p>If you’re a typical MetaWhere user, you’ve gotten into the habit of specifying your conditions with the improved syntax pretty quickly, and they are almost second nature to you now. They certainly were to me, at least.</p>
+
+<p>So much so, in fact, that in my last project, without thinking, I had declared this in an association:</p>
+<div class="highlight"><pre><code class="ruby">    <span class="n">has_many</span> <span class="ss">:optional_photos</span><span class="p">,</span> <span class="ss">:class_name</span> <span class="o">=&gt;</span> <span class="s2">&quot;Photo&quot;</span><span class="p">,</span>
+                               <span class="ss">:conditions</span> <span class="o">=&gt;</span> <span class="p">{</span><span class="ss">:subtype</span><span class="o">.</span><span class="n">matches</span> <span class="o">=&gt;</span> <span class="s1">&#39;optional%&#39;</span><span class="p">}</span>
+</code></pre></div>
+<p>This was a silly mistake on my part, but I’d gotten so used to using MetaWhere it didn’t hit me until later, when none of my optional photos were showing up. I was confused for a moment. I checked the log to see this query:</p>
+<div class="highlight"><pre><code class="ruby">    <span class="no">SELECT</span> <span class="no">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="no">AS</span> <span class="n">count_id</span>
+    <span class="no">FROM</span> <span class="p">(</span><span class="no">SELECT</span> <span class="mi">1</span> <span class="no">FROM</span> <span class="sb">`assets`</span> <span class="no">WHERE</span> <span class="p">(</span><span class="sb">`assets`</span><span class="o">.</span><span class="n">`type</span><span class="sb">` = &#39;Photo&#39;)</span>
+<span class="sb">      AND (`</span><span class="n">assets</span><span class="sb">`.project_id = 2 AND (`</span><span class="n">assets</span><span class="sb">`.`</span><span class="n">subtype</span><span class="sb">` = &#39;optional%&#39;)))</span>
+<span class="sb">      AS subquery</span>
+</code></pre></div>
+<p>Did you spot the problem? My intended LIKE query was being converted to an = query. This happens in activerecord/lib/active_record/reflection.rb, in Association#dependent_conditions:</p>
+<div class="highlight"><pre><code class="ruby">    <span class="k">def</span> <span class="nf">dependent_conditions</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">base_class</span><span class="p">,</span> <span class="n">extra_conditions</span><span class="p">)</span>
+      <span class="n">dependent_conditions</span> <span class="o">=</span> <span class="o">[]</span>
+      <span class="n">dependent_conditions</span>  <span class="s2">&quot;Comment&quot;</span><span class="p">,</span>
+             <span class="ss">:conditions</span> <span class="o">=&gt;</span> <span class="p">{</span><span class="ss">:created_at</span><span class="o">.</span><span class="n">lt</span> <span class="o">=&gt;</span> <span class="s2">&quot;2009-01-01&quot;</span><span class="o">.</span><span class="n">to_time</span><span class="p">}</span>
+</code></pre></div>
+<p>What would constitute the “correct” way to create a new record, now? To set the created_at value to 1 second before New Year’s Day, 2009? The beginning of time? It doesn’t really make any sense.</p>
+
+<p>This is why MetaWhere will now check whether you are trying to use MetaWhere conditions in an association macro, and raise the error. Better to stop in your tracks before you go too far down that road. That road leads to madness.</p>
+
+<h2 id="toc_1">If not an association, then what?</h2>
+
+<p>In my case, since I was only using that association to load optional photos, and not create them, I went with an instance method:</p>
+<div class="highlight"><pre><code class="ruby">    <span class="k">def</span> <span class="nf">optional_photos</span>
+      <span class="n">assets</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="ss">:type</span> <span class="o">=&gt;</span> <span class="s1">&#39;Photo&#39;</span><span class="p">,</span> <span class="ss">:subtype</span><span class="o">.</span><span class="n">matches</span> <span class="o">=&gt;</span> <span class="s1">&#39;optional%&#39;</span><span class="p">)</span>
+    <span class="k">end</span>
+</code></pre></div>
+<p>If you weren’t intending to find only those objects associated with an instance, then you weren’t looking for an association in the first place, anyway — use a scope instead.</p>
+
+<p>Of course, the error message will tell you as much:</p>
+
+<blockquote>
+<p>MetaWhere::MetaWhereInAssociationError: The :lame_comments association has a MetaWhere::Column in its :conditions. If you actually needed to access conditions other than equality, then you most likely meant to set up a scope or method, instead. Associations only work with standard equality conditions, since they can be used to create records as well.</p>
+</blockquote>
+
   </div>
 </div>
 

@@ -4,17 +4,115 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
-    <title>Ruby 1.9, BasicObject, and ! (not)</title>
+    <title>Ruby 1.9, BasicObject, and ! (not) - Ernie Miller</title>
   </head>
   <body>
     <header>
-      <h1><a href="/">Ruby 1.9, BasicObject, and ! (not)</a></h1>
+      <h1><a href="/">Ernie Miller</a></h1>
     </header>
     <section>
       <div class="content">
   <div id="post">
-    <h1></h1>
-    
+    <h1>Ruby 1.9, BasicObject, and ! (not)</h1>
+    <p>In a recent <a href="http://groups.google.com/group/rubyonrails-core/t/b692d489e0be09a">discussion on the Rails-core mailing list</a>, Joe Smith raised an issue that bothered me while I was working on my fork of Arel: predicate negation (not) has odd left-to-right readability. While only a minor annoyance, it did get me to spend some time tonight investigating a possible solution. This was when I got acquainted with Ruby 1.9′s BasicObject class, and more specifically, <code>BasicObject#!</code>.</p>
+
+<h2 id="toc_0">Operator overload!</h2>
+
+<p>So, in Ruby 1.8, you could always overload most “operators.” I quote the word operators, because in Ruby, the reason you can overload them is because they’re actually implemented as methods on objects, not built-ins. For example:</p>
+<div class="highlight"><pre><code class="ruby"><span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">8</span><span class="o">.</span><span class="mi">7</span><span class="o">-</span><span class="n">p249</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="o">.</span><span class="n">class</span>
+<span class="o">=&gt;</span> <span class="no">Fixnum</span>
+<span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">8</span><span class="o">.</span><span class="mi">7</span><span class="o">-</span><span class="n">p249</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="o">.</span><span class="n">methods</span><span class="o">.</span><span class="n">grep</span> <span class="sr">/\+|-|\*|\/|&lt;&lt;/</span>
+<span class="o">=&gt;</span> <span class="o">[</span><span class="s2">&quot;&lt;&lt;&quot;</span><span class="p">,</span> <span class="s2">&quot;*&quot;</span><span class="p">,</span> <span class="s2">&quot;+&quot;</span><span class="p">,</span> <span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="s2">&quot;+@&quot;</span><span class="p">,</span> <span class="s2">&quot;-@&quot;</span><span class="p">,</span> <span class="s2">&quot;**&quot;</span><span class="o">]</span>
+<span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">8</span><span class="o">.</span><span class="mi">7</span><span class="o">-</span><span class="n">p249</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="o">.</span><span class="n">+</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="o">=&gt;</span> <span class="mi">2</span>
+
+<span class="k">class</span> <span class="nc">Fixnum</span>
+  <span class="k">def</span> <span class="nf">**</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+    <span class="nb">puts</span> <span class="s2">&quot;Sorry, but the exponent operator is out for repairs. Check back Tuesday.&quot;</span>
+    <span class="nb">self</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">8</span><span class="o">.</span><span class="mi">7</span><span class="o">-</span><span class="n">p249</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="no">Sorry</span><span class="p">,</span> <span class="n">but</span> <span class="n">the</span> <span class="n">exponent</span> <span class="n">operator</span> <span class="n">is</span> <span class="n">out</span> <span class="k">for</span> <span class="n">repairs</span><span class="o">.</span> <span class="no">Check</span> <span class="n">back</span> <span class="no">Tuesday</span><span class="o">.</span>
+<span class="o">=&gt;</span> <span class="mi">1</span>
+</code></pre></div>
+<p>You get the idea. Object-oriented programming 101. So, under the hood, Ruby is just a little less picky about that whole “period before the method name” rule on some methods to make those methods feel like operators, but they’re methods all the same. Except for a few special cases. Like the logical not operator, for instance.</p>
+<div class="highlight"><pre><code class="ruby"> <span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">8</span><span class="o">.</span><span class="mi">7</span><span class="o">-</span><span class="n">p249</span> <span class="o">&gt;</span> <span class="n">fixnum</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">&#39;!&#39;</span><span class="p">)</span>
+<span class="ss">NoMethodError</span><span class="p">:</span> <span class="n">undefined</span> <span class="nb">method</span> <span class="sb">`!&#39; for 1:Fixnum</span>
+</code></pre></div>
+<p>Sure enough, scan through the <a href="http://ruby-doc.org/core/">documentation</a> for Ruby 1.8.x, and you will see a ton of “operator” methods: <code>%</code>, <code>+</code>, <code>-</code>, <code>*</code>, <code>**</code>, and so on. But nowhere a <code>!</code>. What a shame.</p>
+
+<h2 id="toc_1">BasicObject to the rescue!</h2>
+
+<p>Now, let’s have a look at the situation in Ruby 1.9.</p>
+<div class="highlight"><pre><code class="ruby"><span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">&#39;!&#39;</span><span class="p">)</span>
+<span class="o">=&gt;</span> <span class="kp">false</span>
+<span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="n">o</span> <span class="o">=</span> <span class="no">Object</span><span class="o">.</span><span class="n">new</span>
+<span class="o">=&gt;</span> <span class="c1">#&lt;Object:0x0000010101a7a0&gt;</span>
+<span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="n">o</span><span class="o">.!</span>
+<span class="o">=&gt;</span> <span class="kp">false</span>
+</code></pre></div>
+<p>So, not only does Fixnum respond to a <code>!</code> method call, but so does Object. And sure enough, if we take a look at <a href="http://ruby-doc.org/core-1.9/classes/Object.html">Object’s Ruby 1.9 documentation</a>, we see that something is different.</p>
+
+<blockquote>
+<p>BasicObject is the parent class of all classes in Ruby. It‘s an explicit blank class. Object, the root of Ruby‘s class hierarchy is a direct subclass of BasicObject.</p>
+</blockquote>
+
+<p>Well, this is new. Taking a look at <a href="http://ruby-doc.org/core-1.9/classes/BasicObject.html">BasicObject’s documentation</a>, there it is, in all its splendor: <code>BasicObject#!</code>! The second exclamation point is mine. Because this is really cool! Right?</p>
+
+<h2 id="toc_2">Pardon my nerdery for a moment</h2>
+
+<p>In Ruby, we normally expect <code>!something</code> to return true or false. If <code>object</code> is <code>nil</code> or <code>false</code> then <code>!object</code> is <code>true</code>, and in every other case, <code>!object</code> is <code>false</code>. In fact, <code>!!object</code> (not not object) is a Ruby idiom for “give me the true/false value of an object, not the object itself.” This works because <code>not</code> is an operator that returns the <a href="http://en.wikipedia.org/wiki/Complement_(set_theory">complement</a>) of the boolean value of its operand. So our “double negative” gets us the value we started with (albeit cast to boolean now).</p>
+
+<p>This is useful. But, might there be another useful meaning for “not”? Like, oh, say, one for <a href="http://en.wikipedia.org/wiki/Set_theory">sets</a> of data that don’t consist of just two values, true and false? You know, like the sets of data in a database which are represented by an SQL query? Well, that would sure be nifty, wouldn’t it?</p>
+
+<h2 id="toc_3">Back to the task at hand</h2>
+
+<p>So, let’s make use of this Ruby 1.9 feature to improve my Arel fork’s “not” syntax.</p>
+
+<p><strong>lib/arel/algebra/predicates.rb</strong>
+```ruby
+ def complement
+  Not.new(self)
+end</p>
+
+<p>alias not complement</p>
+
+<p>if respond_to?(&#39;!&#39;)
+  def empty?
+    false
+  end</p>
+
+<p>define_method(&#39;!&#39;) do
+    self.complement
+  end
+end
+```</p>
+
+<p>As Peter Parker’s Uncle Ben taught us, “with great power comes great responsibility,” and this is no exception. If you’re overriding something like !, you may be surprised at the ways in which it causes breakage. For instance, we have to add an <code>empty?</code> method to prevent the Rails core extension <code>Object#blank?</code> from behaving as though every predicate is blank.</p>
+
+<p>This is because Object#blank? is implemented like so:</p>
+<div class="highlight"><pre><code class="ruby"><span class="nb">respond_to?</span><span class="p">(</span><span class="ss">:empty?</span><span class="p">)</span> <span class="p">?</span> <span class="n">empty?</span> <span class="p">:</span> <span class="o">!</span><span class="nb">self</span>
+</code></pre></div>
+<p>Needless to say, since !self on a Predicate will always return another Predicate, which evaluates to true because it’s neither  nil<code>nor</code>false`, it caused Arel’s specs to go haywire until I added an empty? method. This is just another reason unit tests are important.</p>
+
+<p>Anyway, with this change in place, we can now do the following on Ruby 1.9:</p>
+<div class="highlight"><pre><code class="ruby"> <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="n">articles</span> <span class="o">=</span> <span class="no">Article</span><span class="o">.</span><span class="n">scoped</span><span class="o">.</span><span class="n">table</span>
+<span class="o">=&gt;</span> <span class="c1">#&lt;Arel::Table ...&gt;</span>
+<span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="o">!</span><span class="n">articles</span><span class="o">[</span><span class="ss">:title</span><span class="o">].</span><span class="n">eq</span><span class="p">(</span><span class="s1">&#39;Hey!&#39;</span><span class="p">))</span><span class="o">.</span><span class="n">to_sql</span>
+<span class="o">=&gt;</span> <span class="s2">&quot;SELECT     </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.* FROM       </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2"></span>
+<span class="s2">    WHERE     (</span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">title</span><span class="se">\&quot;</span><span class="s2"> != &#39;Hey!&#39;)&quot;</span>
+</code></pre></div>
+<p>You’ll notice that this is slightly different than what you would get in the previous master branch, which would have used <code>NOT(articles.title = &#39;Hey!&#39;)</code> instead. This is because to further flesh out the idea of complements, each Predicate overrides the default complement method to return a Predicate that is its true complement (Equality’s complement is Inequality, LessThan’s is GreaterThanOrEqualTo, etc). You can see the full commit <a href="http://github.com/ernie/arel/commit/f4db6d905d854ba775db4ee2fa9631a2d511d3c8">here</a>.</p>
+
+<p>The end result is that double-negation of a predicate (or quadruple, for that matter) won’t continually add NOTs to the resulting SQL, and instead intelligently generates complement predicates as many levels deep as you go.</p>
+<div class="highlight"><pre><code class="ruby"><span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="o">!!!!!!</span><span class="n">articles</span><span class="o">[</span><span class="ss">:title</span><span class="o">].</span><span class="n">eq</span><span class="p">(</span><span class="s1">&#39;Hey!&#39;</span><span class="p">))</span><span class="o">.</span><span class="n">to_sql</span>
+<span class="o">=&gt;</span> <span class="s2">&quot;SELECT     </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.* FROM       </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2"></span>
+<span class="s2">    WHERE     (</span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">title</span><span class="se">\&quot;</span><span class="s2"> = &#39;Hey!&#39;)&quot;</span>
+</code></pre></div>
+<p>Anyway, this was a fun little exercise for me, and I hope it was at least mildly interesting to you, too.</p>
+
   </div>
 </div>
 

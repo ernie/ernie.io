@@ -4,16 +4,16 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
-    <title>Easy Role-Based Authorization in Rails</title>
+    <title>Easy Role-Based Authorization in Rails - Ernie Miller</title>
   </head>
   <body>
     <header>
-      <h1><a href="/">Easy Role-Based Authorization in Rails</a></h1>
+      <h1><a href="/">Ernie Miller</a></h1>
     </header>
     <section>
       <div class="content">
   <div id="post">
-    <h1></h1>
+    <h1>Easy Role-Based Authorization in Rails</h1>
     <p>Once user authentication has been added to your Rails app, authorization isn&#39;t far behind. In fact, very basic authorization functionality exists the moment you implement user authentication. At that point, users who are logged in will have authorization to access areas of your application that others do not. The next common step is to add a boolean attribute to the User model to track whether a user is a &quot;normal&quot; user or someone who should have access to administer the application as well, yielding a convenient syntax like @user.admin?.</p>
 
 <p>Adding an attribute to track a user&#39;s administrator status may well be enough for a simple application, but at some point you will want something more flexible. After all, you don&#39;t want to go adding a new column to your user table for every single possible authorization level, do you? Here&#39;s one very easy way to handle things.</p>

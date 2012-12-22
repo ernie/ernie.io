@@ -4,16 +4,16 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
-    <title>Introducing MetaWhere</title>
+    <title>Introducing MetaWhere - Ernie Miller</title>
   </head>
   <body>
     <header>
-      <h1><a href="/">Introducing MetaWhere</a></h1>
+      <h1><a href="/">Ernie Miller</a></h1>
     </header>
     <section>
       <div class="content">
   <div id="post">
-    <h1></h1>
+    <h1>Introducing MetaWhere</h1>
     <p>Recently, I spent some time working on a <a href="https://rails.lighthouseapp.com/projects/8994/tickets/4368">patch</a> to Rails core to allow ActiveRecord::PredicateBuilder to allow more powerful queries -- that is, support for additional Arel predicates beyond Equality and In. If you&#39;re not familiar with PredicateBuilder, that&#39;s where the magic happens when converting the arguments you supply to ActiveRecord::Relation#where or ActiveRecord::Base#find&#39;s :conditions hash into Arel predicates for a query. Anyway, after a brief discussion with <a href="http://m.onkey.org/">Pratik</a> on <a href="http://rubyonrails.org/community">#rails-contrib</a>, where he shared a bit of insight into <a href="http://gist.github.com/265308">his thoughts on tackling the same problem</a> and encouraged me to create a plugin, I came up with a bit of a hybrid -- something that I think scratches this particular itch pretty well for me: <a href="http://github.com/ernie/meta_where">MetaWhere</a>. Read on for how it works. [**Update**: If you&#39;re arriving via Ruby5 or the Rails weblog, you might also be interested in <a href="http://erniemiller.org/2010/04/26/metaupdates/">the latest MetaWhere updates</a>, <a href="http://erniemiller.org/2010/05/03/why-i-forked-arel/">why I forked Arel</a>, or the <a href="http://erniemiller.org/projects/metawhere">main MetaWhere page</a>. Thanks for visiting!]</p>
 
 <p>MetaWhere offers the ability to call any Arel predicate methods on your model’s attributes instead of the ones normally offered by ActiveRecord’s hash parameters.</p>

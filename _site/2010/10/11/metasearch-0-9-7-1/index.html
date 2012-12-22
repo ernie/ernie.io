@@ -4,16 +4,16 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
-    <title>MetaSearch 0.9.7(.1)(.2)!</title>
+    <title>MetaSearch 0.9.7(.1)(.2)! - Ernie Miller</title>
   </head>
   <body>
     <header>
-      <h1><a href="/">MetaSearch 0.9.7(.1)(.2)!</a></h1>
+      <h1><a href="/">Ernie Miller</a></h1>
     </header>
     <section>
       <div class="content">
   <div id="post">
-    <h1></h1>
+    <h1>MetaSearch 0.9.7(.1)(.2)!</h1>
     <p>We&#39;re getting dangerously close to 1.0 here. (**Update:**: not <em>that</em> dangerously close. Grab 0.9.7.<del>1</del>2 if you run into compatability issues with MetaWhere.) Squashed a silly bug or two, and added support for two features often requested by Searchlogic switchers, searching against multiple columns with <em>or</em>, and polymorphic belongs_to association searches. I&#39;ve also switched to using left outer joins for searches now. This has its pros and cons. SQL geekery past the break.</p>
 
 <p><strong>Con: your potential result set includes rows that haven&#39;t got a match in the right-hand side of any joins being made.</strong> This means more rows to search, which can mean a slower-running query.</p>

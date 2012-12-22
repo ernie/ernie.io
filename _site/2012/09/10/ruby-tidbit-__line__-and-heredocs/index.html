@@ -4,17 +4,111 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
-    <title>Ruby Tidbit: __LINE__ and heredocs</title>
+    <title>Ruby Tidbit: __LINE__ and heredocs - Ernie Miller</title>
   </head>
   <body>
     <header>
-      <h1><a href="/">Ruby Tidbit: __LINE__ and heredocs</a></h1>
+      <h1><a href="/">Ernie Miller</a></h1>
     </header>
     <section>
       <div class="content">
   <div id="post">
-    <h1></h1>
-    
+    <h1>Ruby Tidbit: __LINE__ and heredocs</h1>
+    <p>You’re probably familiar with <strong>LINE</strong> keyword in Ruby. Wherever it’s used, it refers to the line number in the current file. It says so <a href="http://ruby-doc.org/docs/keywords/1.9/Object.html#method-i-__LINE__">right here in the Ruby docs</a>.</p>
+
+<p><strong>QUICK!</strong> What’s the output of the following code?</p>
+<div class="highlight"><pre><code class="ruby"><span class="c1">#!/usr/bin/env ruby</span>
+
+<span class="k">class</span> <span class="nc">LineDemo</span>
+  <span class="k">def</span> <span class="nc">self</span><span class="o">.</span><span class="nf">process</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lineno</span><span class="p">)</span>
+    <span class="c1"># do important processing on text</span>
+    <span class="nb">puts</span> <span class="n">lineno</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="no">LineDemo</span><span class="o">.</span><span class="n">process</span> <span class="o">&lt;&lt;</span><span class="no">TEXT</span><span class="p">,</span> <span class="bp">__LINE__</span>
+<span class="sh">Here is some text on which we will do some important processing.</span>
+<span class="sh">Here, also, is some important text to process.</span>
+<span class="no">TEXT</span>
+<span class="c1"># All done!</span>
+</code></pre></div>
+<p>The answer is obvious. Of course, it prints <strong>13</strong>.</p>
+
+<h2 id="toc_0">Wait, what?</h2>
+
+<p>Yes, it prints 13. Why not 10? Because Ruby does interesting things when parsing heredocs.</p>
+
+<p>When you pass a heredoc to a method as a parameter, Ruby will, in general, stop what it’s doing, read through the file until it encounters the token that terminates the heredoc (TEXT, in our case), and then pick up where it left off.</p>
+
+<p>Sort of.</p>
+
+<p>You see, by passing <code>__LINE__</code> to our method, we asked Ruby to give us the value of <code>ruby_sourceline</code> (see <a href="https://github.com/ruby/ruby/blob/8ee2226068bca03aba3dade555ccce3d64e4397a/parse.y#L8523-8524">parse.y</a> in the Ruby source tree). It just so happens that this value is equal to the line that contains the token which ends the heredoc. Note that I added a comment at the end of the script — interestingly, if Ruby encounters the end of the file on the same line that terminates the heredoc, <code>__LINE__</code> returns 10, as you might have expected, and of course if the heredoc came after the <code>__LINE__</code> keyword, then the line number wouldn’t be incorrect, either. This only occurs if the heredoc comes before <code>__LINE__</code>.</p>
+
+<p>However, that problematic ordering of parameters is necessary in a very common use case for <code>__LINE__</code>, namely, evals, such as <a href="http://www.ruby-doc.org/core-1.9.3/BasicObject.html#method-i-instance_eval">instance_eval</a>:</p>
+
+<blockquote>
+<p><strong>instance_eval(string [, filename [, lineno]] ) → obj</strong><br>
+<strong>instance_eval {| | block } → obj</strong><br>
+Evaluates a string containing Ruby source code, or the given block, within the context of the receiver (obj). In order to set the context, the variable self is set to obj while the code is executing, giving the code access to obj’s instance variables. In the version of instance_eval that takes a String, the optional second and third parameters supply a filename and starting line number that are used when reporting compilation errors.</p>
+</blockquote>
+
+<p>What’s a Rubyist to do? Trick Ruby’s parser into evaluating <strong>LINE</strong> before things get all wacky-like. It just so happens that doing some math against <strong>LINE</strong> will do so, since the computation will need to take place before the method is dispatched. This is why you will commonly see code like this in Rails:</p>
+
+<p>activemodel/lib/active_model/callbacks.rb:</p>
+
+<p>def <em>define_before_model_callback(klass, callback) #:nodoc:
+  klass.class_eval &lt;&lt;-CALLBACK, __FILE</em>_, <strong>LINE</strong> + 1
+    def self.before_#{callback}(*args, &amp;block)
+      set_callback(:#{callback}, :before, *args, &amp;block)
+    end
+  CALLBACK
+end
+The operation forces the line number to be computed first, and the + 1 tells class_eval that while evaluating, line numbering starts at the line just below the method call, which is the first line of heredoc code. You could call any method against <strong>LINE</strong>, such as <strong>LINE</strong>.to_i, and get the first behavior. It just so happens that in the typical eval use case, we’ll want the addition anyway, so that’s what we’ll normally use.</p>
+
+<p>Tying it all together</p>
+
+<p>To summarize: here’s an example script that demonstrates the different behaviors.</p>
+<div class="highlight"><pre><code class="ruby"><span class="c1">#!/usr/bin/env ruby</span>
+
+<span class="k">class</span> <span class="nc">LineNumber</span>
+  <span class="k">def</span> <span class="nc">self</span><span class="o">.</span><span class="nf">before</span> <span class="n">lineno</span><span class="p">,</span> <span class="n">param</span>
+    <span class="nb">puts</span> <span class="s2">&quot;line number is </span><span class="si">#{</span><span class="n">lineno</span><span class="si">}</span><span class="s2">&quot;</span>
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="nc">self</span><span class="o">.</span><span class="nf">after</span> <span class="n">param</span><span class="p">,</span> <span class="n">lineno</span>
+    <span class="nb">puts</span> <span class="s2">&quot;line number is </span><span class="si">#{</span><span class="n">lineno</span><span class="si">}</span><span class="s2">&quot;</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="nb">print</span> <span class="s2">&quot;before with __LINE__: &quot;</span>
+<span class="no">LineNumber</span><span class="o">.</span><span class="n">before</span> <span class="bp">__LINE__</span><span class="p">,</span> <span class="o">&lt;&lt;</span><span class="no">TEXT</span>
+<span class="sh">This is some text.</span>
+<span class="sh">As is this.</span>
+<span class="sh">This, also, is some text.</span>
+<span class="no">TEXT</span>
+
+<span class="nb">print</span> <span class="s2">&quot;after with __LINE__: &quot;</span>
+<span class="no">LineNumber</span><span class="o">.</span><span class="n">after</span> <span class="o">&lt;&lt;</span><span class="no">TEXT</span><span class="p">,</span> <span class="bp">__LINE__</span>
+<span class="sh">This is some text.</span>
+<span class="sh">As is this.</span>
+<span class="sh">This, also, is some text.</span>
+<span class="no">TEXT</span>
+
+<span class="nb">print</span> <span class="s2">&quot;after with __LINE__ + 0: &quot;</span>
+<span class="no">LineNumber</span><span class="o">.</span><span class="n">after</span> <span class="o">&lt;&lt;</span><span class="no">TEXT</span><span class="p">,</span> <span class="bp">__LINE__</span> <span class="o">+</span> <span class="mi">0</span>
+<span class="sh">This is some text.</span>
+<span class="sh">As is this.</span>
+<span class="sh">This, also, is some text.</span>
+<span class="no">TEXT</span>
+<span class="c1"># fin</span>
+</code></pre></div>
+<p>The output of this script:</p>
+
+<p>before with <strong>LINE</strong>: line number is 14
+after with <strong>LINE</strong>: line number is 25
+after with <strong>LINE</strong> + 0: line number is 28
+That concludes this look at an interesting and odd little corner of Ruby. Now, the next time you tack on “+ 1″ to an eval’s <strong>LINE</strong> parameter, you’ll know exactly why you’re doing so.</p>
+
   </div>
 </div>
 

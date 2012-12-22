@@ -4,17 +4,218 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
-    <title>ActiveRecord::Relation vs Arel</title>
+    <title>ActiveRecord::Relation vs Arel - Ernie Miller</title>
   </head>
   <body>
     <header>
-      <h1><a href="/">ActiveRecord::Relation vs Arel</a></h1>
+      <h1><a href="/">Ernie Miller</a></h1>
     </header>
     <section>
       <div class="content">
   <div id="post">
-    <h1></h1>
-    
+    <h1>ActiveRecord::Relation vs Arel</h1>
+    <p>Since the release of <a href="http://m.onkey.org/2010/1/22/active-record-query-interface">ActiveRecord Query Interface 3.0</a>, I think the line has been pretty blurry for the Rails community about where ActiveRecord ends and Arel begins. I’ve seen folks attribute ActiveRecord::PredicateBuilder to Arel, and I’ve seen folks assume that an ActiveRecord::Relation is an Arel object. Neither is the case. Since MetaSearch and MetaWhere both use combinations of ActiveRecord::Relation and Arel under the hood, and I’ve spent some time putting together patches for both Rails core and Arel, the blurry line between them has become more distinct for me. In this post, I hope to clear up some misunderstandings before Rails 3 is released, and the AR 3.0 query interface becomes the norm.</p>
+
+<h2 id="toc_0">ActiveRecord::Relation != Arel::Relation</h2>
+
+<p>An ActiveRecord::Relation is the basic building block of the AR 3.0 query interface. In any case where you’re chaining things like joins, where, or order on your model, a subclass of ActiveRecord::Base, you’re actually chaining them on an ActiveRecord::Relation, because the very first “relation-y” method you call will be delegated to ActiveRecord::Base#scoped, which returns an ActiveRecord::Relation. In fact, you can get a “blank” ActiveRecord::Relation by calling that method yourself:</p>
+<div class="highlight"><pre><code class="ruby"><span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">scoped</span><span class="o">.</span><span class="n">class</span>
+<span class="o">=&gt;</span> <span class="ss">ActiveRecord</span><span class="p">:</span><span class="ss">:Relation</span>
+</code></pre></div>
+<p>Now, here’s where the differences start showing up. If you continue to chain methods on this relation, at no point will you ever actually have an Arel object. As you’re probably aware, rows returned by an ActiveRecord::Relations are lazily loaded. When it comes time for an ActiveRecord::Relation to return rows to you, the Arel relation gets built. If we take a look at activerecord/lib/active_record/relation.rb, we see where this happens:</p>
+<div class="highlight"><pre><code class="ruby">    <span class="k">def</span> <span class="nf">to_a</span>
+      <span class="k">return</span> <span class="vi">@records</span> <span class="k">if</span> <span class="n">loaded?</span>
+
+      <span class="vi">@records</span> <span class="o">=</span> <span class="n">eager_loading?</span> <span class="p">?</span> <span class="n">find_with_associations</span> <span class="p">:</span> <span class="vi">@klass</span><span class="o">.</span><span class="n">find_by_sql</span><span class="p">(</span><span class="n">arel</span><span class="o">.</span><span class="n">to_sql</span><span class="p">)</span>
+
+      <span class="n">preload</span> <span class="o">=</span> <span class="vi">@preload_values</span>
+      <span class="n">preload</span> <span class="o">+=</span>  <span class="vi">@includes_values</span> <span class="k">unless</span> <span class="n">eager_loading?</span>
+      <span class="n">preload</span><span class="o">.</span><span class="n">each</span> <span class="p">{</span><span class="o">|</span><span class="n">associations</span><span class="o">|</span> <span class="vi">@klass</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="ss">:preload_associations</span><span class="p">,</span> <span class="vi">@records</span><span class="p">,</span> <span class="n">associations</span><span class="p">)</span> <span class="p">}</span>
+
+      <span class="c1"># @readonly_value is true only if set explicity. @implicit_readonly is true if there are JOINS and no explicit SELECT.</span>
+      <span class="n">readonly</span> <span class="o">=</span> <span class="vi">@readonly_value</span><span class="o">.</span><span class="n">nil?</span> <span class="p">?</span> <span class="vi">@implicit_readonly</span> <span class="p">:</span> <span class="vi">@readonly_value</span>
+      <span class="vi">@records</span><span class="o">.</span><span class="n">each</span> <span class="p">{</span> <span class="o">|</span><span class="n">record</span><span class="o">|</span> <span class="n">record</span><span class="o">.</span><span class="n">readonly!</span> <span class="p">}</span> <span class="k">if</span> <span class="n">readonly</span>
+
+      <span class="vi">@loaded</span> <span class="o">=</span> <span class="kp">true</span>
+      <span class="vi">@records</span>
+    <span class="k">end</span>
+</code></pre></div>
+<p>Without complicating this discussion with how eager loading gets handled, you’ll notice that the records are actually still being returned by trusty old <code>find_by_sql</code>, but arel is doing the SQL generation for us (arel.to_sql).</p>
+
+<p>ActiveRecord::Relation#arel is defined over in activerecord/lib/active_record/relation/query_methods.rb, and it’s short and sweet:</p>
+<div class="highlight"><pre><code class="ruby">    <span class="k">def</span> <span class="nf">arel</span>
+      <span class="vi">@arel</span> <span class="o">||=</span> <span class="n">build_arel</span>
+    <span class="k">end</span>
+</code></pre></div>
+<p><code>build_arel</code> is way too large to paste here, but the general idea is that all that your ActiveRecord::Relation was doing while you were happily chaining joins and wheres and includes on it was to keep track of those values in corresponding <code>@joins_values</code>, <code>@where_values</code> arrays. See?</p>
+<div class="highlight"><pre><code class="ruby">    <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">joins</span><span class="p">(</span><span class="ss">:comments</span><span class="p">)</span><span class="o">.</span><span class="n">joins</span><span class="p">(</span><span class="ss">:moderations</span><span class="p">)</span><span class="o">.</span><span class="n">joins_values</span>
+    <span class="o">=&gt;</span> <span class="o">[</span><span class="ss">:comments</span><span class="p">,</span> <span class="ss">:moderations</span><span class="o">]</span>
+</code></pre></div>
+<p><code>build_arel</code> is (unsurprisingly) the method that does the job of building up an Arel::Relation from all of those accumulated values, and Arel is what then generates the SQL on ActiveRecord’s behalf. We can even call the <code>ActiveRecord::Relation#arel</code> on our relation to get that object back and have a look at it.</p>
+<div class="highlight"><pre><code class="ruby">    <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">joins</span><span class="p">(</span><span class="ss">:comments</span><span class="p">)</span><span class="o">.</span><span class="n">joins</span><span class="p">(</span><span class="ss">:moderations</span><span class="p">)</span><span class="o">.</span><span class="n">arel</span><span class="o">.</span><span class="n">class</span>
+     <span class="o">=&gt;</span> <span class="ss">Arel</span><span class="p">:</span><span class="ss">:From</span>
+    <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">joins</span><span class="p">(</span><span class="ss">:comments</span><span class="p">)</span><span class="o">.</span><span class="n">joins</span><span class="p">(</span><span class="ss">:moderations</span><span class="p">)</span><span class="o">.</span><span class="n">arel</span><span class="o">.</span><span class="n">is_a?</span><span class="p">(</span><span class="ss">Arel</span><span class="p">:</span><span class="ss">:Relation</span><span class="p">)</span>
+    <span class="o">=&gt;</span> <span class="kp">true</span>
+</code></pre></div>
+<p>So you don’t actually deal with Arel::Relations. They’re used behind the scenes, as a very real replacement for ActiveRecord’s own custom SQL generation code before. In fact, <code>construct_finder_sql</code> became <code>construct_finder_arel</code> in AR 3.0.</p>
+
+<h2 id="toc_1">Now that that’s out of the way…</h2>
+
+<p>So, where does ActiveRecord::PredicateBuilder fit in? The stock PredicateBuilder is a really short and sweet piece of code (only 43 lines!) that sits in activerecord/lib/active_record/relation/predicate_builder.rb and is responsible for building where and having clauses, as evidenced by it only being used in two places in Rails: ActiveRecord::Base#sanitize_sql_hash_for_conditions (called when a hash is sent to sanitize_sql) and ActiveRecord::Relation#build_where (called by build_arel for where and having clauses).</p>
+
+<p>Anyway, ActiveRecord::PredicateBuilder takes advantage of another feature of Arel: predications. Let’s step through PredicateBuilder a bit, and in the process, learn about Arel predication methods. The important method (and only method, besides initialize) of PredicateBuilder is build_from_hash. Here it is, in its entirety:</p>
+<div class="highlight"><pre><code class="ruby">    <span class="k">def</span> <span class="nf">build_from_hash</span><span class="p">(</span><span class="n">attributes</span><span class="p">,</span> <span class="n">default_table</span><span class="p">)</span>
+      <span class="n">predicates</span> <span class="o">=</span> <span class="n">attributes</span><span class="o">.</span><span class="n">map</span> <span class="k">do</span> <span class="o">|</span><span class="n">column</span><span class="p">,</span> <span class="n">value</span><span class="o">|</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">default_table</span>
+
+        <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">is_a?</span><span class="p">(</span><span class="no">Hash</span><span class="p">)</span>
+          <span class="n">table</span> <span class="o">=</span> <span class="ss">Arel</span><span class="p">:</span><span class="ss">:Table</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="ss">:engine</span> <span class="o">=&gt;</span> <span class="vi">@engine</span><span class="p">)</span>
+          <span class="n">build_from_hash</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">table</span><span class="p">)</span>
+        <span class="k">else</span>
+          <span class="n">column</span> <span class="o">=</span> <span class="n">column</span><span class="o">.</span><span class="n">to_s</span>
+
+          <span class="k">if</span> <span class="n">column</span><span class="o">.</span><span class="n">include?</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
+            <span class="n">table_name</span><span class="p">,</span> <span class="n">column</span> <span class="o">=</span> <span class="n">column</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+            <span class="n">table</span> <span class="o">=</span> <span class="ss">Arel</span><span class="p">:</span><span class="ss">:Table</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">table_name</span><span class="p">,</span> <span class="ss">:engine</span> <span class="o">=&gt;</span> <span class="vi">@engine</span><span class="p">)</span>
+          <span class="k">end</span>
+
+          <span class="k">unless</span> <span class="n">attribute</span> <span class="o">=</span> <span class="n">table</span><span class="o">[</span><span class="n">column</span><span class="o">]</span>
+            <span class="k">raise</span> <span class="no">StatementInvalid</span><span class="p">,</span>
+                  <span class="s2">&quot;No attribute named `</span><span class="si">#{</span><span class="n">column</span><span class="si">}</span><span class="s2">` exists for table `</span><span class="si">#{</span><span class="n">table</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">`&quot;</span>
+          <span class="k">end</span>
+
+          <span class="k">case</span> <span class="n">value</span>
+          <span class="k">when</span> <span class="nb">Array</span><span class="p">,</span> <span class="ss">ActiveRecord</span><span class="p">:</span><span class="ss">:Associations</span><span class="o">::</span><span class="no">AssociationCollection</span><span class="p">,</span>
+               <span class="ss">ActiveRecord</span><span class="p">:</span><span class="ss">:Relation</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">to_a</span>
+            <span class="n">attribute</span><span class="o">.</span><span class="n">in</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+          <span class="k">when</span> <span class="no">Range</span>
+            <span class="n">attribute</span><span class="o">.</span><span class="n">in</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+          <span class="k">else</span>
+            <span class="n">attribute</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+          <span class="k">end</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+
+      <span class="n">predicates</span><span class="o">.</span><span class="n">flatten</span>
+    <span class="k">end</span>
+</code></pre></div>
+<p>So, as you can see, this method handles the key/value pairs in the hash recursively. It takes a default Arel::Table to start. If it encounters a key whose corresponding value is a hash, then it assumes the key to be a table name, instantiates a new Arel::Table and calls itself again. Otherwise, it expects keys to be the names of columns in that table, apart from one convenience provided (presumably for quicker reference of a one-off condition on another table) where if the column name contains a period, it’s assumed to be a table/column pair.</p>
+
+<p>Arel::Tables have an overloaded [] operator, which expects the value inside the [] to be a column name, and returns an Arel::Attribute corresponding to that column. The attribute knows about the table it came from, so when an Arel::Attribute gets converted to SQL, it knows how to supply its table name as well. Arel::Attributes have a number of methods defined on them, including the predication methods I mentioned earlier. These methods return a kind of Arel::Predicate (things like Equality, In, Match, etc) condition with two operands. Predicates take two operands. In the case of Predicates created by predication methods, the first operand will be the attribute itself. The second is supplied to the predication method by PredicateBuilder.</p>
+
+<p>We can see this further down in the method, where it calls attribute.in or attribute.eq depending on the type of value received. You can see this reflected in an ActiveRecord::Relation‘s @where_values array:</p>
+<div class="highlight"><pre><code class="ruby"><span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+  <span class="ss">:title</span> <span class="o">=&gt;</span> <span class="s1">&#39;foo&#39;</span><span class="p">,</span>
+  <span class="ss">:created_at</span> <span class="o">=&gt;</span> <span class="mi">3</span><span class="o">.</span><span class="n">days</span><span class="o">.</span><span class="n">ago</span><span class="o">.</span><span class="n">.</span><span class="no">Time</span><span class="o">.</span><span class="n">now</span>
+<span class="p">)</span><span class="o">.</span><span class="n">where_values</span>
+<span class="o">=&gt;</span> <span class="o">[</span><span class="c1">#&lt;Arel::Predicates::Equality:0x000001028fe8c0</span>
+     <span class="vi">@operand1</span><span class="o">=&lt;</span><span class="no">Attribute</span> <span class="n">title</span><span class="o">&gt;</span><span class="p">,</span> <span class="vi">@operand2</span><span class="o">=</span><span class="s2">&quot;foo&quot;</span><span class="o">&gt;</span><span class="p">,</span>
+   <span class="c1">#&lt;Arel::Predicates::In:0x000001028fe370</span>
+     <span class="vi">@operand1</span><span class="o">=&lt;</span><span class="no">Attribute</span> <span class="n">created_at</span><span class="o">&gt;</span><span class="p">,</span>
+     <span class="vi">@operand2</span><span class="o">=</span><span class="no">Sun</span><span class="p">,</span> <span class="mi">08</span> <span class="no">May</span> <span class="mi">2010</span> <span class="mi">19</span><span class="p">:</span><span class="mi">28</span><span class="p">:</span><span class="mo">03</span> <span class="no">EDT</span> <span class="o">-</span><span class="mo">04</span><span class="p">:</span><span class="mo">00</span><span class="o">.</span><span class="n">.</span>
+       <span class="mi">2010</span><span class="o">-</span><span class="mo">05</span><span class="o">-</span><span class="mi">11</span> <span class="mi">19</span><span class="p">:</span><span class="mi">28</span><span class="p">:</span><span class="mo">03</span> <span class="o">-</span><span class="mo">0400</span><span class="o">&gt;]</span>
+</code></pre></div>
+<p>Incidentally, it should come as no surprise that a lot of the “magic” provided by <a href="http://erniemiller.org/metawhere">MetaWhere</a> comes from a rewritten PredicateBuilder, MetaWhere::Builder.</p>
+
+<h2 id="toc_2">Nifty Arel tricks</h2>
+
+<p>ActiveRecord::Relation does the Rails developer a great service by hiding much of the complexity of Arel, and keeping the various parts of your query in their most malleable form (what’s simpler to work with than several arrays?) until the last possible moment. However, there may be cases where you want or need to work with Arel directly. Here are a few handy tricks, and some gotchas to keep in mind.</p>
+
+<p><strong>Get the Arel object representing your current query (restated from above):</strong></p>
+<div class="highlight"><pre><code class="ruby">    <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="n">arel</span> <span class="o">=</span> <span class="no">Article</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+      <span class="ss">:title</span> <span class="o">=&gt;</span> <span class="s1">&#39;foo&#39;</span><span class="p">,</span> <span class="ss">:created_at</span> <span class="o">=&gt;</span> <span class="mi">3</span><span class="o">.</span><span class="n">days</span><span class="o">.</span><span class="n">ago</span><span class="o">.</span><span class="n">.</span><span class="no">Time</span><span class="o">.</span><span class="n">now</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">arel</span>
+</code></pre></div>
+<p><strong>Get the where clauses from the arel object:</strong></p>
+<div class="highlight"><pre><code class="ruby">    <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="n">arel</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="ss">:where_clauses</span><span class="p">)</span>
+    <span class="o">=&gt;</span> <span class="o">[</span><span class="s2">&quot;(&quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">title</span><span class="s2">&quot; = &#39;foo&#39;)&quot;</span><span class="p">,</span>
+         <span class="s2">&quot;(&quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">created_at</span><span class="s2">&quot; BETWEEN &#39;2010-05-08 20:42:53.042691&#39;</span>
+<span class="s2">           AND &#39;2010-05-11 20:42:53.043081&#39;)&quot;</span><span class="o">]</span>
+</code></pre></div>
+<p>This also works for <code>from_clauses</code>, <code>select_clauses</code>, <code>group_clauses</code>, <code>having_clauses</code>, and <code>order_clauses</code>. For join clauses, see the next tip.</p>
+
+<p><strong>Get the join sql from the arel object as a string:</strong></p>
+<div class="highlight"><pre><code class="ruby">    <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="n">arel</span> <span class="o">=</span> <span class="no">Article</span><span class="o">.</span><span class="n">joins</span><span class="p">(</span><span class="ss">:comments</span><span class="p">)</span><span class="o">.</span><span class="n">arel</span>
+    <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="n">arel</span><span class="o">.</span><span class="n">joins</span><span class="p">(</span><span class="n">arel</span><span class="p">)</span>
+    <span class="o">=&gt;</span> <span class="s2">&quot;INNER JOIN &quot;</span><span class="n">comments</span><span class="s2">&quot;</span>
+<span class="s2">       ON &quot;</span><span class="n">comments</span><span class="s2">&quot;.&quot;</span><span class="n">article_id</span><span class="s2">&quot; = &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="nb">id</span><span class="s2">&quot;&quot;</span>
+</code></pre></div>
+<p><strong>Get the Arel::Table for an ActiveRecord model:</strong></p>
+<div class="highlight"><pre><code class="ruby"><span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">arel_table</span>
+<span class="o">=&gt;</span> <span class="c1">#&lt;Arel::Table:0x00000102b81bb0 @name=&quot;articles&quot;, ...&gt;</span>
+<span class="c1"># or, with an alias:</span>
+<span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">arel_table</span><span class="o">.</span><span class="n">as</span><span class="p">(</span><span class="s1">&#39;awesome_articles&#39;</span><span class="p">)</span>
+<span class="o">=&gt;</span> <span class="c1">#&lt;Arel::Table:0x00000102f0f2f0 @name=&quot;articles&quot;, ...</span>
+   <span class="ss">:as</span><span class="o">=&gt;</span><span class="s2">&quot;awesome_articles&quot;</span> <span class="o">.</span><span class="n">.</span><span class="o">.</span> <span class="o">&gt;</span>
+</code></pre></div>
+<p><strong>Create your own conditions using predicates other than Equality and In</strong></p>
+<div class="highlight"><pre><code class="ruby"><span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="no">Article</span><span class="o">.</span><span class="n">arel_table</span><span class="o">[</span><span class="ss">:title</span><span class="o">].</span><span class="n">matches</span><span class="p">(</span><span class="s1">&#39;%foo%&#39;</span><span class="p">))</span><span class="o">.</span><span class="n">to_sql</span>
+<span class="o">=&gt;</span> <span class="s2">&quot;SELECT     &quot;</span><span class="n">articles</span><span class="s2">&quot;.* FROM       &quot;</span><span class="n">articles</span><span class="s2">&quot;</span>
+<span class="s2">    WHERE     (&quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">title</span><span class="s2">&quot; LIKE &#39;%foo%&#39;)&quot;</span>
+</code></pre></div>
+<p>See <a href="http://erniemiller.org/2010/03/28/advanced-activerecord-3-queries-with-arel/">this post</a> for more details on using Arel in your conditions.</p>
+
+<p><strong>See the generated SQL for a given query:</strong><br>
+I use this one all the time on this site, but still I think it’s worth mentioning.</p>
+<div class="highlight"><pre><code class="ruby">    <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="ss">:title</span> <span class="o">=&gt;</span> <span class="s1">&#39;foo&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">to_sql</span>
+     <span class="o">=&gt;</span> <span class="s2">&quot;SELECT     &quot;</span><span class="n">articles</span><span class="s2">&quot;.* FROM       &quot;</span><span class="n">articles</span><span class="s2">&quot;</span>
+<span class="s2">       WHERE     (&quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">title</span><span class="s2">&quot; = &#39;foo&#39;)&quot;</span>
+</code></pre></div>
+<p><strong>One gotcha of note with to_sql:</strong><br>
+Near the beginning of this post, you may remember I mentioned that I didn’t want to complicate the discussion of the to_a method with eager loading. Well, now it’s time to complicate things.</p>
+
+<p>If eager loading is a factor in your query, either due to explicit eager_loading values, or includes values that are also used in your where conditions, then you’ll notice that the value returned by to_sql doesn’t reflect what actually gets run on the server:</p>
+<div class="highlight"><pre><code class="ruby"><span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">includes</span><span class="p">(</span><span class="ss">:comments</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="ss">:comments</span> <span class="o">=&gt;</span> <span class="p">{</span><span class="ss">:body</span> <span class="o">=&gt;</span> <span class="s1">&#39;hey&#39;</span><span class="p">})</span><span class="o">.</span><span class="n">to_sql</span>
+<span class="o">=&gt;</span> <span class="s2">&quot;SELECT     </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2">.* FROM       </span><span class="se">\&quot;</span><span class="s2">articles</span><span class="se">\&quot;</span><span class="s2"></span>
+<span class="s2">   WHERE     (</span><span class="se">\&quot;</span><span class="s2">comments</span><span class="se">\&quot;</span><span class="s2">.</span><span class="se">\&quot;</span><span class="s2">body</span><span class="se">\&quot;</span><span class="s2"> = &#39;hey&#39;)&quot;</span>
+<span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">includes</span><span class="p">(</span><span class="ss">:comments</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="ss">:comments</span> <span class="o">=&gt;</span> <span class="p">{</span><span class="ss">:body</span> <span class="o">=&gt;</span> <span class="s1">&#39;hey&#39;</span><span class="p">})</span><span class="o">.</span><span class="n">all</span>
+<span class="c1"># From the development.log</span>
+  <span class="no">Article</span> <span class="no">Load</span> <span class="p">(</span><span class="mi">0</span><span class="o">.</span><span class="mi">4</span><span class="n">ms</span><span class="p">)</span>  <span class="no">SELECT</span> <span class="s2">&quot;articles&quot;</span><span class="o">.</span><span class="s2">&quot;id&quot;</span> <span class="no">AS</span> <span class="n">t0_r0</span><span class="p">,</span> <span class="s2">&quot;articles&quot;</span><span class="o">.</span><span class="s2">&quot;title&quot;</span> <span class="no">AS</span> <span class="n">t0_r1</span><span class="p">,</span>
+<span class="s2">&quot;articles&quot;</span><span class="o">.</span><span class="s2">&quot;body&quot;</span> <span class="no">AS</span> <span class="n">t0_r2</span><span class="p">,</span> <span class="s2">&quot;articles&quot;</span><span class="o">.</span><span class="s2">&quot;created_at&quot;</span> <span class="no">AS</span> <span class="n">t0_r3</span><span class="p">,</span> <span class="s2">&quot;articles&quot;</span><span class="o">.</span><span class="s2">&quot;updated_at&quot;</span>
+<span class="no">AS</span> <span class="n">t0_r4</span><span class="p">,</span> <span class="s2">&quot;articles&quot;</span><span class="o">.</span><span class="s2">&quot;lookup_id&quot;</span> <span class="no">AS</span> <span class="n">t0_r5</span><span class="p">,</span> <span class="s2">&quot;comments&quot;</span><span class="o">.</span><span class="s2">&quot;id&quot;</span> <span class="no">AS</span> <span class="n">t1_r0</span><span class="p">,</span>
+<span class="s2">&quot;comments&quot;</span><span class="o">.</span><span class="s2">&quot;article_id&quot;</span> <span class="no">AS</span> <span class="n">t1_r1</span><span class="p">,</span> <span class="s2">&quot;comments&quot;</span><span class="o">.</span><span class="s2">&quot;body&quot;</span> <span class="no">AS</span> <span class="n">t1_r2</span><span class="p">,</span>
+<span class="s2">&quot;comments&quot;</span><span class="o">.</span><span class="s2">&quot;created_at&quot;</span> <span class="no">AS</span> <span class="n">t1_r3</span><span class="p">,</span> <span class="s2">&quot;comments&quot;</span><span class="o">.</span><span class="s2">&quot;updated_at&quot;</span> <span class="no">AS</span> <span class="n">t1_r4</span>
+<span class="no">FROM</span> <span class="s2">&quot;articles&quot;</span> <span class="no">LEFT</span> <span class="no">OUTER</span> <span class="no">JOIN</span> <span class="s2">&quot;comments&quot;</span> <span class="no">ON</span> 
+<span class="s2">&quot;comments&quot;</span><span class="o">.</span><span class="s2">&quot;article_id&quot;</span> <span class="o">=</span> <span class="s2">&quot;articles&quot;</span><span class="o">.</span><span class="s2">&quot;id&quot;</span> <span class="no">WHERE</span> <span class="p">(</span><span class="s2">&quot;comments&quot;</span><span class="o">.</span><span class="s2">&quot;body&quot;</span> <span class="o">=</span> <span class="s1">&#39;hey&#39;</span><span class="p">)</span>
+</code></pre></div>
+<p>Of course, given the nature of how eager loading and including works, you’d expect the query to differ when they’re involved. So <code>to_sql</code> is a useful tool to display what’s being generated in your queries — just be aware of its limitations and remember that it’s no substitute for checking the logs when confusion arises.</p>
+
+<h2 id="toc_3">Gotchas (reinforcing that Arel != ActiveRecord::Relation since 2010)</h2>
+
+<p><strong>Chaining multiple orders on an Arel::Relation will not result in them lining up left to right as they do in ActiveRecord::Relation.</strong>  </p>
+<div class="highlight"><pre><code class="ruby">    <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="no">Article</span><span class="o">.</span><span class="n">order</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">order</span><span class="p">(</span><span class="s1">&#39;title&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">to_sql</span>
+    <span class="o">=&gt;</span> <span class="s2">&quot;SELECT     &quot;</span><span class="n">articles</span><span class="s2">&quot;.* FROM       &quot;</span><span class="n">articles</span><span class="s2">&quot;</span>
+<span class="s2">       ORDER BY  id, title&quot;</span> 
+    <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="n">articles</span> <span class="o">=</span> <span class="no">Article</span><span class="o">.</span><span class="n">arel_table</span>
+    <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="n">articles</span><span class="o">.</span><span class="n">order</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">order</span><span class="p">(</span><span class="s1">&#39;title&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">to_sql</span>
+    <span class="o">=&gt;</span> <span class="s2">&quot;SELECT     &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="nb">id</span><span class="s2">&quot;, &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">title</span><span class="s2">&quot;,</span>
+<span class="s2">       &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">body</span><span class="s2">&quot;, &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">created_at</span><span class="s2">&quot;, &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">updated_at</span><span class="s2">&quot;,</span>
+<span class="s2">       &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">lookup_id</span><span class="s2">&quot;</span>
+<span class="s2">       FROM       &quot;</span><span class="n">articles</span><span class="s2">&quot; ORDER BY  title, id&quot;</span>
+</code></pre></div>
+<p>With Arel, the last applied order is given precedence. As Bryan Helmkamp explained it to me:</p>
+
+<blockquote>
+<p>Think of it like a spreadsheet. You click on a column, and it sorts by that column. You click on another column, and that sort takes precedence.</p>
+</blockquote>
+
+<p><strong>Some methods don’t build on the previous values at all, but replace them entirely.</strong>  </p>
+
+<p>Adding additional wheres to an Arel::Relation works as you might expect from dealing with ActiveRecord::Relation, but adding new groups, havings, etc will only use the last supplied value.</p>
+<div class="highlight"><pre><code class="ruby">    <span class="n">ruby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="n">articles</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="s1">&#39;id &gt; 1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="s1">&#39;id &lt; 3&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">to_sql</span>
+    <span class="o">=&gt;</span> <span class="s2">&quot;SELECT     &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="nb">id</span><span class="s2">&quot;, &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">title</span><span class="s2">&quot;, &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">body</span><span class="s2">&quot;,</span>
+<span class="s2">       &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">created_at</span><span class="s2">&quot;, &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">updated_at</span><span class="s2">&quot;,</span>
+<span class="s2">       &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">lookup_id</span><span class="s2">&quot; FROM       &quot;</span><span class="n">articles</span><span class="s2">&quot;</span>
+<span class="s2">       WHERE     id &gt; 1 AND id &lt; 3&quot;</span> 
+    <span class="n">uby</span><span class="o">-</span><span class="n">head</span> <span class="o">&gt;</span> <span class="n">articles</span><span class="o">.</span><span class="n">having</span><span class="p">(</span><span class="s1">&#39;id &gt; 1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">having</span><span class="p">(</span><span class="s1">&#39;id &lt; 3&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">to_sql</span>
+    <span class="o">=&gt;</span> <span class="s2">&quot;SELECT     &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="nb">id</span><span class="s2">&quot;, &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">title</span><span class="s2">&quot;, &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">body</span><span class="s2">&quot;,</span>
+<span class="s2">       &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">created_at</span><span class="s2">&quot;, &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">updated_at</span><span class="s2">&quot;,</span>
+<span class="s2">       &quot;</span><span class="n">articles</span><span class="s2">&quot;.&quot;</span><span class="n">lookup_id</span><span class="s2">&quot; FROM       &quot;</span><span class="n">articles</span><span class="s2">&quot;</span>
+<span class="s2">       HAVING    id &lt; 3&quot;</span>
+</code></pre></div>
+<p>That’s about it, for now. Hope this helps sharpen up that blurry line between ActiveRecord 3.0 and Arel for a few of you out there!</p>
+
   </div>
 </div>
 

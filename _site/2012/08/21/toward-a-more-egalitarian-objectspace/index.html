@@ -4,17 +4,175 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
-    <title>Toward a More Egalitarian ObjectSpace</title>
+    <title>Toward a More Egalitarian ObjectSpace - Ernie Miller</title>
   </head>
   <body>
     <header>
-      <h1><a href="/">Toward a More Egalitarian ObjectSpace</a></h1>
+      <h1><a href="/">Ernie Miller</a></h1>
     </header>
     <section>
       <div class="content">
   <div id="post">
-    <h1></h1>
-    
+    <h1>Toward a More Egalitarian ObjectSpace</h1>
+    <blockquote>
+<p><strong>Egalitarianism</strong> (from French égal, meaning “equal”) is a trend of thought that favors equality among living entities.<br>
+–<a href="http://en.wikipedia.org/wiki/Egalitarianism">Wikipedia</a></p>
+</blockquote>
+
+<p>So, I may have taken a bit of poetic licence with this post’s title. A completely egalitarian ObjectSpace would be insane. We don’t want all of our objects to be equal, but we do generally want the ability to recognize when two objects are equal. Today, I’d like to share a story about an ActiveRecord refactoring I worked on over the weekend, and how it relates to the topic.</p>
+
+<h2 id="toc_0">Relation merges and equality conditions</h2>
+
+<p>When you merge two ActiveRecord::Relation objects, ActiveRecord makes a few decisions on your behalf. One of them involves what to do if both relations have equality conditions against the same attribute. When you pass a hash of column/value pairs to Relation#where, ActiveRecord’s PredicateBuilder creates ARel Equality nodes (or In nodes, in the case of an array or range value). Here’s an example (altered for legibility/brevity):</p>
+<div class="highlight"><pre><code class="text">relation = Person.where(:name =&gt; &#39;Bob&#39;).where_values
+# =&gt; [
+#      # undefined method `relation’ for #
+</code></pre></div>
+<p>This is because once we’ve detected an Equality node, we make an assumption that the left hand of that node is an ARel Attribute. That’s unfortunate, as it’s unnecessarily limiting. As a quick fix, we can tweak things like so, to prevent an exception being raised:</p>
+<div class="highlight"><pre><code class="text"># We might have non-attributes on the left side of equality nodes,
+# so we need to make sure they quack like an attribute.
+if w.respond_to?(:operator) &amp;&amp; w.operator == :== &amp;&amp;
+  w.left.respond_to?(:relation)
+  name              = w.left.name
+  table             = w.left.relation.name
+  nuke              = seen[table][name]
+  seen[table][name] = true
+end
+</code></pre></div>
+<p>But, as you can probably imagine, that’s only a partial fix. Now, we’ll ignore that Equality node altogether, meaning that we could end up with two conflicting equality conditions against identical functions. Far from ideal.</p>
+
+<h2 id="toc_1">Refactoring for fun and profit</h2>
+
+<p>So, it’d be really great if we could just satisfy the obvious intent of the code in a more straightforward manner: <em>Given an array of where conditions, we want to keep only the last equality condition for each left-hand value.</em> Wouldn’t it be nice if we didn’t need to know anything at all about what that left-hand object was, and could just write:</p>
+<div class="highlight"><pre><code class="text"># Remove equalities with duplicated left-hand. Last one wins.
+seen = {}
+merged_wheres = merged_wheres.reverse.reject { |w|
+  nuke = false
+  if w.respond_to?(:operator) &amp;&amp; w.operator == :==
+    nuke         = seen[w.left]
+    seen[w.left] = true
+  end
+  nuke
+}.reverse
+</code></pre></div>
+<p>Good news: We can! But first, we have to do some work. :(</p>
+
+<h2 id="toc_2">What constitutes equality?</h2>
+
+<p>The answer to that question depends on who’s asking. And, for that matter, how they ask it. Oh, and also, what your object considers an equal.</p>
+
+<p>The default Ruby implementation of object equality is extremely narrow. To demonstrate:</p>
+<div class="highlight"><pre><code class="text">class MyNiftyObject # &lt; Object is implied
+  def initialize(value)
+    @value = value
+  end
+end
+
+MyNiftyObject.new(&#39;hi&#39;) == MyNiftyObject.new(&#39;hi&#39;) # =&gt; false
+</code></pre></div>
+<p>What? This is because the Object class has one concept of equality: two Objects are equal if and only if they refer to the exact same instance in memory. We created two instances of MyNiftyObject, and just because they happen to have the same values doesn’t mean they’re “equal” to Ruby.</p>
+
+<p>Think about it: how else could you really compare two instances of the Object class, which has no attributes? Ruby leaves it up to the subclasses of Object to implement the various equality checks in ways that make sense for them, but it provides some <a href="http://ruby-doc.org/core-1.9.3/Object.html#method-i-eql-3F">guidelines</a>. Here’s a quick rundown, by decreasing strictness:</p>
+
+<ul>
+<li>  <strong>equal?</strong> – Shouldn’t be overridden. Returns true if both objects are literally the same object (the same in-memory instance)</li>
+<li>  <strong>eql?</strong> – Should return true if both objects have the same value. This is normally synonymous with ==, but there can be subtle differences. Could be more accurately described by saying “objects have equal values, and are also the same class”. For instance, Numerics like Float and Fixnum return false when compared with 1.eql?(1.0)</li>
+<li>  <strong>==</strong> – Should return true if the objects have the same values. Again, except in certain odd cases, synonymous with eql?</li>
+<li>  <strong>===?</strong> – More commonly referred to as “case equality”. Normally the same as == but often overridden to provide useful behavior in case statements (each when value will call its === method to compare with the value being checked). For instance, Class#===(object) behaves like object.is_a?(Class). Note that other methods, like Enumerable#grep may call this as well.</li>
+</ul>
+
+<p>So, with these considerations in mind, your first instinct might reasonably be to try defining the ==(other) method on your objects. <strong>HAH!</strong> Your first instinct would be <strong>WRONG</strong>! But, for giggles, let’s try it.</p>
+<div class="highlight"><pre><code class="text">class MyNiftyObject # &lt; Object is implied
+  attr_reader :value
+
+  def initialize(value)
+    @value = value
+  end
+
+  def ==(other)
+    self.class == other.class &amp;&amp; # Not just any object with a &quot;value&quot; attr
+      self.value == other.value
+  end
+end
+
+MyNiftyObject.new(&#39;hi&#39;) == MyNiftyObject.new(&#39;hi&#39;) # =&gt; true
+</code></pre></div>
+<p>“I thought you said my instinct was wrong, Mr. Smarty Q. Pantsington, III,” I hear you saying. Not so fast! Remember, we wanted to implement object equality in a way that would work with our “seen” hash, in ActiveRecord. Let’s try it.</p>
+<div class="highlight"><pre><code class="text">hi1 = MyNiftyObject.new &#39;hi&#39;
+hi2 = MyNiftyObject.new &#39;hi&#39;
+hi1 == hi2 # =&gt; true
+hi_hash = {}
+hi_hash[hi1] = &quot;hello, good sir&quot;
+hi_hash[hi2] = &quot;i hope this missive finds you well&quot;
+hi_hash.size   # =&gt; 2
+hi_hash.values # =&gt; [&quot;hello, good sir&quot;, &quot;i hope this missive finds you well&quot;]
+</code></pre></div>
+<p>Well, that sucked.</p>
+
+<h2 id="toc_3">The oddly-yet-aptly-named Object#hash</h2>
+
+<p>Why didn’t it work? Because there’s another Object method we need to implement, Object#hash. What’s that do? Let’s <a href="http://ruby-doc.org/core-1.9.3/Object.html#method-i-hash">consult the docs</a>:</p>
+
+<blockquote>
+<p>Generates a Fixnum hash value for this object. This function must have the property that a.eql?(b) implies a.hash == b.hash. The hash value is used by class Hash. Any hash value that exceeds the capacity of a Fixnum will be truncated before being used. </p>
+</blockquote>
+
+<p>The first time I read this in the docs, I’ll admit that I still had no idea what the method needed to do, or how, exactly, the Hash class used this method. In English, here’s how this all fits together:</p>
+
+<p>The hash method is sort of an optimization trick used by Ruby. Certain Ruby classes (Hash and Array, notably) make use of a hash table (see <a href="https://github.com/ruby/ruby/blob/v1_9_3_195/st.c">st.c</a> in the Ruby source) which “bins” data based on the Fixnums returned by their hash methods. As more values are stored in the hash, the number of bins can be increased. Since it’s super-efficient to look up entries in this table, it can be used to quickly determine whether there’s a <em>chance</em> the object might exist, and roughly where to find it, before bothering to actually retrieve or set it.</p>
+
+<p>Using this trick, a Hash knows very quickly whether it can just stow your data in the given key, because there’s no chance of needing to overwrite an existing object, or whether it needs to do a bit more legwork. Likewise, an Array knows whether it might need to remove an object when you call uniq. There’s a bit more to it than that, but this post is already too long, so let’s skip to the chase, shall we? The short version is that unless your hash method returns the same value as another object’s hash method, Ruby won’t even bother calling your object’s eql? method, which is why our little experiment failed.</p>
+
+<h2 id="toc_4">Implementing a custom hash method</h2>
+
+<p>How should we write a custom hash method? If you only have one instance variable in your class, it’s easy. Just have your hash method call its hash method, and you’ll be set. If you have more than one, there are a couple of ways to do it. The general idea is that whatever method you choose should return a Fixnum, and not a Bignum, so it’s probably not best to just add all of your instance variables’ hashes together. That being said, Ruby is kind enough to <a href="https://github.com/ruby/ruby/blob/trunk/hash.c#L68-69">truncate the value for you</a> if you violate this “rule”, or even <a href="https://github.com/ruby/ruby/blob/trunk/hash.c#L71-73">coerce your returned value to a Fixnum </a> if you return something really crazy (as long as whatever you return implements to_int).</p>
+
+<p>My personal favorite way to handle hashing an object with multiple instance variables is to let Array do the work for me:</p>
+<div class="highlight"><pre><code class="text">def hash
+  [@var1, @var2, @var3].hash
+end
+</code></pre></div>
+<h2 id="toc_5">Back to the problem at hand</h2>
+
+<p>Remember our friend ActiveRecord::Relation#merge? If we want to use objects as keys in that “seen” hash, we have some work to do.</p>
+
+<p>At a minimum, we need to implement the hash and eql? methods on any objects we think might end up on the left side of the Equality nodes. But taking it one step further, it’s always a good idea to implement the == method, as well. Thankfully, that’s as easy an aliasing it to eql?.</p>
+
+<p>For a moment, pretending our little sample class above was going to be in the left-hand of an equality node, this is our minimal implementation:</p>
+<div class="highlight"><pre><code class="text">class MyNiftyObject
+  attr_reader :value
+
+  def initialize(value)
+    @value = value
+  end
+
+  def hash
+    @value.hash
+  end
+
+  def eql?(other)
+    self.class == other.class &amp;&amp;
+      self.value == other.value
+  end
+  alias :== :eql?
+end
+</code></pre></div>
+<p>With ARel, it’s a bit trickier, because most nodes have more than one instance variable (in some cases many more), and even Arel::Attributes::Attribute, which inherits from a Struct (which already has a sane default implementation of the methods shown above), contains an Arel::Table, which itself must implement equality tests, and so on… Equality all the way down.</p>
+
+<p>What’s that end up looking like? <a href="https://github.com/rails/arel/commit/6e638bba594b6164190d2a6fb96ffa07a20b11f3">A whole lot of typing.</a> But in the end, <a href="https://github.com/rails/rails/commit/bf80522be4d7ac521fa3c30d889afa68450a0bc2">we get what we wanted</a>!</p>
+
+<h2 id="toc_6">Great. So when should I actually go through this hassle?</h2>
+
+<p>It really depends. Do you have complete control over how your objects are used? Then it’s probably up to you. If you’re writing code intended for reuse (and aren’t you always?) then you should consider whether it might be the case that a user of your class (even the future you) might want to compare instances for equality, or use Array#uniq on an array containing your objects, or… My personal rule is this: <strong>If you’re wondering whether you should write equality methods for your class, you probably should.</strong></p>
+
+<p>As for the hassle? Well, it’s really not much hassle at all, in most cases. But after typing all that code for ARel, I decided to make it easier, anyway.</p>
+
+<h2 id="toc_7">Equivalence</h2>
+
+<p><a href="https://github.com/ernie/equivalence">Equivalence</a> is a tiny gem that implements the equality code discussed in this post via a macro. Check the <a href="https://github.com/ernie/equivalence#readme">README</a> for more info. It’s easy enough for the most common use cases that you have no excuse, now.</p>
+
+<p>Go forth, and write egalitarian code!</p>
+
   </div>
 </div>
 
