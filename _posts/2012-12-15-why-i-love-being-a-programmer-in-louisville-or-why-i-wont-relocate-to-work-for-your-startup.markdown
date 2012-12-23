@@ -16,15 +16,13 @@ tags:
 
 For a while now, I've had the tagline you see on this site's header as of this writing:
 
-
-
 > No, I don't work in NYC, DC, or the valley, and I'm cool with that.
 
 Like many (if not most) of you, I'm regularly contacted by recruiters. Unsurprisingly, they generally haven't learned anything specific about me, aside from what they find on my [LinkedIn](http://www.linkedin.com/in/erniemiller) or [GitHub](http://github.com/ernie) profile. If they _have_ visited this site, they certainly haven't read the tagline. I'm getting tired of sending out what amounts to the same e-mail (though still probably more customized than the typical recruiter e-mail) over and over again, so I hope those of you who primarily read this blog for useful bits of Ruby info will forgive me this brief and selfish digression.
 
 I am a software developer in Louisville, Kentucky, and I am really freaking happy here.
 
-
+<!--more-->
 
 ## Optimizing for Happiness
 

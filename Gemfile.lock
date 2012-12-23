@@ -19,6 +19,8 @@ GEM
       fast-stemmer (>= 1.0.0)
     directory_watcher (1.4.1)
     fast-stemmer (1.0.1)
+    jekyll-tagging (0.4.0)
+      ruby-nuggets
     kramdown (0.13.8)
     liquid (2.4.1)
     maruku (0.6.1)
@@ -28,6 +30,7 @@ GEM
       posix-spawn (~> 0.3.6)
       yajl-ruby (~> 1.1.0)
     redcarpet (2.2.2)
+    ruby-nuggets (0.8.9)
     sass (3.2.3)
     syntax (1.0.0)
     yajl-ruby (1.1.0)
@@ -38,5 +41,6 @@ PLATFORMS
 DEPENDENCIES
   albino
   jekyll!
+  jekyll-tagging
   redcarpet
   sass

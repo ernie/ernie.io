@@ -1,7 +1,8 @@
 ---
 ---
 
-@import 'ir_black';
+@import "normalize";
+@import "ir_black";
 
 body {
   font-family: Georgia, Arial, sans-serif;
@@ -11,6 +12,16 @@ body {
 pre {
   padding: 5px;
   white-space: pre-wrap;
+  font-size: 12px;
+}
+
+a { text-decoration: none; color: #777; }
+a:hover { text-decoration: underline; }
+
+blockquote {
+  border-left: 3px solid #777;
+  padding-left: 15px;
+  font-style: italic;
 }
 
 #container {
@@ -19,12 +30,12 @@ pre {
 }
 
 #site_header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #000;
   h1, h2 { margin: 0; }
   h1 { font-size: 48px; font-weight: normal; }
   h2 { font-size: small; font-weight: normal; }
-  a { text-decoration: none; color: black; }
-  padding-bottom: 10px;
-  border-bottom: 1px solid #000;
+  a { color: #000; }
 }
 
 #sidebar {
@@ -32,11 +43,36 @@ pre {
   float: right;
   margin-left: 10px;
   font-size: small;
+  h1 {
+    font-size: 20px;
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #000;
+  }
 }
 
 #content {
   float: left;
   width: 720px;
+}
+
+article {
+  border-bottom: 1px solid #777;
+  h1 { margin-bottom: 5px; }
+  time { float: right; }
+  &.excerpt {
+    h1 {
+      font-size: 21px;
+      a { color: #000 }
+    }
+  }
+  footer {
+    margin-bottom: 5px;
+    color: #777;
+    time {
+      font-size: 20px;
+    }
+  }
 }
 
 footer {

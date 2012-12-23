@@ -1,8 +1,10 @@
 ---
-layout: layout
+layout: default
 title: Welcome
 ---
 
-{% for post in site.posts %}
+{% for post in site.posts limit: 15 %}
   {% include excerpt.html %}
 {% endfor %}
+
+<p>Looking for a previous post? Check <a href="/archives/">the archives</a>.</p>
