@@ -18,11 +18,7 @@ For a while now, I've had the tagline you see on this site's header as of this w
 
 
 
-> 
-No, I don't work in NYC, DC, or the valley, and I'm cool with that.
-
-
-
+> No, I don't work in NYC, DC, or the valley, and I'm cool with that.
 
 Like many (if not most) of you, I'm regularly contacted by recruiters. Unsurprisingly, they generally haven't learned anything specific about me, aside from what they find on my [LinkedIn](http://www.linkedin.com/in/erniemiller) or [GitHub](http://github.com/ernie) profile. If they _have_ visited this site, they certainly haven't read the tagline. I'm getting tired of sending out what amounts to the same e-mail (though still probably more customized than the typical recruiter e-mail) over and over again, so I hope those of you who primarily read this blog for useful bits of Ruby info will forgive me this brief and selfish digression.
 
@@ -31,7 +27,6 @@ I am a software developer in Louisville, Kentucky, and I am really freaking happ
 
 
 ## Optimizing for Happiness
-
 
 A common theme in the development community I most readily identify with (the Ruby community) is one of [optimizing for happiness](http://tom.preston-werner.com/2010/10/18/optimize-for-happiness.html). I'd like to think this is largely because the language itself makes developer happiness a design goal. Whatever the reason, in the same way that GitHub has optimized their company for happiness, and Ruby has optimized itself for happiness, I strive to optimize my daily life for happiness.
 
@@ -44,8 +39,6 @@ Let's get this out of the way: Being a programmer is one of the most singularly 
 Anyway, back to shaping our lives. Since we can do our job from anywhere in the world, and only a company that is either ignorant or supremely distrustful of its employees would insist otherwise (Right? _RIGHT?_), we can live anywhere, and that choice impacts so many other areas of our lives that we should pick a place that works for us, and then sort out the rest.
 
 So, why did I pick Louisville?
-
-
 
 ## Louisville is more than horse racing and fried chicken.
 
@@ -61,20 +54,10 @@ Aside from the obvious horse racing and tons of great dining options, it's got a
 
 
   * A [rich history](http://en.wikipedia.org/wiki/History_of_Louisville,_Kentucky).
-
-
   * A great [skyline](http://www.flickr.com/photos/moseleyfoto/5888775499/)
-
-
   * Enjoy live performances? The [Kentucky Center for the Performing Arts](http://www.kentuckycenter.org/) has you covered.
-
-
   * Are museums your thing? There are [plenty](http://en.wikipedia.org/wiki/List_of_museums_in_Louisville,_Kentucky) of them [here](http://www.museumrowonmain.com/). My personal favorite is the [Frazier History Museum](http://www.fraziermuseum.org/) (formerly the Frazier Historical Arms Museum) which regularly has [exhibits on loan from The Royal Armouries, Leeds](http://www.myarmoury.com/feature_visit_frazier.html).
-
-
   * Into the night life? We've got lots of [bars and clubs](http://louisville.metromix.com/bars-and-clubs) downtown.
-
-
   * Hipster type? There's a definite hipster/college-town vibe going on in the Highlands.
 
 
@@ -91,8 +74,6 @@ Ask any competent programmer his or her thoughts on managing complexity in code,
 I grew up in a very rural town in Pennsylvania. I enjoy the quiet, and, though you wouldn't know it if you met me on the street or at a conference, I'm an introvert. Louisville gives me the option of plenty of stuff to do, but plenty of peace and quiet when I want to recharge. I work remotely, but having experienced what we call "rush hour" here, compared to other cities, even if I did have to work in a local office, I wouldn't lose much of my life to the commute (more on commutes in a second).
 
 I think I'm one of the only people in the country who doesn't hate his [cable company](http://www.myinsight.com/). They provide me with really reliable and surprisingly-high-speed cable Internet access (50/5 asymmetrical) for what I consider a reasonable price. This makes working remotely a breeze. This is important, because working remotely is a key part of my personal optimization for happiness.
-
-
 
 ## Time is Not Money…
 

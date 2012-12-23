@@ -1,0 +1,49 @@
+---
+---
+
+@import 'ir_black';
+
+body {
+  font-family: Georgia, Arial, sans-serif;
+  background-color: #fff;
+}
+
+pre {
+  padding: 5px;
+  white-space: pre-wrap;
+}
+
+#container {
+  width: 940px;
+  margin: 0 auto;
+}
+
+#site_header {
+  h1, h2 { margin: 0; }
+  h1 { font-size: 48px; font-weight: normal; }
+  h2 { font-size: small; font-weight: normal; }
+  a { text-decoration: none; color: black; }
+  padding-bottom: 10px;
+  border-bottom: 1px solid #000;
+}
+
+#sidebar {
+  width: 200px;
+  float: right;
+  margin-left: 10px;
+  font-size: small;
+}
+
+#content {
+  float: left;
+  width: 720px;
+}
+
+footer {
+  clear: both;
+}
+
+#ernie_photo {
+  float: left;
+  margin: 10px 10px 0 0;
+}

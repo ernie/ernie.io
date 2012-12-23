@@ -5,40 +5,76 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
     <title>Of Badgers and XML: Custom XML Serialization in Rails - Ernie Miller</title>
+    <link rel="stylesheet" href="/stylesheets/site.css" />
+    <script type="text/javascript">
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-35041813-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
   </head>
   <body>
-    <header>
-      <h1><a href="/">Ernie Miller</a></h1>
-    </header>
-    <section>
-      <div class="content">
-  <div id="post">
+    <div id="container">
+      <hgroup id="site_header">
+        <h1><a href="/">Ernie Miller</a></h1>
+        <h2>No, I don't work in NYC, DC, or the valley, and I'm cool with that.</h2>
+      </hgroup>
+      <aside id="sidebar">
+        <section id="about">
+          <h1>About the Author</h1>
+          <p>
+            <img id="ernie_photo" src="/images/ernie-small.jpg" title="My ugly mug">
+            I'm Ernie Miller. But then, you probably knew that by looking at
+            the page title, or the URL. I'm a Ruby programmer in Louisville,
+            Kentucky. This blog used to be called "metautonomo.us", which I
+            thought was kind of clever, but nobody, including me, could type it.
+            Lesson learned.
+          </p>
+          <p>
+            <a href="https://twitter.com/erniemiller" class="twitter-follow-button" data-show-count="false">Follow @erniemiller</a><br>
+            <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script><a href='http://coderwall.com/ernie'><img src='http://api.coderwall.com/ernie/endorsecount.png'></a>
+          </p>
+        </section>
+        <section>
+          <a href="/archives/" title="Archives">View the archives</a>
+        </section>
+      </aside>
+      <section id="content">
+        <article>
+  <header>
     <h1>Of Badgers and XML: Custom XML Serialization in Rails</h1>
-    <p>At the company where I work, we use billing software called ICOMS that has been around for ages. This is, of course, because of the commonly-held belief that only old software can possibly be enterprise-class. Well, that, and the fact that once you get yourself tied to a billing vendor it is extremely expensive to migrate to another one. Anyway, this particular billing software does have an API. Well, that&#39;s what they call it anyway. I&#39;d call it something between a trip to the dentist&#39;s office and having a live badger loosed in my pants. Oh, right. The title said something about customizing your XML serialization in Rails. Click the link.</p>
+    <a href="/2008/03/18/of-badgers-and-xml-custom-xml-serialization-in-rails#disqus_thread">Comments</a>
+    <time pubdate datetime="2008-03-18T07:19:18-04:00">March 18, 2008</time>
+  </header>
+  <p>At the company where I work, we use billing software called ICOMS that has been around for ages. This is, of course, because of the commonly-held belief that only old software can possibly be enterprise-class. Well, that, and the fact that once you get yourself tied to a billing vendor it is extremely expensive to migrate to another one. Anyway, this particular billing software does have an API. Well, that&#39;s what they call it anyway. I&#39;d call it something between a trip to the dentist&#39;s office and having a live badger loosed in my pants. Oh, right. The title said something about customizing your XML serialization in Rails. Click the link.</p>
 
 <h2 id="toc_0">Status quo</h2>
 
-<p>So, consider for a moment the following XML representing an actual request to the existing API, to get the current bill for a customer.
-`</p>
-<div class="highlight"><pre><code class="text">&lt;icoms environment=&quot;ENV&quot; password=&quot;password&quot; userid=&quot;username&quot; key=&quot;0000&quot;&gt;
-  &lt;mac00029 slctsiteid=&quot;001&quot; slctacntnmbr=&quot;123456789&quot;&gt;
-    &lt;inl00146 slctprcscntrlnmbr=&quot;-1&quot; slctstmntcode=&quot;1&quot;&gt;
-      &lt;inl00155&gt;&lt;/inl00155&gt;
-      &lt;inl00163 stmntlinetype=&quot;TS&quot;&gt;&lt;/inl00163&gt;
-      &lt;inl00150 slcttrnsctntype=&quot;A&quot; trvrslevl=&quot;3&quot;&gt;&lt;/inl00150&gt;
-      &lt;inl00150 slcttrnsctntype=&quot;P&quot; trvrslevl=&quot;3&quot;&gt;&lt;/inl00150&gt;
-      &lt;inl00150 slcttrnsctntype=&quot;R&quot; trvrslevl=&quot;3&quot;&gt;&lt;/inl00150&gt;
-      &lt;inl00150 slcttrnsctntype=&quot;V&quot; trvrslevl=&quot;3&quot;&gt;&lt;/inl00150&gt;
-      &lt;inl00150 slcttrnsctntype=&quot;Q&quot; trvrslevl=&quot;3&quot;&gt;&lt;/inl00150&gt;
-      &lt;inl00150 slcttrnsctntype=&quot;O&quot; trvrslevl=&quot;3&quot;&gt;&lt;/inl00150&gt;
-      &lt;inl00150 slcttrnsctntype=&quot;I&quot; trvrslevl=&quot;3&quot;&gt;&lt;/inl00150&gt;
-      &lt;inl00152&gt;&lt;/inl00152&gt;
-    &lt;/inl00146&gt;
-  &lt;/mac00029&gt;
-&lt;/icoms&gt;
+<p>So, consider for a moment the following XML representing an actual request to the existing API, to get the current bill for a customer.</p>
+<div class="highlight"><pre><code class="xml">    <span class="nt">&lt;icoms</span> <span class="na">environment=</span><span class="s">&quot;ENV&quot;</span> <span class="na">password=</span><span class="s">&quot;password&quot;</span> <span class="na">userid=</span><span class="s">&quot;username&quot;</span> <span class="na">key=</span><span class="s">&quot;0000&quot;</span><span class="nt">&gt;</span>
+      <span class="nt">&lt;mac00029</span> <span class="na">slctsiteid=</span><span class="s">&quot;001&quot;</span> <span class="na">slctacntnmbr=</span><span class="s">&quot;123456789&quot;</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;inl00146</span> <span class="na">slctprcscntrlnmbr=</span><span class="s">&quot;-1&quot;</span> <span class="na">slctstmntcode=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;inl00155&gt;&lt;/inl00155&gt;</span>
+          <span class="nt">&lt;inl00163</span> <span class="na">stmntlinetype=</span><span class="s">&quot;TS&quot;</span><span class="nt">&gt;&lt;/inl00163&gt;</span>
+          <span class="nt">&lt;inl00150</span> <span class="na">slcttrnsctntype=</span><span class="s">&quot;A&quot;</span> <span class="na">trvrslevl=</span><span class="s">&quot;3&quot;</span><span class="nt">&gt;&lt;/inl00150&gt;</span>
+          <span class="nt">&lt;inl00150</span> <span class="na">slcttrnsctntype=</span><span class="s">&quot;P&quot;</span> <span class="na">trvrslevl=</span><span class="s">&quot;3&quot;</span><span class="nt">&gt;&lt;/inl00150&gt;</span>
+          <span class="nt">&lt;inl00150</span> <span class="na">slcttrnsctntype=</span><span class="s">&quot;R&quot;</span> <span class="na">trvrslevl=</span><span class="s">&quot;3&quot;</span><span class="nt">&gt;&lt;/inl00150&gt;</span>
+          <span class="nt">&lt;inl00150</span> <span class="na">slcttrnsctntype=</span><span class="s">&quot;V&quot;</span> <span class="na">trvrslevl=</span><span class="s">&quot;3&quot;</span><span class="nt">&gt;&lt;/inl00150&gt;</span>
+          <span class="nt">&lt;inl00150</span> <span class="na">slcttrnsctntype=</span><span class="s">&quot;Q&quot;</span> <span class="na">trvrslevl=</span><span class="s">&quot;3&quot;</span><span class="nt">&gt;&lt;/inl00150&gt;</span>
+          <span class="nt">&lt;inl00150</span> <span class="na">slcttrnsctntype=</span><span class="s">&quot;O&quot;</span> <span class="na">trvrslevl=</span><span class="s">&quot;3&quot;</span><span class="nt">&gt;&lt;/inl00150&gt;</span>
+          <span class="nt">&lt;inl00150</span> <span class="na">slcttrnsctntype=</span><span class="s">&quot;I&quot;</span> <span class="na">trvrslevl=</span><span class="s">&quot;3&quot;</span><span class="nt">&gt;&lt;/inl00150&gt;</span>
+          <span class="nt">&lt;inl00152&gt;&lt;/inl00152&gt;</span>
+        <span class="nt">&lt;/inl00146&gt;</span>
+      <span class="nt">&lt;/mac00029&gt;</span>
+    <span class="nt">&lt;/icoms&gt;</span>
 </code></pre></div>
-<p>`
-See, the ICOMS API works like this: There&#39;s an API gateway server, and it takes these XML requests, which include login credentials and the intended ICOMS environment (large companies will use more than one to cover various areas where they provide service) that the request should be processed against. You can see those as attributes on the ICOMS element above. The ICOMS element will include a &quot;macro,&quot; which can contain one or more &quot;inlines,&quot; which can themselves contain one or more inlines, and so on. All of these elements will be passed any relevant parameters by way of attributes on the element. With me so far? Good.</p>
+<p>See, the ICOMS API works like this: There&#39;s an API gateway server, and it takes these XML requests, which include login credentials and the intended ICOMS environment (large companies will use more than one to cover various areas where they provide service) that the request should be processed against. You can see those as attributes on the ICOMS element above. The ICOMS element will include a &quot;macro,&quot; which can contain one or more &quot;inlines,&quot; which can themselves contain one or more inlines, and so on. All of these elements will be passed any relevant parameters by way of attributes on the element. With me so far? Good.</p>
 
 <p>So, as you can see, those MACnnnnn and INLnnnnn bits above seem awfully arbitrary, like something I may have just made up as a placeholder. I didn&#39;t. That&#39;s the actual way you make requests to the API gateway. Aside from a handful of now deprecated sanely-named elements, any useful naming convention has been abandoned and replaced by these TB (or &quot;trouser badger&quot;) elements, which must be cross-referenced in a 518-page PDF document to determine their intended function, what parameters they take, what elements they can contain, what elements they can return... You get the idea. You can see why I might want to create a simpler way to interact with the billing system.</p>
 
@@ -52,61 +88,55 @@ See, the ICOMS API works like this: There&#39;s an API gateway server, and it ta
 
 <p>So, we know we have three basic building blocks to create a request our API gateway will understand: the main ICOMS element, Macros, and Inlines. Following the Rails to_xml convention, it might make sense to create three classes to represent these elements, and give each its own to_xml method. The nice thing about handling things this way is that later, if we want to create some convenience methods for working with this data, they have their own namespace to exist in already, and we can use writer methods to enforce constraints as we build the request if we wish to. None of that&#39;s necessary to illustrate today&#39;s topic, though, so let&#39;s keep it simple.</p>
 
-<p>First, we&#39;ll create a class that models the ICOMS element that wraps the request and contains our macros and inlines. We&#39;ll call it Request.
-`</p>
-<div class="highlight"><pre><code class="text">  class Request
-    attr_accessor :environment, :key, :userid, :password, :macro
+<p>First, we&#39;ll create a class that models the ICOMS element that wraps the request and contains our macros and inlines. We&#39;ll call it Request.</p>
+<div class="highlight"><pre><code class="ruby">      <span class="k">class</span> <span class="nc">Request</span>
+        <span class="kp">attr_accessor</span> <span class="ss">:environment</span><span class="p">,</span> <span class="ss">:key</span><span class="p">,</span> <span class="ss">:userid</span><span class="p">,</span> <span class="ss">:password</span><span class="p">,</span> <span class="ss">:macro</span>
 
-    def initialize(attributes)
-      @environment = attributes[:environment]
-      @key = attributes[:key]
-      @userid = attributes[:userid]
-      @password = attributes[:password]
-      if attributes.has_key?(:macro)
-        @macro = Macro.new(*attributes.delete(:macro))
-      end
-    end
-  end
+        <span class="k">def</span> <span class="nf">initialize</span><span class="p">(</span><span class="n">attributes</span><span class="p">)</span>
+          <span class="vi">@environment</span> <span class="o">=</span> <span class="n">attributes</span><span class="o">[</span><span class="ss">:environment</span><span class="o">]</span>
+          <span class="vi">@key</span> <span class="o">=</span> <span class="n">attributes</span><span class="o">[</span><span class="ss">:key</span><span class="o">]</span>
+          <span class="vi">@userid</span> <span class="o">=</span> <span class="n">attributes</span><span class="o">[</span><span class="ss">:userid</span><span class="o">]</span>
+          <span class="vi">@password</span> <span class="o">=</span> <span class="n">attributes</span><span class="o">[</span><span class="ss">:password</span><span class="o">]</span>
+          <span class="k">if</span> <span class="n">attributes</span><span class="o">.</span><span class="n">has_key?</span><span class="p">(</span><span class="ss">:macro</span><span class="p">)</span>
+            <span class="vi">@macro</span> <span class="o">=</span> <span class="no">Macro</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="o">*</span><span class="n">attributes</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="ss">:macro</span><span class="p">))</span>
+          <span class="k">end</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
 </code></pre></div>
-<p><code>
-You&#39;ll notice I added a convenience feature for initialization of the Request class, so that if a :macro &quot;attribute&quot; is passed in on initialization, an object of class Macro will be created with the contents of that &quot;attribute&quot; as initialization parameters. Of course, we now have to model the Macro element:
-</code></p>
-<div class="highlight"><pre><code class="text">class Macro
-    attr_accessor :element, :attributes, :inlines
-    def initialize(element, attributes = {})
-      @element = element
-      @attributes = attributes || {}
-      @inlines = []
+<p>You&#39;ll notice I added a convenience feature for initialization of the Request class, so that if a :macro &quot;attribute&quot; is passed in on initialization, an object of class Macro will be created with the contents of that &quot;attribute&quot; as initialization parameters. Of course, we now have to model the Macro element:</p>
+<div class="highlight"><pre><code class="ruby">    <span class="k">class</span> <span class="nc">Macro</span>
+        <span class="kp">attr_accessor</span> <span class="ss">:element</span><span class="p">,</span> <span class="ss">:attributes</span><span class="p">,</span> <span class="ss">:inlines</span>
+        <span class="k">def</span> <span class="nf">initialize</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">attributes</span> <span class="o">=</span> <span class="p">{})</span>
+          <span class="vi">@element</span> <span class="o">=</span> <span class="n">element</span>
+          <span class="vi">@attributes</span> <span class="o">=</span> <span class="n">attributes</span> <span class="o">||</span> <span class="p">{}</span>
+          <span class="vi">@inlines</span> <span class="o">=</span> <span class="o">[]</span>
 
-      if att_inlines = self.attributes.delete(:inlines)
-        att_inlines.to_a.each do |inline|
-          @inlines &lt;&lt; Inline.new(*inline)
-        end
-      end
-    end
-  end
+          <span class="k">if</span> <span class="n">att_inlines</span> <span class="o">=</span> <span class="nb">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="ss">:inlines</span><span class="p">)</span>
+            <span class="n">att_inlines</span><span class="o">.</span><span class="n">to_a</span><span class="o">.</span><span class="n">each</span> <span class="k">do</span> <span class="o">|</span><span class="n">inline</span><span class="o">|</span>
+              <span class="vi">@inlines</span> <span class="o">&lt;&lt;</span> <span class="no">Inline</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="o">*</span><span class="n">inline</span><span class="p">)</span>
+            <span class="k">end</span>
+          <span class="k">end</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
 </code></pre></div>
-<p><code>
-The only interesting deviation from our Request class is that we have an array called inlines, since a Macro can contain more than one inline. If we&#39;re passed :inlines as an attribute, we delete it and instead populate the inlines array with Inline objects. Which brings us to the Inline class:
-</code></p>
-<div class="highlight"><pre><code class="text">  # Inlines can contain other inlines.
-  class Inline
-    attr_accessor :element, :attributes, :inlines
-    def initialize(element, attributes = {})
-      @element = element
-      @attributes = attributes || {}
-      @inlines = []
+<p>The only interesting deviation from our Request class is that we have an array called inlines, since a Macro can contain more than one inline. If we&#39;re passed :inlines as an attribute, we delete it and instead populate the inlines array with Inline objects. Which brings us to the Inline class:</p>
+<div class="highlight"><pre><code class="ruby">      <span class="c1"># Inlines can contain other inlines.</span>
+      <span class="k">class</span> <span class="nc">Inline</span>
+        <span class="kp">attr_accessor</span> <span class="ss">:element</span><span class="p">,</span> <span class="ss">:attributes</span><span class="p">,</span> <span class="ss">:inlines</span>
+        <span class="k">def</span> <span class="nf">initialize</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">attributes</span> <span class="o">=</span> <span class="p">{})</span>
+          <span class="vi">@element</span> <span class="o">=</span> <span class="n">element</span>
+          <span class="vi">@attributes</span> <span class="o">=</span> <span class="n">attributes</span> <span class="o">||</span> <span class="p">{}</span>
+          <span class="vi">@inlines</span> <span class="o">=</span> <span class="o">[]</span>
 
-      if att_inlines = self.attributes.delete(:inlines)
-        att_inlines.to_a.each do |inline|
-          @inlines &lt;&lt; Inline.new(*inline)
-        end
-      end
-    end
-  end
+          <span class="k">if</span> <span class="n">att_inlines</span> <span class="o">=</span> <span class="nb">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="ss">:inlines</span><span class="p">)</span>
+            <span class="n">att_inlines</span><span class="o">.</span><span class="n">to_a</span><span class="o">.</span><span class="n">each</span> <span class="k">do</span> <span class="o">|</span><span class="n">inline</span><span class="o">|</span>
+              <span class="vi">@inlines</span> <span class="o">&lt;&lt;</span> <span class="no">Inline</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="o">*</span><span class="n">inline</span><span class="p">)</span>
+            <span class="k">end</span>
+          <span class="k">end</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
 </code></pre></div>
-<p>`
-Lovely. We have now modeled what we know about a valid TB ICOMS API request. Of course, that doesn&#39;t get us an XML version just yet.</p>
+<p>Lovely. We have now modeled what we know about a valid TB ICOMS API request. Of course, that doesn&#39;t get us an XML version just yet.</p>
 
 <h2 id="toc_3">Class, serialize thyself.</h2>
 
@@ -115,46 +145,41 @@ Lovely. We have now modeled what we know about a valid TB ICOMS API request. Of 
 <p>Back already? Great. Let&#39;s get started.</p>
 
 <p>First up, we&#39;ll add a to_xml method to Request:</p>
-
-<p>`</p>
-<div class="highlight"><pre><code class="text">  class Request
-  (...)
-    def to_xml(options = {})
-      options[:indent] ||= 2
-      xml = options[:builder] ||= Builder::XmlMarkup.new(:indent =&gt; options[:indent])
-      xml.instruct! unless options[:skip_instruct]
-      xml.ICOMS(:ENVIRONMENT =&gt; self.environment,
-                :KEY =&gt; self.key,
-                :USERID =&gt; self.userid,
-                :PASSWORD =&gt; self.password) {
-        self.macro.to_xml(options.merge!(:dasherize =&gt; false, :skip_instruct =&gt; true))
-      }
-    end
-  end
+<div class="highlight"><pre><code class="ruby">      <span class="k">class</span> <span class="nc">Request</span>
+      <span class="p">(</span><span class="o">.</span><span class="n">.</span><span class="o">.</span><span class="p">)</span>
+        <span class="k">def</span> <span class="nf">to_xml</span><span class="p">(</span><span class="n">options</span> <span class="o">=</span> <span class="p">{})</span>
+          <span class="n">options</span><span class="o">[</span><span class="ss">:indent</span><span class="o">]</span> <span class="o">||=</span> <span class="mi">2</span>
+          <span class="n">xml</span> <span class="o">=</span> <span class="n">options</span><span class="o">[</span><span class="ss">:builder</span><span class="o">]</span> <span class="o">||=</span> <span class="ss">Builder</span><span class="p">:</span><span class="ss">:XmlMarkup</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="ss">:indent</span> <span class="o">=&gt;</span> <span class="n">options</span><span class="o">[</span><span class="ss">:indent</span><span class="o">]</span><span class="p">)</span>
+          <span class="n">xml</span><span class="o">.</span><span class="n">instruct!</span> <span class="k">unless</span> <span class="n">options</span><span class="o">[</span><span class="ss">:skip_instruct</span><span class="o">]</span>
+          <span class="n">xml</span><span class="o">.</span><span class="n">ICOMS</span><span class="p">(</span><span class="ss">:ENVIRONMENT</span> <span class="o">=&gt;</span> <span class="nb">self</span><span class="o">.</span><span class="n">environment</span><span class="p">,</span>
+                    <span class="ss">:KEY</span> <span class="o">=&gt;</span> <span class="nb">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span>
+                    <span class="ss">:USERID</span> <span class="o">=&gt;</span> <span class="nb">self</span><span class="o">.</span><span class="n">userid</span><span class="p">,</span>
+                    <span class="ss">:PASSWORD</span> <span class="o">=&gt;</span> <span class="nb">self</span><span class="o">.</span><span class="n">password</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nb">self</span><span class="o">.</span><span class="n">macro</span><span class="o">.</span><span class="n">to_xml</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">merge!</span><span class="p">(</span><span class="ss">:dasherize</span> <span class="o">=&gt;</span> <span class="kp">false</span><span class="p">,</span> <span class="ss">:skip_instruct</span> <span class="o">=&gt;</span> <span class="kp">true</span><span class="p">))</span>
+          <span class="p">}</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
 </code></pre></div>
-<p><code>
-In Request, we know what attributes we have ahead of time, because there&#39;s only one set of possibilities to deal with, so we call them by name. We build the ICOMS element along with those attributes, then ask our Macro to serialize itself inside the ICOMS element, being sure to add a couple of extra builder options, to prevent underscores from becoming dashes, and avoid a second XML instruction being added:
-</code></p>
-<div class="highlight"><pre><code class="text">  class Macro
-  (...)
-    def to_xml(options = {})
-      options[:indent] ||= 2
-      xml = options[:builder] ||= Builder::XmlMarkup.new(:indent =&gt; options[:indent])
-      xml.instruct! unless options[:skip_instruct]
-      if self.inlines.empty?
-        xml.tag!(self.element, self.attributes)
-      else
-        xml.tag!(self.element, self.attributes) {
-          self.inlines.each do |inline|
-            inline.to_xml(options.merge!(:dasherize =&gt; false, :skip_instruct =&gt; true))
-          end
-        }
-      end
-    end
-  end
+<p>In Request, we know what attributes we have ahead of time, because there&#39;s only one set of possibilities to deal with, so we call them by name. We build the ICOMS element along with those attributes, then ask our Macro to serialize itself inside the ICOMS element, being sure to add a couple of extra builder options, to prevent underscores from becoming dashes, and avoid a second XML instruction being added:</p>
+<div class="highlight"><pre><code class="ruby">      <span class="k">class</span> <span class="nc">Macro</span>
+      <span class="p">(</span><span class="o">.</span><span class="n">.</span><span class="o">.</span><span class="p">)</span>
+        <span class="k">def</span> <span class="nf">to_xml</span><span class="p">(</span><span class="n">options</span> <span class="o">=</span> <span class="p">{})</span>
+          <span class="n">options</span><span class="o">[</span><span class="ss">:indent</span><span class="o">]</span> <span class="o">||=</span> <span class="mi">2</span>
+          <span class="n">xml</span> <span class="o">=</span> <span class="n">options</span><span class="o">[</span><span class="ss">:builder</span><span class="o">]</span> <span class="o">||=</span> <span class="ss">Builder</span><span class="p">:</span><span class="ss">:XmlMarkup</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="ss">:indent</span> <span class="o">=&gt;</span> <span class="n">options</span><span class="o">[</span><span class="ss">:indent</span><span class="o">]</span><span class="p">)</span>
+          <span class="n">xml</span><span class="o">.</span><span class="n">instruct!</span> <span class="k">unless</span> <span class="n">options</span><span class="o">[</span><span class="ss">:skip_instruct</span><span class="o">]</span>
+          <span class="k">if</span> <span class="nb">self</span><span class="o">.</span><span class="n">inlines</span><span class="o">.</span><span class="n">empty?</span>
+            <span class="n">xml</span><span class="o">.</span><span class="n">tag!</span><span class="p">(</span><span class="nb">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="nb">self</span><span class="o">.</span><span class="n">attributes</span><span class="p">)</span>
+          <span class="k">else</span>
+            <span class="n">xml</span><span class="o">.</span><span class="n">tag!</span><span class="p">(</span><span class="nb">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="nb">self</span><span class="o">.</span><span class="n">attributes</span><span class="p">)</span> <span class="p">{</span>
+              <span class="nb">self</span><span class="o">.</span><span class="n">inlines</span><span class="o">.</span><span class="n">each</span> <span class="k">do</span> <span class="o">|</span><span class="n">inline</span><span class="o">|</span>
+                <span class="n">inline</span><span class="o">.</span><span class="n">to_xml</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">merge!</span><span class="p">(</span><span class="ss">:dasherize</span> <span class="o">=&gt;</span> <span class="kp">false</span><span class="p">,</span> <span class="ss">:skip_instruct</span> <span class="o">=&gt;</span> <span class="kp">true</span><span class="p">))</span>
+              <span class="k">end</span>
+            <span class="p">}</span>
+          <span class="k">end</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
 </code></pre></div>
-<p>`
-With a Macro, we have one new thing to deal with. We may or may not have Inlines in the Macro, and we&#39;d prefer a self-closing element if there are no Inlines to serialize. Builder::XmlMarkup will self-close the element if no block is passed, so that solves that.</p>
+<p>With a Macro, we have one new thing to deal with. We may or may not have Inlines in the Macro, and we&#39;d prefer a self-closing element if there are no Inlines to serialize. Builder::XmlMarkup will self-close the element if no block is passed, so that solves that.</p>
 
 <h2 id="toc_4">Wrapping it up</h2>
 
@@ -163,30 +188,53 @@ With a Macro, we have one new thing to deal with. We may or may not have Inlines
 <p>To recap:</p>
 
 <ul>
-<li><p>There&#39;s an ICOMS element (Request) with a few specific connection parameters passed as attributes.</p></li>
-<li><p>Requests contain a Macro, which represents some code to run on the server along with parameters passed to this code.</p></li>
-<li><p>Macros are containers for Inlines, which represent some code to run on the server, along with parameters passed to this code.</p></li>
-<li><p>Inlines are containers for other inlines, which represent...</p></li>
+<li>There&#39;s an ICOMS element (Request) with a few specific connection parameters passed as attributes.</li>
+<li>Requests contain a Macro, which represents some code to run on the server along with parameters passed to this code.</li>
+<li>Macros are containers for Inlines, which represent some code to run on the server, along with parameters passed to this code.</li>
+<li>Inlines are containers for other inlines, which represent...</li>
 </ul>
 
-<p>Wait a minute. So, in an abstract sense, Macros are the same as Inlines! That would explain why the code for modeling and serializing them <em>is exactly the same</em>. So, rather than continue down this rather silly and repetitive path, let&#39;s quickly refactor our code, and we&#39;ll end up with an InlineContainer class, which both Macro and Inline derive from. This reduces our Macro and Inline classes down to:
-`</p>
-<div class="highlight"><pre><code class="text">  class Macro &lt; InlineContainer
-  end
+<p>Wait a minute. So, in an abstract sense, Macros are the same as Inlines! That would explain why the code for modeling and serializing them <em>is exactly the same</em>. So, rather than continue down this rather silly and repetitive path, let&#39;s quickly refactor our code, and we&#39;ll end up with an InlineContainer class, which both Macro and Inline derive from. This reduces our Macro and Inline classes down to:</p>
+<div class="highlight"><pre><code class="ruby">      <span class="k">class</span> <span class="nc">Macro</span> <span class="o">&lt;</span> <span class="no">InlineContainer</span>
+      <span class="k">end</span>
 
-  class Inline &lt; InlineContainer
-  end
+      <span class="k">class</span> <span class="nc">Inline</span> <span class="o">&lt;</span> <span class="no">InlineContainer</span>
+      <span class="k">end</span>
 </code></pre></div>
-<p>`
-Wow. That&#39;s so zen. We&#39;ll bundle it up into an Icoms namespace with a module, and here we have the finished product: <a href="http://thebalance.metautonomo.us/wp-content/uploads/2008/03/request.rb">ICOMS Request Generator</a></p>
+<p>Wow. That&#39;s so zen. We&#39;ll bundle it up into an Icoms namespace with a module, and here we have the finished product: <a href="http://erniemiller.org/wp-content/uploads/2008/03/request.rb">ICOMS Request Generator</a></p>
 
 <p>Now, if we decide to add methods to generate different types of Macros and Inlines with a more convenient syntax, we have a nice blank canvas to work with. Or, we might (I did, actually) choose to create an API model within our Icoms namespace to do the heavy lifting of creating different types of requests, tracking what server IP they should be submitted to, sending the HTTP request, and so on.</p>
 
 <p>Either way, now that we&#39;ve gotten a representation of the insane vendor-supplied API request out of the way that knows how to serialize itself, we&#39;ve got one less badger in our pants.</p>
 
-  </div>
-</div>
+  
+    <section id="disqus_thread"></section>
+    <script type="text/javascript">
+        var disqus_shortname = 'metautonomous';
+        (function() {
+            var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+            dsq.src = 'http://' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+    <a href="http://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+  
+</article>
 
-    </section>
+      </section>
+      <footer>
+      </footer>
+    </div> <!-- container -->
+    <script type="text/javascript">
+  var disqus_shortname = 'metautonomous';
+  (function () {
+      var s = document.createElement('script'); s.async = true;
+      s.type = 'text/javascript';
+      s.src = 'http://' + disqus_shortname + '.disqus.com/count.js';
+      (document.getElementsByTagName('HEAD')[0] || document.getElementsByTagName('BODY')[0]).appendChild(s);
+  }());
+</script>
+
   </body>
 </html>

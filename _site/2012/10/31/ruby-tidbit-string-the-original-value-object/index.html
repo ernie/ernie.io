@@ -5,16 +5,54 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
     <title>Ruby Tidbit: String, the original value object - Ernie Miller</title>
+    <link rel="stylesheet" href="/stylesheets/site.css" />
+    <script type="text/javascript">
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-35041813-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
   </head>
   <body>
-    <header>
-      <h1><a href="/">Ernie Miller</a></h1>
-    </header>
-    <section>
-      <div class="content">
-  <div id="post">
+    <div id="container">
+      <hgroup id="site_header">
+        <h1><a href="/">Ernie Miller</a></h1>
+        <h2>No, I don't work in NYC, DC, or the valley, and I'm cool with that.</h2>
+      </hgroup>
+      <aside id="sidebar">
+        <section id="about">
+          <h1>About the Author</h1>
+          <p>
+            <img id="ernie_photo" src="/images/ernie-small.jpg" title="My ugly mug">
+            I'm Ernie Miller. But then, you probably knew that by looking at
+            the page title, or the URL. I'm a Ruby programmer in Louisville,
+            Kentucky. This blog used to be called "metautonomo.us", which I
+            thought was kind of clever, but nobody, including me, could type it.
+            Lesson learned.
+          </p>
+          <p>
+            <a href="https://twitter.com/erniemiller" class="twitter-follow-button" data-show-count="false">Follow @erniemiller</a><br>
+            <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script><a href='http://coderwall.com/ernie'><img src='http://api.coderwall.com/ernie/endorsecount.png'></a>
+          </p>
+        </section>
+        <section>
+          <a href="/archives/" title="Archives">View the archives</a>
+        </section>
+      </aside>
+      <section id="content">
+        <article>
+  <header>
     <h1>Ruby Tidbit: String, the original value object</h1>
-    <p>Recently, a really great article was published over on the <a href="http://blog.codeclimate.com/">Code Climate Blog</a>. Titled <a href="http://blog.codeclimate.com/blog/2012/10/17/7-ways-to-decompose-fat-activerecord-models/">&quot;7 Patterns to Refactor Fat ActiveRecord Models&quot;</a>, it&#39;s a must read for everyone who works with Rails. If you haven&#39;t read it, go do so.</p>
+    <a href="/2012/10/31/ruby-tidbit-string-the-original-value-object#disqus_thread">Comments</a>
+    <time pubdate datetime="2012-10-31T21:03:15-04:00">October 31, 2012</time>
+  </header>
+  <p>Recently, a really great article was published over on the <a href="http://blog.codeclimate.com/">Code Climate Blog</a>. Titled <a href="http://blog.codeclimate.com/blog/2012/10/17/7-ways-to-decompose-fat-activerecord-models/">&quot;7 Patterns to Refactor Fat ActiveRecord Models&quot;</a>, it&#39;s a must read for everyone who works with Rails. If you haven&#39;t read it, go do so.</p>
 
 <p>Seriously. I&#39;ll wait.</p>
 
@@ -94,9 +132,34 @@ end
 
 <p>[Update] To be even clearer, this pattern is for value objects -- that is, you shouldn&#39;t be changing them. As nicholaides correctly points out in the comments below, Ruby does some voodoo to optimize certain string operations. Don&#39;t expect your custom initializer to be called on objects instantiated as a result of things like String#gsub.</p>
 
-  </div>
-</div>
+  
+    <section id="disqus_thread"></section>
+    <script type="text/javascript">
+        var disqus_shortname = 'metautonomous';
+        (function() {
+            var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+            dsq.src = 'http://' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+    <a href="http://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+  
+</article>
 
-    </section>
+      </section>
+      <footer>
+      </footer>
+    </div> <!-- container -->
+    <script type="text/javascript">
+  var disqus_shortname = 'metautonomous';
+  (function () {
+      var s = document.createElement('script'); s.async = true;
+      s.type = 'text/javascript';
+      s.src = 'http://' + disqus_shortname + '.disqus.com/count.js';
+      (document.getElementsByTagName('HEAD')[0] || document.getElementsByTagName('BODY')[0]).appendChild(s);
+  }());
+</script>
+
   </body>
 </html>

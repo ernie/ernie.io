@@ -5,13 +5,41 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="author" content="Your Name" />
     <title>{{ page.title }} - {{ site.title }}</title>
+    <link rel="stylesheet" href="/stylesheets/site.css" />
+    {% include analytics.html %}
   </head>
   <body>
-    <header>
-      <h1><a href="/">{{ site.title }}</a></h1>
-    </header>
-    <section>
-      {{ content }}
-    </section>
+    <div id="container">
+      <hgroup id="site_header">
+        <h1><a href="/">{{ site.title }}</a></h1>
+        <h2>No, I don't work in NYC, DC, or the valley, and I'm cool with that.</h2>
+      </hgroup>
+      <aside id="sidebar">
+        <section id="about">
+          <h1>About the Author</h1>
+          <p>
+            <img id="ernie_photo" src="/images/ernie-small.jpg" title="My ugly mug">
+            I'm Ernie Miller. But then, you probably knew that by looking at
+            the page title, or the URL. I'm a Ruby programmer in Louisville,
+            Kentucky. This blog used to be called "metautonomo.us", which I
+            thought was kind of clever, but nobody, including me, could type it.
+            Lesson learned.
+          </p>
+          <p>
+            <a href="https://twitter.com/erniemiller" class="twitter-follow-button" data-show-count="false">Follow @erniemiller</a><br>
+            <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script><a href='http://coderwall.com/ernie'><img src='http://api.coderwall.com/ernie/endorsecount.png'></a>
+          </p>
+        </section>
+        <section>
+          <a href="/archives/" title="Archives">View the archives</a>
+        </section>
+      </aside>
+      <section id="content">
+        {{ content }}
+      </section>
+      <footer>
+      </footer>
+    </div> <!-- container -->
+    {% include disqus_comment_count.html %}
   </body>
 </html>
