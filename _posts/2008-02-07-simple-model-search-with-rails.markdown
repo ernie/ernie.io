@@ -86,9 +86,8 @@ Now to the simple Offense.search method.
 And finally, we've managed to push almost all the hard work of creating those conditions off to the Search model. Here we go!
 
 **app/models/search.rb**
-```
 
-
+```ruby
     class Search
       attr_reader :options
 
@@ -188,8 +187,6 @@ And finally, we've managed to push almost all the hard work of creating those co
         return nil
       end
     end
-
-
 ```
 
 A few things we're doing here of note. We're using the date_from_options method that is a slightly modified version of Jamis's previously-mentioned example to emulate the way that date_select expects to see date values returned from ActiveRecord objects. We're making year an optional field, defaulting it to the current year if not supplied.
