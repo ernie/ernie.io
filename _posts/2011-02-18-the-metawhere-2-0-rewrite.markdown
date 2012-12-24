@@ -66,7 +66,7 @@ The existing MetaWhere test suite is... shall we say... suboptimal. 66 tests, 13
 ## Modular
 
 
-[![](http://erniemiller.org/wp-content/uploads/2011/02/metawhere-modularity-220x300.png)](http://erniemiller.org/wp-content/uploads/2011/02/metawhere-modularity.png)This is one of those situations when I think a simple comparison of the source tree will tell a pretty big story. Note that I'm not implying here that breaking the code into multiple files and directories means instant modularity, but I want to show you the source tree before delving into what each part of MetaWhere 2.0 does. Click the image on the right, take in a brief overview of the structural differences in the code (hint: there was pretty much no structure in MetaWhere 1.0), and let's go through the architecture of the new MetaWhere.
+[![](/assets/2011/02/metawhere-modularity-220x300.png)](/assets/2011/02/metawhere-modularity.png)This is one of those situations when I think a simple comparison of the source tree will tell a pretty big story. Note that I'm not implying here that breaking the code into multiple files and directories means instant modularity, but I want to show you the source tree before delving into what each part of MetaWhere 2.0 does. Click the image on the right, take in a brief overview of the structural differences in the code (hint: there was pretty much no structure in MetaWhere 1.0), and let's go through the architecture of the new MetaWhere.
 
 
 

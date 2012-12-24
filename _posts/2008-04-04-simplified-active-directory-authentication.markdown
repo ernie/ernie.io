@@ -190,4 +190,4 @@ So, rather than set a bunch of instance variables for the attributes we're inter
 
 The code in the two generate_* methods isn't all that complicated. The only two things to note are that they are defined in the class's scope using _self_, and that we are casting the sent value to an array first, since we don't know if we'll get the optional Proc element or just a symbol. That way we can just do multiple assignment and let the block be nil if no Proc was supplied. If block is a Proc, then we go ahead and use it to format our output.
 
-That about covers it. Here's the finished model, fully commented: [ActiveDirectoryUser](http://thebalance.metautonomo.us/wp-content/uploads/2008/04/active_directory_user.rb)
+That about covers it. Here's the finished model, fully commented: [ActiveDirectoryUser](/assets/2008/04/active_directory_user.rb)

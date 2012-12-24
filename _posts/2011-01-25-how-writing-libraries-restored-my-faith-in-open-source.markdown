@@ -39,7 +39,7 @@ In any case, NeoMail took on an intentionally minimalist feature set. It read ma
 
 However, an open source app maintainer faces two disparate audiences. End-users, most of whom can't understand why you won't just add one more "optional" feature to the application, and a large group of well-meaning hackers who are happy to contribute patches to add said feature, and fork their own (more open to new features) version if you don't accept them. Thus, the trend toward insanity. I'd typed up a much longer explanation of all of this, but I think a couple of screenshots really say it better than I can.
 
-[caption id="attachment_722" align="alignright" width="83" caption="Adding a contact in Open Webmail (a NeoMail fork)"][![](http://erniemiller.org/wp-content/uploads/2011/01/addressbook_editperson-83x300.gif)](http://erniemiller.org/wp-content/uploads/2011/01/addressbook_editperson.gif)[/caption] [caption id="attachment_721" align="alignright" width="300" caption="Adding a contact in NeoMail"][![](http://erniemiller.org/wp-content/uploads/2011/01/abook2-300x62.jpg)](http://erniemiller.org/wp-content/uploads/2011/01/abook2.jpg)[/caption]
+[![](/assets/2011/01/addressbook_editperson-83x300.gif)](/assets/2011/01/addressbook_editperson.gif) [![](/assets/2011/01/abook2-300x62.jpg)](/assets/2011/01/abook2.jpg)
 
 
 

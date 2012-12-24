@@ -20,7 +20,8 @@ The "mobile web" may look more like the web we know and love as devices get more
 **A.** I am lazy.
 
 Let me explain: If you specify a custom format for a request, _your app needs a corresponding template for every single action a mobile browser might access_, or you'll get a fun error message like this:
-[caption id="attachment_686" align="aligncenter" width="454" caption="More like Template FAIL"]![](http://erniemiller.org/wp-content/uploads/2011/01/template_missing.png)[/caption]
+
+![](/assets/2011/01/template_missing.png)
 
 There's no way I'm gonna create two files for each action, even when they're identical. My ideal solution should use a mobile template if it's available, but fall back to a sensible default if not. Convention over configuration, right? Right.
 

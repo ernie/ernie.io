@@ -203,6 +203,6 @@ One last gotcha. We're checking to see if the param matches a column in the corr
 
 Once we've assembled our SQL and substitution arrays, we convert them to a format that works for ActiveRecord#find and there you go!
 
-Here's the finished Search model: [Simple Model Search](http://thebalance.metautonomo.us/wp-content/uploads/2008/05/search.rb)
+Here's the finished Search model: [Simple Model Search](/assets/2008/05/search.rb)
 
 I hope this has been helpful in some way, as it's my first Rails-related public post. I'm sure there are improvements that could be made to this model, but it's working really well in this application so far!

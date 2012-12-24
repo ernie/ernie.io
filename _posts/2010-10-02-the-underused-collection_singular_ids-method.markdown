@@ -79,4 +79,4 @@ Of course, everyone hates multiple selection boxes, so let me make a gratuitous 
 
 Much better, don’t you agree?
 
-![Example Image](http://erniemiller.org/wp-content/uploads/2010/10/checks_improvement.png)
+![Example Image](/assets/2010/10/checks_improvement.png)

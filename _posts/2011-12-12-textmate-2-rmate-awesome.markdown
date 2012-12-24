@@ -13,7 +13,9 @@ I heard [TextMate 2 will be released tomorrow](http://news.ycombinator.com/item?
 ## Verify it's enabled
 
 
-[caption id="attachment_1036" align="alignright" width="150" caption="TM2 Terminal Preferences"][![TextMate 2 Terminal Preferences](http://erniemiller.org/wp-content/uploads/2011/12/TextMate-2-Terminal-Preferences-150x150.png)](http://erniemiller.org/wp-content/uploads/2011/12/TextMate-2-Terminal-Preferences.png)[/caption]On the current TM2 alpha, the default is to enable rmate for local clients, as shown here. That's just fine, because we want to encrypt our file editing activity via SSH tunnel, anyway. As far as TextMate's concerned, our rmate _is_ local.
+[![TextMate 2 Terminal Preferences](/assets/2011/12/TextMate-2-Terminal-Preferences-150x150.png)](/assets/2011/12/TextMate-2-Terminal-Preferences.png)
+
+On the current TM2 alpha, the default is to enable rmate for local clients, as shown here. That's just fine, because we want to encrypt our file editing activity via SSH tunnel, anyway. As far as TextMate's concerned, our rmate _is_ local.
 
 Just verify that the "Accept rmate connections" checkbox is checked, "Access for" is set to "local clients" and note the port number (52698 be default) or set it to one of your choosing.
 

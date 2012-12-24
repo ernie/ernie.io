@@ -15,7 +15,7 @@ My last post, [Persistence is a Solved Problem](http://erniemiller.org/2012/07/1
 
 
 
-> [@**jeffreyiacono**](https://twitter.com/jeffreyiacono) I'll see what I can do. It'll probably end up being a separate post if/when I get the time to write it :)
+> [@jeffreyiacono](https://twitter.com/jeffreyiacono) I'll see what I can do. It'll probably end up being a separate post if/when I get the time to write it :)
 > 
 > -- Ernie Miller (@erniemiller) [July 19, 2012](https://twitter.com/erniemiller/status/225950063229272064)
 
@@ -40,7 +40,7 @@ Imagine that you're writing a new, non-trivial application. You haven't written 
 
 Now, your thought process is going to fall somewhere on a continuum between "mental database schema" and "there is no spoon."
 
-[caption id="attachment_1142" align="aligncenter" width="700"][![](http://erniemiller.org/wp-content/uploads/2012/08/continuum.png)](http://erniemiller.org/wp-content/uploads/2012/08/continuum.png) The "Greenfield App Continuum".[/caption]
+[![](/assets/2012/08/continuum.png)](/assets/2012/08/continuum.png) The "Greenfield App Continuum".
 
 I've found that my tendencies naturally lie toward the blue-shaded area of this continuum. The result is that I voluntarily and artificially constrain my thought process to the concepts easily described in terms of my chosen persistence layer. This, of course, means that I'm already deciding on implementation details (which persistence layer will I use as scaffolding for my thought process) before I've written a line of code, which narrows my thinking considerably.
 

@@ -44,7 +44,7 @@ OK, so let's put it another way. You know that guessing game where someone picks
 
 
 Well, in my case, I knew the version of Rails tagged "v3.0.0" worked properly. I knew my currently checked out HEAD didn't work. The bug sits somewhere in the middle. So here's the lay of the land.
-[![](http://erniemiller.org/wp-content/uploads/2010/09/start.png)](http://erniemiller.org/wp-content/uploads/2010/09/start.png)
+[![](/assets/2010/09/start.png)](/assets/2010/09/start.png)
 
 
 Let's tell git a little bit about what we know.
@@ -65,7 +65,7 @@ Let's tell git a little bit about what we know.
 
 What I've done is to tell git to start bisecting, tell it my currently checked out revision is bad, and tell it that the revision tagged v3.0.0 is good. So, git does what any computer trying to win a guessing game would do, and does the most logical thing, splits the known revisions down the middle, then checks the middle one out.
 
-[![](http://erniemiller.org/wp-content/uploads/2010/09/first-guess.png)](http://erniemiller.org/wp-content/uploads/2010/09/first-guess.png)
+[![](/assets/2010/09/first-guess.png)](/assets/2010/09/first-guess.png)
 
 I then go back and run my tests:
 
@@ -102,22 +102,22 @@ So, back we go:
 
 Git now knows that any revisions after the one we just tested are bad...
 
-[![](http://erniemiller.org/wp-content/uploads/2010/09/first-results.png)](http://erniemiller.org/wp-content/uploads/2010/09/first-results.png)
+[![](/assets/2010/09/first-results.png)](/assets/2010/09/first-results.png)
 
 ...so it splits the revisions before the one it had just guessed in two (binary search, get it?) and tries again.
-[![](http://erniemiller.org/wp-content/uploads/2010/09/second-guess.png)](http://erniemiller.org/wp-content/uploads/2010/09/second-guess.png)
+[![](/assets/2010/09/second-guess.png)](/assets/2010/09/second-guess.png)
 
 This time, I find my tests pass, so I go back into my vendor/rails directory and say git bisect good. Git's view of the world now looks like this:
 
-[![](http://erniemiller.org/wp-content/uploads/2010/09/third-guess.png)](http://erniemiller.org/wp-content/uploads/2010/09/third-guess.png)
+[![](/assets/2010/09/third-guess.png)](/assets/2010/09/third-guess.png)
 
 We continue the game, telling git whether each revision it "guesses" is good or bad, by our silly, arbitrary standards of "tests pass." :)
-[![](http://erniemiller.org/wp-content/uploads/2010/09/fourth-guess.png)](http://erniemiller.org/wp-content/uploads/2010/09/fourth-guess.png)
-[![](http://erniemiller.org/wp-content/uploads/2010/09/fifth-guess.png)](http://erniemiller.org/wp-content/uploads/2010/09/fifth-guess.png)
-[![](http://erniemiller.org/wp-content/uploads/2010/09/sixth-guess.png)](http://erniemiller.org/wp-content/uploads/2010/09/sixth-guess.png)
+[![](/assets/2010/09/fourth-guess.png)](/assets/2010/09/fourth-guess.png)
+[![](/assets/2010/09/fifth-guess.png)](/assets/2010/09/fifth-guess.png)
+[![](/assets/2010/09/sixth-guess.png)](/assets/2010/09/sixth-guess.png)
 
 
-[![](http://erniemiller.org/wp-content/uploads/2010/09/sixth-results.png)](http://erniemiller.org/wp-content/uploads/2010/09/sixth-results.png)
+[![](/assets/2010/09/sixth-results.png)](/assets/2010/09/sixth-results.png)
 
 And thus, we find the change that introduced the bug, and the bug gets squished.
 

@@ -11,8 +11,8 @@ tags:
 
 I've been working with [@toddbudnikas](http://twitter.com/toddbudnikas) at [Mission Data](http://missiondata.com) on a nifty little web app we're calling [uncard.me](http://uncard.me). We plan to launch next week. It's a web-based alternative to the app-based contact sharing solutions. All you'll need is a competent QRCode reader for your reasonably-current iPhone, Android, or Blackberry device. I'm currently using [Qrafter](http://qrafter.com/get), because it rocks. Screenshots below. And if you see Todd or another member of the Mission Data crew at SXSW Interactive, be sure to say hi!
 
-[caption id="attachment_807" align="alignleft" width="159" caption="My Cards"][![](http://erniemiller.org/wp-content/uploads/2011/03/Screen-shot-2011-03-04-at-4.47.49-PM-159x300.png)](http://erniemiller.org/wp-content/uploads/2011/03/Screen-shot-2011-03-04-at-4.47.49-PM.png)[/caption]
+[![](/assets/2011/03/Screen-shot-2011-03-04-at-4.47.49-PM-159x300.png)](/assets/2011/03/Screen-shot-2011-03-04-at-4.47.49-PM.png)
 
-[caption id="attachment_808" align="alignleft" width="159" caption="Sharing"][![](http://erniemiller.org/wp-content/uploads/2011/03/Screen-shot-2011-03-04-at-4.48.03-PM-159x300.png)](http://erniemiller.org/wp-content/uploads/2011/03/Screen-shot-2011-03-04-at-4.48.03-PM.png)[/caption]
+[![](/assets/2011/03/Screen-shot-2011-03-04-at-4.48.03-PM-159x300.png)](/assets/2011/03/Screen-shot-2011-03-04-at-4.48.03-PM.png)
 
-[caption id="attachment_809" align="alignleft" width="159" caption="My Contacts"][![](http://erniemiller.org/wp-content/uploads/2011/03/Screen-shot-2011-03-04-at-4.51.00-PM-159x300.png)](http://erniemiller.org/wp-content/uploads/2011/03/Screen-shot-2011-03-04-at-4.51.00-PM.png)[/caption]
+[![](/assets/2011/03/Screen-shot-2011-03-04-at-4.51.00-PM-159x300.png)](/assets/2011/03/Screen-shot-2011-03-04-at-4.51.00-PM.png)

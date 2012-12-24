@@ -176,7 +176,7 @@ Wait a minute. So, in an abstract sense, Macros are the same as Inlines! That wo
       end
 ```
 
-Wow. That's so zen. We'll bundle it up into an Icoms namespace with a module, and here we have the finished product: [ICOMS Request Generator](http://erniemiller.org/wp-content/uploads/2008/03/request.rb)
+Wow. That's so zen. We'll bundle it up into an Icoms namespace with a module, and here we have the finished product: [ICOMS Request Generator](/assets/2008/03/request.rb)
 
 Now, if we decide to add methods to generate different types of Macros and Inlines with a more convenient syntax, we have a nice blank canvas to work with. Or, we might (I did, actually) choose to create an API model within our Icoms namespace to do the heavy lifting of creating different types of requests, tracking what server IP they should be submitted to, sending the HTTP request, and so on.
 

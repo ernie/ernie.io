@@ -120,7 +120,8 @@ A useful side effect of these little niceties that we added with user feedback w
 
 In the initial release of PALADIN, on October 16th, 2003, only customer name, address, and tickets were saved. It had an integrated message center at the time, in lieu of e-mail, since some users didn't have e-mail accounts on our corporate server. From then until 3 years later, in October of 2006, when I left the company, continued focus groups were held with users, and numerous enhancements were made, including a full refactoring of the database schema.
 
-[caption id="attachment_73" align="alignright" width="150" caption="A PALADIN desktop"][![A PALADIN desktop](http://thebalance.metautonomo.us/wp-content/uploads/2008/08/paladin1-150x150.png)](http://thebalance.metautonomo.us/wp-content/uploads/2008/08/paladin1.png)[/caption]I integrated separation of customer contacts from the service location ("site"), tracking of multiple contacts per site, equipment addresses and serial numbers located at each site, and one-click real-time polling of current modem signal quality. I added complex ticket relationship hierarchies and parent/child relationships. In the end, while I made features prove themselves before they made their way in, the users got a lot of say in what the end result looked like, and as such, they were heavily invested in the application. **They were the application's biggest defenders.**
+[![A PALADIN desktop](/assets/2008/08/paladin1-150x150.png)](/assets/2008/08/paladin1.png)  
+I integrated separation of customer contacts from the service location ("site"), tracking of multiple contacts per site, equipment addresses and serial numbers located at each site, and one-click real-time polling of current modem signal quality. I added complex ticket relationship hierarchies and parent/child relationships. In the end, while I made features prove themselves before they made their way in, the users got a lot of say in what the end result looked like, and as such, they were heavily invested in the application. **They were the application's biggest defenders.**
 
 
 
@@ -162,7 +163,7 @@ I don't pretend to know the whole story, and I'm sure there could be good reason
 **Subject:** Funeral for a friend
 
 Not really sure if any of you had a chance to attend, but if not here’s some photos from the funeral.
-[![PALADIN RIP](http://thebalance.metautonomo.us/wp-content/uploads/2008/03/paladinrip.jpg)](http://thebalance.metautonomo.us/wp-content/uploads/2008/03/paladinrip.jpg)
+[![PALADIN RIP](/assets/2008/03/paladinrip.jpg)](/assets/2008/03/paladinrip.jpg)
 
 
 

@@ -173,7 +173,7 @@ Go forth, and write egalitarian code!
 
  [1]: http://en.wikipedia.org/wiki/Egalitarianism
  [2]: https://github.com/rails/rails/blob/8f58d6e5074a623bed752d5ba38513305f03fae9/activerecord/lib/active_record/relation/merger.rb
- [3]: http://erniemiller.org/wp-content/uploads/2012/08/trollface-small.png
+ [3]: /assets/2012/08/trollface-small.png
  [4]: https://github.com/ernie/squeel/issues/156
  [5]: http://ruby-doc.org/core-1.9.3/Object.html#method-i-eql-3F
  [6]: http://ruby-doc.org/core-1.9.3/Object.html#method-i-hash

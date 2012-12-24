@@ -28,7 +28,7 @@ Let's get this one out of the way early. I chose the name for MetaSearch as a mi
 
 It just is. Come on. Plus, this morning I saw this in my GitHub stream, which just screams with anarchic excellence.
 
-[![](http://erniemiller.org/wp-content/uploads/2011/04/madman-ransack.png)](http://erniemiller.org/wp-content/uploads/2011/04/madman-ransack.png)
+[![](/assets/2011/04/madman-ransack.png)](/assets/2011/04/madman-ransack.png)
 
 
 
