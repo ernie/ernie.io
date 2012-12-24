@@ -14,10 +14,9 @@ tags:
 
 With the [recent announcement](http://developers.facebook.com/blog/post/440) of the Facebook registration tool, there's no doubt that you, the intrepid Rails developer, will be looking into it as a possible means of new user signup, either by choice or by client request. My preference has always been to limit an app's dependence on Facebook as much as possible. I guess it's a holdover from my hardcore OSS zealot days, or something -- though I never had a hacker beard, I can't help feeling there's something inherently evil about Facebook (apart from their love affair with PHP ;)). Anyway, I recently implemented something very much like this feature using Devise and OmniAuth, so I thought I'd share.
 
-
+<!--more-->
 
 ## Is this for me?
-
 
 Before we get started, a quick pro/con list, because everyone loves pro/con lists.
 
@@ -25,153 +24,87 @@ Before we get started, a quick pro/con list, because everyone loves pro/con list
 
 Pros:
 
-
-
-
-  * Facebook look and feel
-
-
-  * Pre-filled responses from FB profile
-
-
-  * One click
-
-
-  * Built-in type-ahead field support
-
+* Facebook look and feel
+* Pre-filled responses from FB profile
+* One click
+* Built-in type-ahead field support
 
 Cons:
 
-
-  * Facebook look and feel
-
-
-  * Facebook server dependence (unless you code a custom fallback form)
-
-
-  * (Related to above) slower loading of registration form
-
-
-  * All registration data (even non-FB prefills) pass through FB servers
-
-
-  * Limited input types for custom fields
-
-
-  * Rigid presentation options for custom fields
-
-
+* Facebook look and feel
+* Facebook server dependence (unless you code a custom fallback form)
+* (Related to above) slower loading of registration form
+* All registration data (even non-FB prefills) pass through FB servers
+* Limited input types for custom fields
+* Rigid presentation options for custom fields
 
 **The alternative**  
 
 Pros:
 
-
-
-
-  * Complete control over look and feel
-
-
-  * Pre-filled responses from FB profile
-
-
-  * _Pre-filled responses from any other OmniAuth-supported source_
-
-
-  * Faster load time (for non-FB signups)
-
-
-  * Don't feed non-FB info to the Zuck
-
-
+* Complete control over look and feel
+* Pre-filled responses from FB profile
+* _Pre-filled responses from any other OmniAuth-supported source_
+* Faster load time (for non-FB signups)
+* Don't feed non-FB info to the Zuck
 
 Cons:
 
-
-  * Two clicks
-
-
-
-
+* Two clicks
 
 ## Laying the groundwork
-
 
 So, for the sake of space, we're going to assume you've got some basic understanding of how to set up Devise in your application. If you don't, the relatively terse instructions that follow may not make much sense.
 
 At the time of this writing, you'll need the current master branch of Devise from GitHub. Here are the relevant Gemfile lines:
 
-`
-    
-    
+```ruby
     gem "oa-oauth", :require => "omniauth/oauth"
     gem 'devise', :git => 'git://github.com/plataformatec/devise.git'
-    
-
-`
+```
 
 In your user model, you'll want something like this -- note the :omniauthable addition:
 
-`
-    
-    
+```ruby
       devise :database_authenticatable, :registerable, :confirmable,
              :recoverable, :rememberable, :trackable, :validatable, :omniauthable
-    
-
-`
+```
 
  In your config/initializers/devise.rb, you'll want the following (you can drop publish_stream if you don't intend to publish on a user's behalf):
 
-`
-    
-    
+```ruby
       config.omniauth :facebook, APP_CONFIG['fb_app_id'],
                                  APP_CONFIG['fb_app_secret'],
                       :scope => 'publish_stream,email,offline_access'
-    
-
-`
+```
 
 And lastly, to lay the groundwork for the various overrides we'll be doing, you'll want something like this in your routes.rb:
 
-`
-    
-    
+```ruby
       devise_for :user, :controllers => {
         :registrations => 'registrations',
         :sessions => 'sessions',
         :omniauth_callbacks => "users/omniauth_callbacks"
       }
-    
-
-`
+```
 
 Don't forget -- when overriding devise controllers you'll need to copy the generated views from app/views/devise/* to app/views/*.
 
-
-
 ## The "hard" part
-
 
 Now, let's go ahead and get into the custom code required to make this all work.
 
 For starters, we're going to need a place to store various OmniAuth authorizations. Let's add an Authorization model.
 
-`
-    
-    
+```ruby
     $ rails g model Authorization user:references provider:string uid:string \
       nickname:string url:string credentials:text
     $ rake db:migrate
-    
-
-`
+```
 
 **app/models/authorization.rb**
-`
-    
-    
+
+```ruby
     class Authorization < ActiveRecord::Base
       belongs_to :user
       serialize :credentials
@@ -182,16 +115,13 @@ For starters, we're going to need a place to store various OmniAuth authorizatio
       scope :twitter, where(:provider => 'twitter')
       scope :facebook, where(:provider => 'facebook')
     end
-    
-
-`
+```
 
 We'll also need to add a few things to our User model:
 
 **app/models/user.rb**
-`
-    
-    
+
+```ruby
       [...]
       has_many :authorizations, :dependent => :destroy
       [...]
@@ -217,18 +147,15 @@ We'll also need to add a few things to our User model:
           :credentials => hash[:credentials]
         )
       end
-    
-
-`
+```
 
 We'll be using the two methods we added to User in the next steps. Well, to be honest, Devise uses User.new_with_session on its own. By defining our own new_with_session method, we're able to pull in the "autofill" values for the new user on our form after we request permissions from Facebook.
 
 Let's get our OmniAuthCallbacksController set up:
 
 **app/controllers/users/omniauth_callbacks_controller.rb**
-`
-    
-    
+
+```ruby
     class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
       before_filter :set_auth
     
@@ -287,18 +214,15 @@ Let's get our OmniAuthCallbacksController set up:
         @auth = env['omniauth.auth']
       end
     end
-    
-
-`
+```
 
 You can probably see at this point how simply additional services can be added, mapping relevant fields from the OmniAuth hash into our User attributes.
 
 Now, let's use this data in our custom RegistrationsController -- this is Devise customization 101, so not going to go into details here:
 
 **app/controllers/registrations_controller.rb**
-`
-    
-    
+
+```ruby
     class RegistrationsController < Devise::RegistrationsController
     
       def create
@@ -320,18 +244,12 @@ Now, let's use this data in our custom RegistrationsController -- this is Devise
         end
       end
     end
-    
-
-`
+```
 
 That's it! When build_resource is called in the above code, Devise calls User.new_with_session and we pre-fill the fields with the info from OmniAuth.
 
 All that remains is to add a Facebook signup link in our view:
 
-`
-    
-    
-    <%= link_to "Sign Up with Facebook", user_omniauth_authorize_path(:facebook) %>
-    
-
-`
+```erb
+<%= link_to "Sign Up with Facebook", user_omniauth_authorize_path(:facebook) %>
+```

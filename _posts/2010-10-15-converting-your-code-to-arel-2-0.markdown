@@ -11,6 +11,7 @@ tags:
 ---
 If you haven’t read [Aaron Patterson’s post][1] about the massive rewrite of ARel that happened for version 2.0, do yourself a favor, and [go read it][1]. It’s good stuff, and Aaron’s work rewriting ARel was a monumental feat of awesomeness. Plus, it’s responsible for tipping me off that someone else did a momentous rewrite: porting the venerable [zombo.com][2] to [HTML5][3]. Back? Good. Aaron mentioned, “for people using ARel directly, some methods have been removed, but all previous functionality should be available in one way or another.” Since I [spent][4] [some][5] [time][6] [making sure][7] that the old functionality was available to support the arel-2.0 branch of [MetaSearch][8] and [MetaWhere][9], I thought I might tackle explaining some of the changes you’ll see.  
 
+<!--more-->
 
 ## Is this for me?
 
@@ -59,7 +60,7 @@ It was kind of neat, being able to toggle between a selection and its complement
 
 In ARel 1.x, I had added a couple of predicate types to contain a bunch of ANDed or ORed conditions in one set of parentheses, because I didn’t like how noisy the continues nesting of parentheses got once you started chaining multiple Attribute#ors. These are gone, so I needed to change code like...
 
-**ARel 1.x**  
+**ARel 1.x**
 
 ```ruby
 Arel::Predicates::All.new(*builder.build_predicates_from_hash(self, parent || builder.join_dependency.join_base))
@@ -67,7 +68,7 @@ Arel::Predicates::All.new(*builder.build_predicates_from_hash(self, parent || bu
 
 ...to...
 
-**ARel 2.x**  
+**ARel 2.x**
 
 ```ruby
     predicates = builder.build_predicates_from_hash(self, parent || builder.join_dependency.join_base)
@@ -85,14 +86,14 @@ It gets the noisy parentheses back, but works just fine. Truth be told, it’s p
 
 In ARel 1.x, the *_any/all methods for OR/AND took multiple arguments, using the splat operator to convert them into an array. In ARel 2.x, we cut out the middleman and just take an array argument to begin with.
 
-**ARel 1.x**  
+**ARel 1.x**
 
 ```ruby
     ruby-1.9.2-p0 > a[:title].eq_any('Hello', 'World').to_sql
      => "("articles"."title" = 'Hello' OR "articles"."title" = 'World')"
 ```
 
-**ARel 2.x**  
+**ARel 2.x**
 
 ```ruby
     # WRONG!
@@ -119,4 +120,4 @@ But I’ll save that for another post.
  [7]: http://github.com/rails/arel/commit/eef61ab909b614ce6f2d100cfb50044c063bc24a
  [8]: http://github.com/ernie/meta_search/tree/arel-2.0
  [9]: http://github.com/ernie/meta_where/tree/arel-2.0
- [10]: http://erniemiller.org/2010/03/28/advanced-activerecord-3-queries-with-arel/ 
+ [10]: http://erniemiller.org/2010/03/28/advanced-activerecord-3-queries-with-arel/

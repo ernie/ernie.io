@@ -12,6 +12,8 @@ tags:
 ---
 If you updated MetaWhere recently, and your application started raising MetaWhereInAssociationErrors, I’m sorry. But not *too* sorry. Because that error probably saved you from running into strange, confusing problems later. Let me explain.
 
+<!--more-->
+
 ## The bug hunt
 
 If you’re a typical MetaWhere user, you’ve gotten into the habit of specifying your conditions with the improved syntax pretty quickly, and they are almost second nature to you now. They certainly were to me, at least.
@@ -35,10 +37,16 @@ This was a silly mistake on my part, but I’d gotten so used to using MetaWhere
 Did you spot the problem? My intended LIKE query was being converted to an = query. This happens in activerecord/lib/active_record/reflection.rb, in Association#dependent_conditions:
 
 ```ruby
-    def dependent_conditions(record, base_class, extra_conditions)
-      dependent_conditions = []
-      dependent_conditions  "Comment",
-             :conditions => {:created_at.lt => "2009-01-01".to_time}
+def dependent_conditions(record, base_class, extra_conditions)
+  dependent_conditions = []
+  dependent_conditions << "#{primary_key_name} = #{record.send(name).send(:owner_quoted_id)}"
+  dependent_conditions << "#{options[:as]}_type = '#{base_class.name}'" if options[:as]
+  dependent_conditions << klass.send(:sanitize_sql, options[:conditions]) if options[:conditions]
+  dependent_conditions << extra_conditions if extra_conditions
+  dependent_conditions = dependent_conditions.collect {|where| "(#{where})" }.join(" AND ")
+  dependent_conditions = dependent_conditions.gsub('@', '\@')
+  dependent_conditions
+end
 ```
 
 What would constitute the “correct” way to create a new record, now? To set the created_at value to 1 second before New Year’s Day, 2009? The beginning of time? It doesn’t really make any sense.
