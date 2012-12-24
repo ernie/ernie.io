@@ -4,9 +4,6 @@ date: 2011-06-02 10:52:57
 layout: post
 slug: scaling-web-applications-my-3-questions-philosophy
 title: 'Scaling Web Applications: My "3 Questions" Philosophy'
-wordpress_id: 891
-categories:
-- Blog
 tags:
 - coding
 - scaling

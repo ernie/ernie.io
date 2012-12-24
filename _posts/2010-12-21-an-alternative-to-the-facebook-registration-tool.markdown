@@ -4,9 +4,6 @@ date: 2010-12-21 14:10:31
 layout: post
 slug: an-alternative-to-the-facebook-registration-tool
 title: An Alternative to the Facebook Registration Tool
-wordpress_id: 654
-categories:
-- Blog
 tags:
 - devise
 - facebook

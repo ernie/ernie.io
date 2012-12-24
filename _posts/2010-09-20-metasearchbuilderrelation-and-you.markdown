@@ -4,9 +4,6 @@ date: 2010-09-20 15:46:23
 layout: post
 slug: metasearchbuilderrelation-and-you
 title: MetaSearch::Builder#relation and you
-wordpress_id: 581
-categories:
-- Blog
 tags:
 - coding
 - meta_search

@@ -4,7 +4,6 @@ date: 2008-06-02 17:19:53
 layout: post
 slug: updating-mysql-datetimes-for-rails-21-time-zones
 title: Updating MySQL DATETIMEs for Rails 2.1 Time Zones
-wordpress_id: 25
 tags:
 - coding
 - rails

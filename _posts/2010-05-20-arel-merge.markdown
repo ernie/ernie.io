@@ -4,9 +4,6 @@ date: 2010-05-20 11:01:15
 layout: post
 slug: arel-merge
 title: Arel merge!
-wordpress_id: 401
-categories:
-- Blog
 tags:
 - arel
 - gem

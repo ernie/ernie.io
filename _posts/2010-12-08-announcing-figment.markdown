@@ -4,9 +4,6 @@ date: 2010-12-08 09:56:01
 layout: post
 slug: announcing-figment
 title: Announcing Figment!
-wordpress_id: 650
-categories:
-- Blog
 ---
 
 Hey all. I'd like to take a quick break from our regularly scheduled programming to announce the launch of a site that [@toddbudnikas](http://twitter.com/toddbudnikas) and I have been working hard on for a great client: [Figment](http://figment.com). Technically, this is a couple of days late -- they launched on Monday but we've been busy tuning these past couple of days. About the site...

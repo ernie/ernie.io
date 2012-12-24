@@ -4,7 +4,6 @@ date: 2008-04-08 12:04:26
 layout: post
 slug: the-escalator-principle
 title: The Escalator Principle
-wordpress_id: 18
 tags:
 - philosophy
 ---

@@ -4,9 +4,6 @@ date: 2010-04-26 20:30:47
 layout: post
 slug: metaupdates
 title: MetaUpdates
-wordpress_id: 271
-categories:
-- Blog
 tags:
 - meta_search
 - meta_where

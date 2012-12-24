@@ -4,7 +4,6 @@ date: 2008-03-26 13:44:46
 layout: post
 slug: when-less-is-more
 title: When Less is More
-wordpress_id: 10
 tags:
 - design
 ---

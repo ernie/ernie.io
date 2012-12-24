@@ -4,9 +4,6 @@ date: 2008-03-28 16:49:05
 layout: post
 slug: the-joy-of-user-driven-development
 title: The Joy of User-Driven Development
-wordpress_id: 11
-categories:
-- Blog
 tags:
 - coding
 - design

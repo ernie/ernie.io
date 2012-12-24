@@ -4,7 +4,6 @@ date: 2008-03-11 14:37:14
 layout: post
 slug: recursive-hashfetch
 title: Recursive Hash#fetch
-wordpress_id: 7
 tags:
 - coding
 - rails

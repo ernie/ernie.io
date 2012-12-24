@@ -4,9 +4,6 @@ date: 2011-05-24 10:01:47
 layout: post
 slug: railsconf-reflect_on_all_lessons_learned
 title: RailsConf.reflect_on_all_lessons_learned
-wordpress_id: 884
-categories:
-- Blog
 tags:
 - coding
 - rails

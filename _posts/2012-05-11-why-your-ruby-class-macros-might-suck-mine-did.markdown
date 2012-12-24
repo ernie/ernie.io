@@ -4,9 +4,6 @@ date: 2012-05-11 14:12:30
 layout: post
 slug: why-your-ruby-class-macros-might-suck-mine-did
 title: Why your Ruby class macros (might) suck (mine did)
-wordpress_id: 1092
-categories:
-- Blog
 tags:
 - coding
 - ransack

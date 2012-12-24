@@ -4,9 +4,6 @@ date: 2011-07-06 19:23:49
 layout: post
 slug: thoughts-on-the-facebook-event
 title: Thoughts on the Facebook "Event"
-wordpress_id: 920
-categories:
-- Blog
 tags:
 - facebook
 - google

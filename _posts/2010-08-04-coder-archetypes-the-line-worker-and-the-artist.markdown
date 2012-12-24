@@ -4,9 +4,6 @@ date: 2010-08-04 07:30:09
 layout: post
 slug: coder-archetypes-the-line-worker-and-the-artist
 title: 'Coder Archetypes: The Line Worker and the Artist'
-wordpress_id: 492
-categories:
-- Blog
 tags:
 - coding
 - philosophy

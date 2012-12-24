@@ -4,9 +4,6 @@ date: 2010-08-30 19:01:33
 layout: post
 slug: rails-3-0-release
 title: Rails 3.0 release!
-wordpress_id: 509
-categories:
-- Blog
 tags:
 - gem
 - meta_search

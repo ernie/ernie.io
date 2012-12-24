@@ -4,9 +4,6 @@ date: 2010-11-21 19:50:46
 layout: post
 slug: metasearch-metawhere-and-rails-3-0-3
 title: MetaSearch, MetaWhere, and Rails 3.0.3
-wordpress_id: 644
-categories:
-- Blog
 tags:
 - gem
 - meta_search

@@ -4,9 +4,6 @@ date: 2011-01-25 21:52:32
 layout: post
 slug: how-writing-libraries-restored-my-faith-in-open-source
 title: How Writing Libraries Restored my Faith in Open Source
-wordpress_id: 709
-categories:
-- Blog
 tags:
 - coding
 - philosophy

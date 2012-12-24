@@ -4,7 +4,6 @@ date: 2008-02-12 09:42:28
 layout: post
 slug: a-little-subversion-gotcha
 title: A little Subversion gotcha
-wordpress_id: 5
 tags:
 - coding
 ---

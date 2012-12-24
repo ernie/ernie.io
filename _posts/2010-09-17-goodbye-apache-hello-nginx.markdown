@@ -4,9 +4,6 @@ date: 2010-09-17 09:09:43
 layout: post
 slug: goodbye-apache-hello-nginx
 title: Goodbye, Apache. Hello, nginx!
-wordpress_id: 574
-categories:
-- Blog
 tags:
 - site
 - sysadmin

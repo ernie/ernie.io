@@ -4,9 +4,6 @@ date: 2010-04-15 21:10:59
 layout: post
 slug: introducing-metawhere
 title: Introducing MetaWhere
-wordpress_id: 246
-categories:
-- Blog
 tags:
 - coding
 - gem

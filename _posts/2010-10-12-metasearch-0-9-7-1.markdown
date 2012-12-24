@@ -4,9 +4,6 @@ date: 2010-10-12 00:06:35
 layout: post
 slug: metasearch-0-9-7-1
 title: MetaSearch 0.9.7(.1)(.2)!
-wordpress_id: 612
-categories:
-- Blog
 tags:
 - coding
 - meta_search

@@ -4,9 +4,6 @@ date: 2011-04-13 22:03:51
 layout: post
 slug: introducing-squeel
 title: Introducing Squeel!
-wordpress_id: 829
-categories:
-- Blog
 tags:
 - coding
 - gem

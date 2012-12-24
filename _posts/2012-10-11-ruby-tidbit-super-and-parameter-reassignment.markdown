@@ -4,9 +4,6 @@ date: 2012-10-11 20:11:42
 layout: post
 slug: ruby-tidbit-super-and-parameter-reassignment
 title: 'Ruby Tidbit: Super and Parameter Reassignment'
-wordpress_id: 1229
-categories:
-- Blog
 tags:
 - coding
 - ruby

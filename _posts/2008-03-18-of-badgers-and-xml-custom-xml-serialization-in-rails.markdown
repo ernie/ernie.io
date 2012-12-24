@@ -4,7 +4,6 @@ date: 2008-03-18 11:19:18
 layout: post
 slug: of-badgers-and-xml-custom-xml-serialization-in-rails
 title: 'Of Badgers and XML: Custom XML Serialization in Rails'
-wordpress_id: 8
 tags:
 - coding
 - rails

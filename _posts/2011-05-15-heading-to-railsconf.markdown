@@ -4,9 +4,6 @@ date: 2011-05-15 14:25:00
 layout: post
 slug: heading-to-railsconf
 title: Heading to RailsConf!
-wordpress_id: 882
-categories:
-- Blog
 tags:
 - railsconf
 ---

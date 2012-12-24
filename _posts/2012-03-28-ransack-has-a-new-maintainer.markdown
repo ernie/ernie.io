@@ -4,9 +4,6 @@ date: 2012-03-28 14:16:35
 layout: post
 slug: ransack-has-a-new-maintainer
 title: Ransack has a new maintainer!
-wordpress_id: 1055
-categories:
-- Blog
 tags:
 - gem
 - news

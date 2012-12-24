@@ -4,9 +4,6 @@ date: 2012-05-30 08:00:24
 layout: post
 slug: sql-literals-in-squeel-or-overriding-backticks-in-ruby
 title: SQL Literals in Squeel (or, Overriding Backticks in Ruby)
-wordpress_id: 1100
-categories:
-- Blog
 tags:
 - coding
 - ruby

@@ -4,9 +4,6 @@ date: 2008-08-20 13:39:52
 layout: post
 slug: php-a-bridge-too-many
 title: 'PHP: A Bridge Too Many?'
-wordpress_id: 111
-categories:
-- Blog
 tags:
 - coding
 - philosophy

@@ -4,9 +4,6 @@ date: 2010-02-24 21:10:04
 layout: post
 slug: simplesearch-searching-activerecord-objects-with-form-for
 title: SimpleSearch, searching ActiveRecord Objects with form_for
-wordpress_id: 150
-categories:
-- Blog
 tags:
 - coding
 - gem

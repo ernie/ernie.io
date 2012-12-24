@@ -4,9 +4,6 @@ date: 2011-03-04 16:55:35
 layout: post
 slug: uncard-me
 title: uncard.me
-wordpress_id: 803
-categories:
-- Blog
 tags:
 - apps
 - uncard.me

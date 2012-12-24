@@ -4,9 +4,6 @@ date: 2010-09-10 07:00:14
 layout: post
 slug: git-bisect-is-awesome
 title: Git Bisect is Awesome
-wordpress_id: 528
-categories:
-- Blog
 tags:
 - coding
 - git

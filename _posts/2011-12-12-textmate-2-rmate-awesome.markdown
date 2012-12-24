@@ -4,9 +4,6 @@ date: 2011-12-12 18:44:23
 layout: post
 slug: textmate-2-rmate-awesome
 title: TextMate 2 + rmate = Awesome
-wordpress_id: 1035
-categories:
-- Blog
 ---
 
 I heard [TextMate 2 will be released tomorrow](http://news.ycombinator.com/item?id=3344881) and decided to try it out. One really cool thing that was added to TM2 is the rmate script. This is a nifty little script that will let you edit files on a remote server through your running instance of TextMate 2. Here's how to get it working using SSH tunneling.

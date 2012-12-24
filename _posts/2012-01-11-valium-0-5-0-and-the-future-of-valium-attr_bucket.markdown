@@ -4,9 +4,6 @@ date: 2012-01-11 09:33:08
 layout: post
 slug: valium-0-5-0-and-the-future-of-valium-attr_bucket
 title: Valium 0.5.0, and the future of Valium/attr_bucket
-wordpress_id: 1051
-categories:
-- Blog
 tags:
 - attr_bucket
 - gem

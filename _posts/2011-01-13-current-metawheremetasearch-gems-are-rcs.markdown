@@ -4,9 +4,6 @@ date: 2011-01-13 10:20:10
 layout: post
 slug: current-metawheremetasearch-gems-are-rcs
 title: Current MetaWhere/MetaSearch Gems are RCs
-wordpress_id: 702
-categories:
-- Blog
 tags:
 - gem
 - meta_search

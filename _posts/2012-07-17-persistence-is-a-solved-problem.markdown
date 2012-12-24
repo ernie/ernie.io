@@ -4,9 +4,6 @@ date: 2012-07-17 21:30:58
 layout: post
 slug: persistence-is-a-solved-problem
 title: Persistence is a Solved Problem
-wordpress_id: 1135
-categories:
-- Blog
 tags:
 - coding
 ---

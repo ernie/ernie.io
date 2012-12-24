@@ -4,9 +4,6 @@ date: 2010-07-26 20:19:32
 layout: post
 slug: metawhere-updates-in-more-detail
 title: MetaWhere updates, in more detail
-wordpress_id: 471
-categories:
-- Blog
 tags:
 - gem
 - meta_where

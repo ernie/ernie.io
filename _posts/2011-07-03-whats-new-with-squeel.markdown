@@ -4,9 +4,6 @@ date: 2011-07-03 20:04:48
 layout: post
 slug: whats-new-with-squeel
 title: What's new with Squeel?
-wordpress_id: 917
-categories:
-- Blog
 tags:
 - coding
 - gem

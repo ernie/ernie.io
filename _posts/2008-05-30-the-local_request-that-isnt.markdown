@@ -4,7 +4,6 @@ date: 2008-05-30 11:39:29
 layout: post
 slug: the-local_request-that-isnt
 title: The local_request That Isn't
-wordpress_id: 23
 tags:
 - coding
 - rails

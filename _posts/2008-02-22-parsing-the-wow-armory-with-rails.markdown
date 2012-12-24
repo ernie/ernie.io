@@ -4,7 +4,6 @@ date: 2008-02-22 16:24:37
 layout: post
 slug: parsing-the-wow-armory-with-rails
 title: Parsing the WoW Armory with Rails
-wordpress_id: 6
 tags:
 - coding
 - rails

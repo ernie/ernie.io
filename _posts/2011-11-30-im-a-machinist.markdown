@@ -4,9 +4,6 @@ date: 2011-11-30 17:33:33
 layout: post
 slug: im-a-machinist
 title: I'm a Machinist! (and you should be, too)
-wordpress_id: 1029
-categories:
-- Blog
 tags:
 - job
 - rails

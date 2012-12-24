@@ -4,9 +4,6 @@ date: 2010-07-09 23:09:51
 layout: post
 slug: metawhere-0-5-2-debug-your-sql
 title: MetaWhere 0.5.2 - Debug your SQL
-wordpress_id: 465
-categories:
-- Blog
 tags:
 - coding
 - meta_where

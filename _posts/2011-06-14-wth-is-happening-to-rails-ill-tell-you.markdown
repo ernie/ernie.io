@@ -4,9 +4,6 @@ date: 2011-06-14 08:00:49
 layout: post
 slug: wth-is-happening-to-rails-ill-tell-you
 title: '"WTH is happening to Rails?" I''ll tell you.'
-wordpress_id: 903
-categories:
-- Blog
 tags:
 - coding
 - philosophy

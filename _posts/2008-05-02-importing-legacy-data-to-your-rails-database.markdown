@@ -4,7 +4,6 @@ date: 2008-05-02 17:03:27
 layout: post
 slug: importing-legacy-data-to-your-rails-database
 title: Importing Legacy Data to Your Rails Database
-wordpress_id: 22
 tags:
 - coding
 - rails

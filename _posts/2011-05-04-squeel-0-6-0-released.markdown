@@ -4,9 +4,6 @@ date: 2011-05-04 11:39:35
 layout: post
 slug: squeel-0-6-0-released
 title: Squeel 0.6.0 released
-wordpress_id: 868
-categories:
-- Blog
 tags:
 - gem
 - rails

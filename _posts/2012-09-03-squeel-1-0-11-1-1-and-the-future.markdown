@@ -4,9 +4,6 @@ date: 2012-09-03 16:03:41
 layout: post
 slug: squeel-1-0-11-1-1-and-the-future
 title: Squeel 1.0.11, 1.1, and the Future
-wordpress_id: 1195
-categories:
-- Blog
 tags:
 - gem
 - ruby

@@ -4,9 +4,6 @@ date: 2010-06-30 20:33:55
 layout: post
 slug: scoping-searches-with-metasearch
 title: Scoping Searches with MetaSearch
-wordpress_id: 446
-categories:
-- Blog
 tags:
 - coding
 - meta_search

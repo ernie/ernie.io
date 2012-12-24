@@ -4,9 +4,6 @@ date: 2011-01-17 13:46:23
 layout: post
 slug: metawhere-and-metasearch-1-0-0-released
 title: MetaWhere and MetaSearch 1.0.0 released!
-wordpress_id: 705
-categories:
-- Blog
 tags:
 - gem
 - meta_search

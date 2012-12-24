@@ -4,9 +4,6 @@ date: 2010-04-03 17:42:48
 layout: post
 slug: metasearch-testers-wanted
 title: 'MetaSearch: Testers wanted'
-wordpress_id: 221
-categories:
-- Blog
 tags:
 - arel
 - gem

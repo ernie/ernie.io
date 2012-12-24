@@ -4,9 +4,6 @@ date: 2010-11-02 12:12:01
 layout: post
 slug: metawhere-is-about-to-get-func-y
 title: MetaWhere Is About To Get Func-y
-wordpress_id: 636
-categories:
-- Blog
 tags:
 - arel
 - meta_where

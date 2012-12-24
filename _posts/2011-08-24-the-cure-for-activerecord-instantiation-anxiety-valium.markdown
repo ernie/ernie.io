@@ -4,9 +4,6 @@ date: 2011-08-24 15:56:55
 layout: post
 slug: the-cure-for-activerecord-instantiation-anxiety-valium
 title: 'The Cure for ActiveRecord Instantiation Anxiety: Valium'
-wordpress_id: 939
-categories:
-- Blog
 tags:
 - gem
 - rails

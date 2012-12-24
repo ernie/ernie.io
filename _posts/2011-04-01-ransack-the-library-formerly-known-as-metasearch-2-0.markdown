@@ -4,9 +4,6 @@ date: 2011-04-01 13:10:01
 layout: post
 slug: ransack-the-library-formerly-known-as-metasearch-2-0
 title: Ransack, the library formerly known as MetaSearch 2.0
-wordpress_id: 816
-categories:
-- Blog
 tags:
 - coding
 - gem

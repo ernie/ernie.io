@@ -4,9 +4,6 @@ date: 2011-09-28 15:46:32
 layout: post
 slug: rubyconf-2011
 title: RubyConf 2011!
-wordpress_id: 1018
-categories:
-- Blog
 tags:
 - conference
 - rubyconf

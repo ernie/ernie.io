@@ -4,9 +4,6 @@ date: 2008-04-09 23:48:28
 layout: post
 slug: you-know-your-api-needs-documentation-when
 title: You know your API needs documentation when...
-wordpress_id: 19
-categories:
-- Blog
 tags:
 - site
 ---

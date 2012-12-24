@@ -3,11 +3,7 @@ comments: true
 date: 2012-12-15 14:56:08
 layout: post
 slug: why-i-love-being-a-programmer-in-louisville-or-why-i-wont-relocate-to-work-for-your-startup
-title: Why I Love Being A Programmer in Louisville (or, Why I Won't Relocate to Work
-  for Your Startup)
-wordpress_id: 1247
-categories:
-- Blog
+title: Why I Love Being A Programmer in Louisville (or, Why I Won't Relocate to Work for Your Startup)
 tags:
 - career
 - life

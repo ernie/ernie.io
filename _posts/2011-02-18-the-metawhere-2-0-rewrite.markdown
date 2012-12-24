@@ -4,9 +4,6 @@ date: 2011-02-18 07:02:12
 layout: post
 slug: the-metawhere-2-0-rewrite
 title: The MetaWhere 2.0 Rewrite
-wordpress_id: 785
-categories:
-- Blog
 tags:
 - coding
 - gem

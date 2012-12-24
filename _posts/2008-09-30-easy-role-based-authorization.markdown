@@ -4,9 +4,6 @@ date: 2008-09-30 16:16:15
 layout: post
 slug: easy-role-based-authorization
 title: Easy Role-Based Authorization in Rails
-wordpress_id: 125
-categories:
-- Blog
 tags:
 - coding
 - rails

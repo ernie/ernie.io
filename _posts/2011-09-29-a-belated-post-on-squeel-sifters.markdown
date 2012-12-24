@@ -4,9 +4,6 @@ date: 2011-09-29 08:15:20
 layout: post
 slug: a-belated-post-on-squeel-sifters
 title: A Belated Post on Squeel Sifters
-wordpress_id: 1020
-categories:
-- Blog
 tags:
 - gem
 - rails

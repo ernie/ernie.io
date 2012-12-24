@@ -4,9 +4,6 @@ date: 2012-09-23 16:54:39
 layout: post
 slug: making-ruby-dance
 title: Making Ruby Dance!
-wordpress_id: 1223
-categories:
-- Blog
 tags:
 - coding
 - ruby

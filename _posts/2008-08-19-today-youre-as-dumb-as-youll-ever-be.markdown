@@ -4,9 +4,6 @@ date: 2008-08-19 09:26:15
 layout: post
 slug: today-youre-as-dumb-as-youll-ever-be
 title: Today, you're as dumb as you'll ever be.
-wordpress_id: 107
-categories:
-- Blog
 tags:
 - coding
 - philosophy
