@@ -14,7 +14,7 @@ One of the reasons I've been such a proponent of people at my current job readin
 
 Anyway, some events occurred this week that made me feel a retrospective of one such development project was in order.
 
-
+<!--more-->
 
 ## The nature of the corporate development beast
 
@@ -51,53 +51,24 @@ Almost anyone who's worked in a support/help desk environment will recognize the
 
 > **Enterprise-class** (adj.)  
 
-An IT industry term. Most typically refers to software that is too expensive, complex, and bloated to be used by anyone who actually exists on the planet Earth. Traditionally marked by at least three of the following:  
-
-
+> An IT industry term. Most typically refers to software that is too expensive, complex, and bloated to be used by anyone who actually exists on the planet Earth. Traditionally marked by at least three of the following:  
 > 
-> 
-
 >   * X-compliance, where X is whatever acronym or buzzword is currently most trendy in the relevant industry
-> 
-
 >   * Slower than free or cheap alternatives for companies with fewer than X employees/customers, where X is the number of employees/customers in your organization +1
-> 
-
 >   * Per-seat or per-user license fees
-> 
-
 >   * Absence of any pricing information on the product web site
-> 
-
 >   * A sales staff that is either highly motivated or just high on amphetamines, one (or many) of whom will call you upon your indication of interest in downloading a demonstration copy of the software
-> 
-
 >   * Printed documentation available (for an additional fee)
-> 
-
 >   * Developer API available (for an additional fee)
-> 
-
 >   * An accompanying technical training and certification program (for an additional fee)
-> 
-
 >   * Inexplicable absence of killer features that have been present in competing, but smaller, applications for years. In some cases, similar features are available via add-on (for an additional fee)
-> 
-
 >   * A vast ecosystem of consulting firms professing to offer "solutions" based on the software (for a hefty fee)
-> 
-
-
-
 
 To be fair, the intent of so-called enterprise-class software is to create software that will (supposedly) scale much better than other software. In practice, this doesn't always work as advertised, and the chief benefit of choosing an enterprise-class solution is usually that there is someone else to blame when something goes wrong. **Never underestimate the value proposition of a willing patsy.** Enterprise-class software gets sold from the top down to people more worried about protecting their paycheck than getting the job done, not recommended from the bottom up by someone who will actually use it.
 
 Now, with that out of the way, BMC Remedy fits more of the above bullet points than not, and therefore qualifies as enterprise-class. Solutions developed using Remedy are generally anathema to support representatives, unless those reps have never been exposed to something better. So it was easy to define my "enemy." I knew precisely what we didn't want in a ticketing system, so I set that in the back of my mind as I worked. In fact, an early concept for the name of the application was Malady, in homage to this.
 
-
-
 ## Minimize pain for the greatest number of users
-
 
 This seems redundant, right? I mean, I already mentioned that I had previously been showing this application to users as we went along. It stands to reason that this part takes care of itself. Well, kind of.
 
@@ -113,32 +84,21 @@ The ticket database was centered around customers and users (the reps on the pho
 
 A useful side effect of these little niceties that we added with user feedback was that it decreased the tension a rep would convey on the phone to a customer, too, so even changes benefiting the second largest user base would indirectly benefit the customers.
 
-
-
 ## Going live
-
 
 In the initial release of PALADIN, on October 16th, 2003, only customer name, address, and tickets were saved. It had an integrated message center at the time, in lieu of e-mail, since some users didn't have e-mail accounts on our corporate server. From then until 3 years later, in October of 2006, when I left the company, continued focus groups were held with users, and numerous enhancements were made, including a full refactoring of the database schema.
 
 [![A PALADIN desktop](/assets/2008/08/paladin1-150x150.png)](/assets/2008/08/paladin1.png)  
+
 I integrated separation of customer contacts from the service location ("site"), tracking of multiple contacts per site, equipment addresses and serial numbers located at each site, and one-click real-time polling of current modem signal quality. I added complex ticket relationship hierarchies and parent/child relationships. In the end, while I made features prove themselves before they made their way in, the users got a lot of say in what the end result looked like, and as such, they were heavily invested in the application. **They were the application's biggest defenders.**
-
-
 
 ## A challenger appears
 
-
 Initially, we ran PALADIN essentially "under the radar." Nobody very much cared what program we used to track our tickets. We were the best-performing business unit in the company, and that kept folks off our backs. Eventually, though, as we drew the attention of more and more people from Corporate, the visitors would ask to see our toolset, and the question "What is PALADIN?" came up, since much of the company assumed we used Remedy, the corporate standard for residential support (remember, it's **enterprise-class**!). One of the most satisfying moments in my career was when a visitor asked an employee that question, and the following exchange occurred...
 
-
-
-> 
-"What is PALADIN?"
-"It's like Remedy, _but it doesn't suck_."
-"Oh, okay!"
-
-
-
+> "What is PALADIN?"  
+> "It's like Remedy, _but it doesn't suck_."  
+> "Oh, okay!"
 
 Of course, eventually, it began to irritate the Powers-That-Be that we had this little "homebrew" (you must read that with a derisive tone to truly understand the view the company had of most non-corporate development work) application which was consistently being used and praised throughout our little world. And then, the cries for us to conform came. To his eternal credit, my boss at that time (Hi, Ron!) responded "PALADIN is getting the job done for us, and does things that the current Remedy implementation doesn't. As soon as you show us something that works as well for our needs, we'll switch."
 
@@ -146,10 +106,7 @@ There were many meetings around that time, and I visited the corp offices on sev
 
 On a fairly consistent basis, the concern, "What if Ernie gets hit by a beer truck?" would be brought up. We would explain that the code was readable, and documented, and that because it's all open-source, there's not going to be a huge problem in having someone else pick it up. Of course, when a company says, "What if you get hit by a truck?" what they're really saying is "We don't trust that you did/will do the right thing, and don't want you to screw over the company and its investors." Listen, I understand. When you're a publicly traded company you have be careful. Still, if you hire decent programmers, you don't have anything to fear. When I left, I did hand off maintenance of the app, and was told that the guys who took it over have had no real problems doing so, and added some great features since then (Hi Ben and Brian!).
 
-
-
 ## Reinventing the wheel
-
 
 Before I ever left, I remember on several occasions hearing murmurs that they would be trying to re-implement PALADIN within the Remedy Action Request System framework to satisfy our requirements. I've been gone for about a year and a half, and they must have actually taken up that task during this time, because this week, they finally rolled out their Remedy-based re-implementation of PALADIN.
 
@@ -157,16 +114,12 @@ As I understand it, it has numerous and exotic bugs, suffers from lockups, and r
 
 I don't pretend to know the whole story, and I'm sure there could be good reasons for all of this, but in the end, the reward of User-Driven Development is this, which was sent to me by one of my application's former users (with the names/logos removed, of course):
 
-
-
 > **Sent:** Thursday, March 27, 2008 8:10 PM
 **Subject:** Funeral for a friend
 
 Not really sure if any of you had a chance to attend, but if not here’s some photos from the funeral.
+
 [![PALADIN RIP](/assets/2008/03/paladinrip.jpg)](/assets/2008/03/paladinrip.jpg)
-
-
-
 
 This, my friends, is what you get for putting your users first, and letting them take part in the application design process. **Your users will be your application's biggest promoters**.
 

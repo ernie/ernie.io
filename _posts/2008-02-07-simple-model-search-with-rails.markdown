@@ -15,9 +15,11 @@ Inspired by Jamis Buck's [refactoring](http://therailsway.com/2007/6/1/railsconf
 
 I wanted to be able to wrap my search form in a form_for against a Search model like I would for displaying any typical ActiveRecord model.
 
-**app/views/offenses/index.html.erb:**
-```
+<!--more-->
 
+**app/views/offenses/index.html.erb:**
+
+```erb
     <% form_for :search, @search,
                 :html => { :method => :get } do |f| %>
       <%= f.label :offense_type_id, "Type" %>
@@ -38,8 +40,6 @@ I wanted to be able to wrap my search form in a form_for against a Search model 
                         :include_blank => true %>
       (more...)
     <% end %>
-
-
 ```
 
 Note the :get method being used -- this is both to convince the index action that I'm not intending to create a new record, and to make sure that we have a nice (albeit long) copy/pastable URL to send someone with a search we've done.
@@ -47,8 +47,8 @@ Note the :get method being used -- this is both to convince the index action tha
 Now for the controller code.
 
 **app/controllers/offenses_controller.rb:**
-```
 
+```ruby
       def index
         munge_params
         @offenses = []
@@ -63,7 +63,6 @@ Now for the controller code.
           format.xml  { render :xml => @offenses }
         end
       end
-
 ```
 
 We're going to pass a named page parameter because we're going to call Offense.paginate instead of Offense.find to use the excellent [will_paginate](http://errtheblog.com/posts/56-im-paginating-again) plugin.
@@ -71,8 +70,8 @@ We're going to pass a named page parameter because we're going to call Offense.p
 Now to the simple Offense.search method.
 
 **app/models/offense.rb:**
-```
 
+```ruby
       # The "s" parameter is an instance of Search, instantiated from form input.
       def self.search(s, args = {})
         Offense.paginate(:all, :conditions => s.conditions, :page => args[:page],
@@ -80,7 +79,6 @@ Now to the simple Offense.search method.
                          :include => [:offense_level, :offense_type,
                                       :account_type, :account_status, :site])
       end
-
 ```
 
 And finally, we've managed to push almost all the hard work of creating those conditions off to the Search model. Here we go!

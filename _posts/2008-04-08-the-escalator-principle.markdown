@@ -10,10 +10,9 @@ tags:
 
 I love Google's quote of the day feature. Every so often a real gem shows up there. Today was one of those days. Let me introduce you to the Escalator Principle.
 
-
-
 > "I like an escalator because an escalator can never break, it can only become stairs. There would never be an escalator temporarily out of order sign, only an escalator temporarily stairs. Sorry for the convenience."
-  -Mitch Hedberg, comedian
+> 
+> -Mitch Hedberg, comedian
 
 
 

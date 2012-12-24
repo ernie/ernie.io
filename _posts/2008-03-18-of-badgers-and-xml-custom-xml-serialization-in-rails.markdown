@@ -11,6 +11,8 @@ tags:
 
 At the company where I work, we use billing software called ICOMS that has been around for ages. This is, of course, because of the commonly-held belief that only old software can possibly be enterprise-class. Well, that, and the fact that once you get yourself tied to a billing vendor it is extremely expensive to migrate to another one. Anyway, this particular billing software does have an API. Well, that's what they call it anyway. I'd call it something between a trip to the dentist's office and having a live badger loosed in my pants. Oh, right. The title said something about customizing your XML serialization in Rails. Click the link.
 
+<!--more-->
+
 ## Status quo
 
 So, consider for a moment the following XML representing an actual request to the existing API, to get the current bill for a customer.

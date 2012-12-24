@@ -10,6 +10,8 @@ tags:
 
 Often, as I’m reading articles discussing the rollout of new mobile phone networks, or next-generation access to the Internet, I’m frustrated by the punditry that accompanies them. Frequently statements are made about how the U.S. “lags behind” Europe and Japan in terms next-gen network deployments, and very rarely are these statements given proper qualifiers, which leaves the average U.S. citizen wondering why we are so far behind the curve. Let me explain why the problem is one of profitability, not one of technology.
 
+<!--more-->
+
 What a lot of U.S. consumers don’t understand is that the population density in these countries with widespread availability of the latest mobile phone networking technology, for instance, makes it easy to justify rolling out newer technology by giving companies a speedier return on their investment.
 
 Such is the case for most of the connectivity technologies that see more rapid adoption overseas. There are large areas of the U.S. that are simply not densely populated enough to justify the expense of rolling out cutting-edge networks there. It isn’t a matter of the US simply being behind the technological curve, as some like to assume.
