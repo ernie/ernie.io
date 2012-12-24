@@ -11,7 +11,7 @@ tags:
 - rails
 ---
 
-With the [release](http://weblog.rubyonrails.org/2010/6/8/rails-3-0-beta-4-now-rc-in-days) of Rails 3.0.0.beta4 and Arel 0.4.0, all of the pieces have come together in gem form to allow a new gem release of both [MetaSearch](http://erniemiller.org/projects/metasearch/) and [MetaWhere](http://erniemiller.org/projects/metawhere/).
+With the [release](http://weblog.rubyonrails.org/2010/6/8/rails-3-0-beta-4-now-rc-in-days) of Rails 3.0.0.beta4 and Arel 0.4.0, all of the pieces have come together in gem form to allow a new gem release of both [MetaSearch](https://github.com/ernie/meta_search) and [MetaWhere](https://github.com/ernie/meta_where).
 
 I'm really excited about these releases, as they've been a long time coming. The last MetaSearch gem release was way back in March, while the last MetaWhere gem was released in April -- this felt like an eternity in the fast-moving edge Rails world. :) I hope you enjoy the new release, and thanks in advance for [submitting any bugs](http://metautonomous.lighthouseapp.com/) you find!
 
