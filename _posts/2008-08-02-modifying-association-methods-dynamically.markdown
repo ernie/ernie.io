@@ -12,6 +12,8 @@ tags:
 
 Recently, I encountered [a bug in ActiveRecord’s AssociationCollection](http://rails.lighthouseapp.com/projects/8994/tickets/738). When you push a new record into an associated collection, the collection in memory is always appended to, even if :uniq is set for the association. This causes a discrepancy in such a collection’s contents until a reload from the database removes the duplicates. While waiting for feedback on the patch I submitted, I wanted to fix the problem in my application. Now, I could have just redefined the AssociationCollection class during my app’s initialization, but that wouldn’t be very interesting. Since Rails associations are full of strange and wonderful magic, this posed a fun little coding exercise for a Saturday morning.
 
+<!--more-->
+
 ## The Problem
 
 So, the application I’m playing around with at the moment has contacts and tickets. A contact has_and_belongs_to_many tickets, and I want to avoid adding duplicate records in my HABTM table. I end up with something like:
@@ -26,7 +28,7 @@ end
 
 Nifty. So we’re taking care of duplicates going in, but we’re also doing the usual :uniq, which Rails uses to take care of them on the way out. Let’s give it a shot:
 
-```ruby
+```irb
 >> c = Contact.find(1)
 => #<Contact id: 1, ...>
 >> c.tickets
@@ -97,7 +99,7 @@ end
 
 By doing that instance_eval inside the [metaclass](http://whytheluckystiff.net/articles/seeingMetaclassesClearly.html) of our AssociationCollection object, we can have our way with the collection methods, and fix our bug:
 
-```
+```irb
 >> (c.tickets << Ticket.find(1)).size
 => 6
 >> (c.tickets << Ticket.find(1)).size
