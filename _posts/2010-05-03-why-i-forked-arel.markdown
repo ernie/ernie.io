@@ -11,6 +11,8 @@ tags:
 ---
 In a [few](http://erniemiller.org/2010/03/28/advanced-activerecord-3-queries-with-arel/) [recent](http://erniemiller.org/2010/04/03/metasearch-testers-wanted/) [posts](http://erniemiller.org/2010/04/10/ruby-1-9-basicobject-and-not/), you [may have noticed](http://erniemiller.org/2010/04/15/introducing-metawhere/) me mention [my Arel fork on GitHub](http://github.com/ernie/arel). I’ve never really devoted a post to discussing that fork, what’s different about it, and why it exists, so here’s some background.
 
+<!--more-->
+
 ## Before we begin
 
 I’m not advocating any kind of long-term fork of Arel. I’m just giving the reasoning for why I forked Arel for now — I fully anticipate that Bryan Helmkamp will continue his excellent stewardship of the Arel code.
