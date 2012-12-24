@@ -12,6 +12,8 @@ tags:
 
 By my use of sarcastic quotes in the title, I suppose you can surmise that my general opinion is that the [Facebook "Something Awesome" event](http://livestre.am/Rftx), wasn't. Group text chat, a new design, and Skype integration? Seriously?
 
+<!--more-->
+
 First, Facebook's partnership with Skype to deliver one-on-one video chat (the Zuck equivalent of a "one more thing") is already overshadowed by Google+ Hangouts.
 
 Perhaps more importantly, the event underscored to me just how hard it is to pull off a media event that packs the punch of an Apple event without a CEO who's as on top of his game as Steve Jobs. Perhaps Zuck would have done better to call in Jesse Eisenberg to reprise his role from The Social Network, because the real thing was just not cutting it out on the stage.

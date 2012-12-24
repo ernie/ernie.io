@@ -14,12 +14,9 @@ tags:
 
 Good evening, Internet! I hope you had a wonderful and productive workday. Now, with those pleasantries out of the way, I'd like to point you in the direction of a little gem called [attr_bucket](http://erniemiller.org/projects/attr_bucket) that I am regretful for having written even as I type this blog post suggesting you go try it. That is because this gem, while tiny and unassuming, has tremendous potential for evil.
 
-
-
-
+<!--more-->
 
 ## Evil? Sign me up for some of that!
-
 
 OK, then. So here's the situation.
 
@@ -31,18 +28,13 @@ So you want to use STI, but now you're looking at doing some kind of filthy hack
 
 Sure, that would work, but something about it would feel wrong. And you just _know_ the client is going to want to add more types of stuff, with lots more wrongness down the road. So, what's a hacker to do? I'll tell you what: **Embrace the wrongness, and go all out with it.**
 
-
-
 ## Enter attr_bucket
-
 
 So, it occurs to you that you don't really need to search by any of these extra bits of data. They just need to be there when you ask for them once you've loaded up the attachment. It'd be great if you could just throw them all in some sort of... bucket... and they would come along for the ride when you loaded the attachment. Well, you could normalize the crap out of things and have an extra_attributes table with attribute names and extra joins and pivots and... and... argh. No. How about some creative (ab)use of serialization?
 
-So you start serializing a bucket text attribute, and throwing stuff in a hash in it, but then you need to be sure to make these "bucket" attributes act enough like "real" attributes to do validations, which means you need to create accessors for them, and whatnot. Then you write a gem, and you call it [attr_bucket](http://erniemiller.org/projects/attr_bucket).
+So you start serializing a bucket text attribute, and throwing stuff in a hash in it, but then you need to be sure to make these "bucket" attributes act enough like "real" attributes to do validations, which means you need to create accessors for them, and whatnot. Then you write a gem, and you call it [attr_bucket](https://github.com/ernie/attr_bucket).
 
-`
-    
-    
+```ruby
     class Attachment < ActiveRecord::Base
       belongs_to :attachable, :polymorphic => true
       # t.integer :attachable_id
@@ -69,10 +61,8 @@ So you start serializing a bucket text attribute, and throwing stuff in a hash i
     
       has_attached_file :data
     end
-    
+```
 
-`
-
-You get the idea. There's a hash syntax as well, for specifying typecasts. Anyway, go bask in the evil at the [project page](http://erniemiller.org/projects/attr_bucket), or check it out at [GitHub](http://github.com/ernie/attr_bucket).
+You get the idea. There's a hash syntax as well, for specifying typecasts. Anyway, go bask in the evil on its [GitHub](http://github.com/ernie/attr_bucket) page.
 
 One last note: of course, attr_bucket is aliased as i_has_a_bucket. You're welcome, Internet.

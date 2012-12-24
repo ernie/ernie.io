@@ -36,32 +36,22 @@ So, why did I pick Louisville?
 
 ## Louisville is more than horse racing and fried chicken.
 
-
 We also have bourbon. ;)
 
 But seriously, I first chose to relocate to Louisville when I was 24. I remember joking when considering the move: "I'm not sure why I'm doing this, all they've got there is horse racing and fried chicken." I was incredibly wrong, and it's only gotten better since then. By the way, you should totally come visit: among a number of other [rankings and recognitions](http://www.louisvilleky.gov/Mayor/IWantTo/rankings.htm), Louisville was named the [#1 US Travel Destination](http://www.lonelyplanet.com/usa/travel-tips-and-articles/77583) of 2013 by Lonely Planet.
 
 Aside from the obvious horse racing and tons of great dining options, it's got a number of other things you'd expect from a "respectable" city:
 
-
-
-
-
-  * A [rich history](http://en.wikipedia.org/wiki/History_of_Louisville,_Kentucky).
-  * A great [skyline](http://www.flickr.com/photos/moseleyfoto/5888775499/)
-  * Enjoy live performances? The [Kentucky Center for the Performing Arts](http://www.kentuckycenter.org/) has you covered.
-  * Are museums your thing? There are [plenty](http://en.wikipedia.org/wiki/List_of_museums_in_Louisville,_Kentucky) of them [here](http://www.museumrowonmain.com/). My personal favorite is the [Frazier History Museum](http://www.fraziermuseum.org/) (formerly the Frazier Historical Arms Museum) which regularly has [exhibits on loan from The Royal Armouries, Leeds](http://www.myarmoury.com/feature_visit_frazier.html).
-  * Into the night life? We've got lots of [bars and clubs](http://louisville.metromix.com/bars-and-clubs) downtown.
-  * Hipster type? There's a definite hipster/college-town vibe going on in the Highlands.
-
-
+* A [rich history](http://en.wikipedia.org/wiki/History_of_Louisville,_Kentucky).
+* A great [skyline](http://www.flickr.com/photos/moseleyfoto/5888775499/)
+* Enjoy live performances? The [Kentucky Center for the Performing Arts](http://www.kentuckycenter.org/) has you covered.
+* Are museums your thing? There are [plenty](http://en.wikipedia.org/wiki/List_of_museums_in_Louisville,_Kentucky) of them [here](http://www.museumrowonmain.com/). My personal favorite is the [Frazier History Museum](http://www.fraziermuseum.org/) (formerly the Frazier Historical Arms Museum) which regularly has [exhibits on loan from The Royal Armouries, Leeds](http://www.myarmoury.com/feature_visit_frazier.html).
+* Into the night life? We've got lots of [bars and clubs](http://louisville.metromix.com/bars-and-clubs) downtown.
+* Hipster type? There's a definite hipster/college-town vibe going on in the Highlands.
 
 There's more, but the general point I'm trying to make is that Louisville has what you'd expect from any great city, the difference being that you can drive about 15 minutes in almost any direction and be in a more rural setting. This is a huge pro in my book, because…
 
-
-
 ## Louisville Helps Me Manage Complexity
-
 
 Ask any competent programmer his or her thoughts on managing complexity in code, and you're likely to receive a lengthy response. We have an instinctive and universally negative reaction to the introduction of unnecessary complexity in our code, but somehow fail to maintain those defenses in our day-to-day lives.
 
@@ -69,8 +59,7 @@ I grew up in a very rural town in Pennsylvania. I enjoy the quiet, and, though y
 
 I think I'm one of the only people in the country who doesn't hate his [cable company](http://www.myinsight.com/). They provide me with really reliable and surprisingly-high-speed cable Internet access (50/5 asymmetrical) for what I consider a reasonable price. This makes working remotely a breeze. This is important, because working remotely is a key part of my personal optimization for happiness.
 
-## Time is Not Money…
-
+## Time is Not Money...
 
 It's often said that "time is money," but nothing could be more misleading. Time is most definitely _not_ money. Some of us have much more of the latter than others, but everyone has the same 24 hours in their day. Therefore, I value my time, and I protect it. When I do decide to "waste" time, I try very hard to do so on my terms. Here, again, Louisville helps me.
 
@@ -79,69 +68,35 @@ I already mentioned that I crave peace and quiet to recharge. If having that pla
 Because Louisville is basically a small town with big city perks, I can engineer a simplicity in my daily life that lets me conserve my time and energy for things I find important. It all ties together nicely:
 
 
+* Availability of extremely reliable, very fast Internet access makes working remotely a breeze, which eliminates a commute, giving me more time in my day, and allowing me to pick the location that makes my life simplest, instead of paying a mortgage to live in a location based on where my employer decided to do business.
+* I bought a house near my stepdaughter's school, so she can walk to and from school, and transportation for extracurriculars is less of a problem.
+* The same house is 2 minutes away from my [Koko FitClub](http://www.kokofitclub.com/). Since their program fits both weight and interval-based cardio training into 45 minutes, I can make a trip to the gym over lunch, and grab a protein smoothie before coming home. Because I'm working from home, until Google Hangouts support the olfactory senses, my coworkers needn't suffer as a result of my choice. This single thing has been so key to increasing my quality of life over the past 4 months it can't be overstated. Seriously. Find a way to make workouts work into your schedule, and if you have a Koko FitClub near you, check them out. Their system is exceptionally appealing to nerds like me who like seeing numbers. :)
+* I'm about 10 minutes from my [place of worship](http://www.southeastchristian.org/), which is also a very important factor in my overall quality of life, and certainly my peace.
+* Louisville is the worldwide air hub for UPS. This means that everything I ship (or receive) is super-speedy for no extra cost, and makes online ordering even more of a no-brainer (which makes for less errands to run)
 
-
-
-  * Availability of extremely reliable, very fast Internet access makes working remotely a breeze, which eliminates a commute, giving me more time in my day, and allowing me to pick the location that makes my life simplest, instead of paying a mortgage to live in a location based on where my employer decided to do business.
-
-
-  * I bought a house near my stepdaughter's school, so she can walk to and from school, and transportation for extracurriculars is less of a problem.
-
-
-  * The same house is 2 minutes away from my [Koko FitClub](http://www.kokofitclub.com/). Since their program fits both weight and interval-based cardio training into 45 minutes, I can make a trip to the gym over lunch, and grab a protein smoothie before coming home. Because I'm working from home, until Google Hangouts support the olfactory senses, my coworkers needn't suffer as a result of my choice. This single thing has been so key to increasing my quality of life over the past 4 months it can't be overstated. Seriously. Find a way to make workouts work into your schedule, and if you have a Koko FitClub near you, check them out. Their system is exceptionally appealing to nerds like me who like seeing numbers. :)
-
-
-  * I'm about 10 minutes from my [place of worship](http://www.southeastchristian.org/), which is also a very important factor in my overall quality of life, and certainly my peace.
-
-
-  * Louisville is the worldwide air hub for UPS. This means that everything I ship (or receive) is super-speedy for no extra cost, and makes online ordering even more of a no-brainer (which makes for less errands to run)
-
-
-
-
-
-## …But Money is Nice, Too
-
+## ...But Money is Nice, Too
 
 The really awesome thing about being a remote worker is that your cost of living is dependent on where you live, but your value to the company that's hiring you isn't dependent on that, at all. Living in Louisville lets my dollar go farther than any of the "usual places" recruiters are trying to convince me to relocate.
 
 To be honest, it leaves me scratching my head at interactions like this one, an actual exchange with a recruiter from a well-known NYC-based firm:
 
-
-
+> Hi Ernie,
 > 
-Hi Ernie,
-
-I work at **** in R&D.
-
-I came across your profile today while searching for people with Ruby experience.
-
-**** is always interested in speaking with top notch technologists.
-
-I would like to schedule a quick call to discuss current and future opportunities here at ****. Can you provide some times and a phone number?
-
-
-
+> I work at **** in R&D.
+> 
+> I came across your profile today while searching for people with Ruby experience.
+> 
+> **** is always interested in speaking with top notch technologists.
+> 
+> I would like to schedule a quick call to discuss current and future opportunities here at ****. Can you provide some times and a phone number?
 
 First, holy form-letter, Batman! But still, in the interest of education, I responded:
 
+> Would this position require relocation to NYC?
 
+...and received this response:
 
-> 
-Would this position require relocation to NYC?
-
-
-
-
-…and received this response:
-
-
-
-> 
-Yes, we do provide relo package.
-
-
-
+> Yes, we do provide relo package.
 
 Right. Because the cost of **moving** would be what prevents me from taking a job in NYC.
 
@@ -153,44 +108,20 @@ The cost of living in Louisville is 7.6% below national average. The cost of liv
 
 Similar arguments against San Francisco, DC, and pretty much anywhere else that would require a lengthy commute to make the cost of living increase even bearable. Life's too short to spend so much of it in between the places you truly want to be.
 
-
-
 ## Intangibles
-
 
 So, time and money are easy to quantify. Here are some other reasons I love working in Louisville:
 
-
-
-
-
-  * We have generally mild winters without completely missing out on the change of seasons. I grew up with snow and wouldn't enjoy living somewhere it never snowed (my wife will disagree with me on this one).
-
-
-  * People are just nicer here. It's good to live in a town where people still randomly say hello on the street. I don't realize it's odd until I travel and get strange "do I know you?" looks when I say "good morning" to someone.
-
-
-  * I used to be depressed by the lack of a strong Ruby community here, but with recent developments ([OpenHack Louisville](http://openhack.github.com/louisville/), [Code Retreat Louisville](http://coderetreat.org/events/global-day-of-coderetreat-2012-louisville-kentucky-usa), and even [Code Louisville](http://www.codelouisville.org/)) I've started to see this as a chance to help grow a community from the start, and especially to melt the brains of some of the Java/.Net-centric folks around here. I think good things are afoot in the Louisville tech scene, and I'm psyched to play a part in them.
-
-
-
-
+* We have generally mild winters without completely missing out on the change of seasons. I grew up with snow and wouldn't enjoy living somewhere it never snowed (my wife will disagree with me on this one).
+* People are just nicer here. It's good to live in a town where people still randomly say hello on the street. I don't realize it's odd until I travel and get strange "do I know you?" looks when I say "good morning" to someone.
+* I used to be depressed by the lack of a strong Ruby community here, but with recent developments ([OpenHack Louisville](http://openhack.github.com/louisville/), [Code Retreat Louisville](http://coderetreat.org/events/global-day-of-coderetreat-2012-louisville-kentucky-usa), and even [Code Louisville](http://www.codelouisville.org/)) I've started to see this as a chance to help grow a community from the start, and especially to melt the brains of some of the Java/.Net-centric folks around here. I think good things are afoot in the Louisville tech scene, and I'm psyched to play a part in them.
 
 ## Be Intentional - and Be Your Own Product Manager
 
-
 If you aren't a recruiter (many of whom I will no doubt be sending to this page) but a programmer, and somehow got to this point without getting bored:
 
-
-
-
-
-  1. Congratulations!
-
-
-  2. Since you're here, let me talk to you for a second.
-
-
+1. Congratulations!
+2. Since you're here, let me talk to you for a second.
 
 Are you happy where you are right now? Or, do you want to move to one of those "it" places when a recruiter asks you to? **Great!** I'm not going to try to convince you that Louisville's a better choice for you (but it totally is). I just hope you're taking a hard look at the choices you've made and the way you've always looked at your career. Be _intentional_ about your choices.
 
@@ -200,26 +131,11 @@ I was simultaneously encouraged and frustrated when I read Chad Fowler's [The Pa
 
 In the book, Chad dedicates an entire section to investing in your "product," that product being yourself and your career. For many of us who grew up with parents who encouraged us to work hard and keep our heads down, that's a foreign concept. These are the lessons I wish I had taught my 20 year old self, so he could be a better Product Manager:
 
-
-
-
-
-  1. "Job security" is a myth created by big companies to trap you in a boring and unchallenging job. You will sign an employment-at-will agreement at every job you take.
-
-
-  2. Being good at what you do _does_ ensure that when that day comes that you're looking for work, you'll find (or create) it in short order. _That_ is job security.
-
-
-  3. Strive to feel stupid. If you aren't regularly finding yourself uncomfortable with what you don't know, then you aren't pushing yourself hard enough. Don't get comfortable. See #1.
-
-
-  4. Don't take (or keep) a job because you like the people. If you're a decent person, you'll find people you like (and who like you) at any job you take. More importantly, if you really like them, you will want them to invest in their "product," even if that means they won't be working with you any more. Take the job that makes you excited to get out of bed in the morning. If it doesn't exist, create it.
-
-
-
-
+1. "Job security" is a myth created by big companies to trap you in a boring and unchallenging job. You will sign an employment-at-will agreement at every job you take.
+2. Being good at what you do _does_ ensure that when that day comes that you're looking for work, you'll find (or create) it in short order. _That_ is job security.
+3. Strive to feel stupid. If you aren't regularly finding yourself uncomfortable with what you don't know, then you aren't pushing yourself hard enough. Don't get comfortable. See #1.
+4. Don't take (or keep) a job because you like the people. If you're a decent person, you'll find people you like (and who like you) at any job you take. More importantly, if you really like them, you will want them to invest in their "product," even if that means they won't be working with you any more. Take the job that makes you excited to get out of bed in the morning. If it doesn't exist, create it.
 
 ## Whew! That was a long rant.
-
 
 Yeah, longer than I thought it would be, actually. Thanks for sticking with me. We now return you to your regularly scheduled Ruby ramblings.

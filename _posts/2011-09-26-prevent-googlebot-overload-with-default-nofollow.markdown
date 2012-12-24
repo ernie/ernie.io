@@ -12,17 +12,13 @@ tags:
 
 Here's a quick tip to exert greater control over which parts of your site a search engine should crawl: modify your link_to helper to make links rel="nofollow" by default. It's easy:
 
-
+<!--more-->
 
 ## The Code
 
-
-
 Just add this to your app's application_helper:
 
-`
-    
-    
+```ruby
       def link_to(*args, &block;)
         unless block_given?
           html_options = args[2] || {}
@@ -40,29 +36,21 @@ Just add this to your app's application_helper:
     
         super(*args)
       end
-    
-
-`
+```
 
 Use WillPaginate? You may also want to add the following (adapted from [this StackOverflow post](http://stackoverflow.com/questions/4592489/adding-rel-nofollow-to-will-paginate-links-in-rails)):
 
-`
-    
-    
+```ruby
       def will_paginate(*args)
         options = args.extract_options!
         options[:renderer] = PaginationNoFollow unless options[:renderer] || options.delete(:follow)
         super(args.first, options)
       end
-    
-
-`
+```
 
 Set PaginationNoFollow up with an initializer:
 
-`
-    
-    
+```ruby
     require 'will_paginate/view_helpers/link_renderer'
     
     class PaginationNoFollow < WillPaginate::ViewHelpers::LinkRenderer
@@ -76,8 +64,6 @@ Set PaginationNoFollow up with an initializer:
         end
       end
     end
-    
-
-`
+```
 
 Now, all of your app's links will default to rel="nofollow", but obviously you will want _some_ of your links to be crawled. Just add :follow => true to the options hash of either link_to or will_paginate to opt-in specific links for search engine crawling.

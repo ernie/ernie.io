@@ -14,27 +14,20 @@ Something I've always loved about Ruby is that no matter how long I've been usin
 Let's say you want to enforce some kind of parameter formatting on an inherited method. You probably already know that you can write something like:
 
 
-    
-    
-    def my_nifty_method(value)
-      super(nifty_parameter_formatter(value))
-    end
-    
-
-
+```ruby
+def my_nifty_method(value)
+  super(nifty_parameter_formatter(value))
+end
+```
 
 But, did you know that you can also do this?
 
-
-    
-    
-    def my_nifty_method(value)
-      value = nifty_parameter_formatter(value)
-      super
-    end
-    
-
-
+```ruby
+def my_nifty_method(value)
+  value = nifty_parameter_formatter(value)
+  super
+end
+```
 
 I didn't, until I just gave it a try this evening, for giggles. I figured it might work for methods that mutate an object, like Array#unshift, but since variable assignment is creating a new reference, I just assumed I'd need to explicitly pass in my modified value. Chalk me up as pleasantly surprised! Since I don't ever remember seeing this information before, and a few quick Google searches turned up empty, I thought I'd share.
 
