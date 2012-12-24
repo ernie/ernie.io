@@ -12,11 +12,13 @@ tags:
 ---
 In a recent [discussion on the Rails-core mailing list](http://groups.google.com/group/rubyonrails-core/t/b692d489e0be09a), Joe Smith raised an issue that bothered me while I was working on my fork of Arel: predicate negation (not) has odd left-to-right readability. While only a minor annoyance, it did get me to spend some time tonight investigating a possible solution. This was when I got acquainted with Ruby 1.9′s BasicObject class, and more specifically, `BasicObject#!`.
 
+<!--more-->
+
 ## Operator overload!
 
 So, in Ruby 1.8, you could always overload most “operators.” I quote the word operators, because in Ruby, the reason you can overload them is because they’re actually implemented as methods on objects, not built-ins. For example:
 
-```ruby
+```irb
 ruby-1.8.7-p249 > 1.class
 => Fixnum
 ruby-1.8.7-p249 > 1.methods.grep /\+|-|\*|\/|<</
@@ -38,8 +40,8 @@ Sorry, but the exponent operator is out for repairs. Check back Tuesday.
 
 You get the idea. Object-oriented programming 101. So, under the hood, Ruby is just a little less picky about that whole “period before the method name” rule on some methods to make those methods feel like operators, but they’re methods all the same. Except for a few special cases. Like the logical not operator, for instance.
 
-```ruby
- ruby-1.8.7-p249 > fixnum.send('!')
+```irb
+ruby-1.8.7-p249 > fixnum.send('!')
 NoMethodError: undefined method `!' for 1:Fixnum
 ```
 
@@ -49,7 +51,7 @@ Sure enough, scan through the [documentation](http://ruby-doc.org/core/) for Rub
 
 Now, let’s have a look at the situation in Ruby 1.9.
 
-```ruby
+```irb
 ruby-head > 1.send('!')
 => false
 ruby-head > o = Object.new
@@ -105,7 +107,7 @@ Needless to say, since !self on a Predicate will always return another Predicate
 
 Anyway, with this change in place, we can now do the following on Ruby 1.9:
 
-```ruby
+```irb
  ruby-head > articles = Article.scoped.table
 => #<Arel::Table ...>
 ruby-head > Article.where(!articles[:title].eq('Hey!')).to_sql
@@ -117,7 +119,7 @@ You’ll notice that this is slightly different than what you would get in the p
 
 The end result is that double-negation of a predicate (or quadruple, for that matter) won’t continually add NOTs to the resulting SQL, and instead intelligently generates complement predicates as many levels deep as you go.
 
-```ruby
+```irb
 ruby-head > Article.where(!!!!!!articles[:title].eq('Hey!')).to_sql
 => "SELECT     \"articles\".* FROM       \"articles\"
     WHERE     (\"articles\".\"title\" = 'Hey!')"

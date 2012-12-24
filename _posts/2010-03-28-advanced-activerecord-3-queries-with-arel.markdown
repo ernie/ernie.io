@@ -17,7 +17,7 @@ If you’ve been playing with Rails 3, you might not know that aside from the do
 
 Let’s take a look at a few simple AR 3 query scenarios. First, the typical SQL fragment with substitutions:
 
-```ruby
+```irb
 ruby-1.9.1-p378 > a = Article.scoped
 => #<ActiveRecord::Relation:0x00000102319880 ...>
 
@@ -28,7 +28,7 @@ ruby-1.9.1-p378 > a.where('title like ?', '%welcome%').to_sql
 
 As you know, you can chain calls together to create more complex queries, and ActiveRecord won’t generate the full query until it needs to:
 
-```ruby
+```irb
 ruby-1.9.1-p378 > a.where('title like ?', '%welcome%').
     where('body like ?', '%greetings%').to_sql
 => "SELECT     \"articles\".* FROM       \"articles\"
@@ -38,7 +38,7 @@ ruby-1.9.1-p378 > a.where('title like ?', '%welcome%').
 
 This works because ActiveRecord::Relation is keeping track of the building blocks of your query behind the scenes in a bunch of arrays: @where_values, @having_values, and so on. Let’s see what that looks like:
 
-```ruby
+```irb
 ruby-1.9.1-p378 > a.where('title like ?', '%welcome%').
     where('body like ?', '%greetings%').where_values
 => ["title like '%welcome%'", "body like '%greetings%'"]
@@ -48,7 +48,7 @@ Hmm. Just an array of SQL fragments. Not very interesting. What if we use hash c
 
 ## All right now, wasn’t that fun? Let’s try something else!
 
-```ruby
+```irb
 ruby-1.9.1-p378 > a.where(:title => 'welcome', :body => 'greetings').where_values
 => [#<Arel::Predicates::Equality:0x000001020ee890 @operand1=<Attribute title>,
     @operand2="welcome">, #<Arel::Predicates::Equality:0x000001020ee778
@@ -57,8 +57,8 @@ ruby-1.9.1-p378 > a.where(:title => 'welcome', :body => 'greetings').where_value
 
 Arel::Predicates::Equality, huh? Now this is much more interesting. Of course, equality conditions, while useful, aren’t nearly so handy as some other SQL operations. A few of these, as with AR 2.x, are available by passing different types of values in the conditions hash, such as Arrays and Ranges:
 
-```ruby
- -1.9.1-p378 > a.where(:title => ['welcome', 'greetings'],
+```irb
+ruby-1.9.1-p378 > a.where(:title => ['welcome', 'greetings'],
     :created_at => 3.days.ago .. Time.now).where_values
 => [#<Arel::Predicates::In:0x00000102c43878 @operand1=<Attribute title>,
     @operand2=["welcome", "greetings"]>, #<Arel::Predicates::In:0x00000102c43798
@@ -97,7 +97,7 @@ This is cool. We’re building an Arel relation up using those @where_values ass
 
 The first is that any available Arel predicates can be plugged into the @where_values array. The simplest way to generate them is to chain off one of the predicate methods on an Arel::Attribute. You can do this like so:
 
-```ruby
+```irb
  ruby-1.9.1-p378 > a.where(
     a.table[:title].matches('%welcome%').
     or(a.table[:id].in([1,2,3])).
@@ -123,8 +123,8 @@ Of course, if my changes don’t make it in, I could always just make use of …
 
 This is probably obvious from the Relation code excerpt above, but **any object that responds to `to_sql` can be used in a where!**
 
-```ruby
- class Awesome < Arel::Predicates::Predicate
+```irb
+class Awesome < Arel::Predicates::Predicate
   def initialize(arel_attribute)
     @arel_attribute = arel_attribute
   end

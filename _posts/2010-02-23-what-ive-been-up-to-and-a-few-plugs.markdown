@@ -11,6 +11,8 @@ tags:
 
 So I've been really silent on here for quite some time, but I've been very busy. Despite the long period of inactivity, the blog continues to get quite a few hits, so I thought it time to update everyone on what's been happening.
 
+<!--more-->
+
 First, the personal stuff: For starters, I got married late last year. I now have a wonderful wife and an awesome stepdaughter, both of whom I love dearly.
 
 I also helped coordinate two moves, as I bought a home for my new family to live in. All of this activity fell around the Christmas holiday, give or take a week or two, so in retrospect: Yes, we were crazy to attempt all of that at once, and yes, it was totally worth it.
