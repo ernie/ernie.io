@@ -59,9 +59,12 @@ blockquote {
 }
 
 article {
-  border-bottom: 1px solid #777;
-  h1 { margin-bottom: 5px; }
-  time { float: right; }
+  header {
+    h1 { margin-bottom: 5px; }
+    time { float: right; }
+    p { margin: 0 }
+    border-bottom: 1px solid #ccc;
+  }
   &.excerpt {
     h1 {
       font-size: 21px;
@@ -69,11 +72,12 @@ article {
     }
   }
   footer {
+    border-top: 1px solid #ccc;
+    border-bottom: 3px double #ccc;
+    padding-top: 5px;
+    padding-bottom: 5px;
     margin-bottom: 5px;
     color: #777;
-    time {
-      font-size: 20px;
-    }
   }
 }
 

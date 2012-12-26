@@ -8,6 +8,9 @@ layout: default
     <time pubdate datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
   </header>
   {{ content }}
+  <footer>
+    Tagged: {{ page | tags }}
+  </footer>
   {% if page.comments %}
     <section id="disqus_thread"></section>
     <script type="text/javascript">
