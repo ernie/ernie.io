@@ -29,7 +29,7 @@ The answer is: it depends on what version of Ruby you're running.
 In recent 1.9.x versions of Ruby, you'll see that it returns 0, as you might
 initially have expected. In Ruby 1.8, you get a `-1` return value, which is the
 same as saying there's a splat parameter in the first position (side note:
-an arity of -*n*  means that there is a splat parameter in position *n*).
+an arity of `-n`  means that there is a splat parameter in position *n*).
 
 There's a rich history of discussion around precisely how Proc#arity should
 behave. On one hand, it's true that while a lambda is strict about the number
