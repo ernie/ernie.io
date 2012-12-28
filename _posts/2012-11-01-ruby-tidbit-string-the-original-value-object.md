@@ -7,6 +7,7 @@ title: 'Ruby Tidbit: String, the original value object'
 tags:
 - coding
 - ruby
+- tidbit
 ---
 
 Recently, a really great article was published over on the [Code Climate Blog](http://blog.codeclimate.com/). Titled ["7 Patterns to Refactor Fat ActiveRecord Models"](http://blog.codeclimate.com/blog/2012/10/17/7-ways-to-decompose-fat-activerecord-models/), it's a must read for everyone who works with Rails. If you haven't read it, go do so.

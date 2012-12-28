@@ -7,6 +7,7 @@ title: 'Ruby Tidbit: Super and Parameter Reassignment'
 tags:
 - coding
 - ruby
+- tidbit
 ---
 
 Something I've always loved about Ruby is that no matter how long I've been using it, it continues to surprise and delight me with neat little tricks. Here's one I was really surprised I never knew until now:
