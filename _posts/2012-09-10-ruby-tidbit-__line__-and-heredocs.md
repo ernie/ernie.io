@@ -30,6 +30,8 @@ TEXT
 # All done!
 ```
 
+<!--more-->
+
 The answer is obvious. Of course, it prints **13**.
 
 ## Wait, what?
