@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-10-18 22:05:59
 layout: post
 slug: you-should-write-a-ruby-gem
 title: You Should Write a Ruby Gem

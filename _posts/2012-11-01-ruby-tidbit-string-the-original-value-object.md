@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2012-11-01 01:03:15
 layout: post
 slug: ruby-tidbit-string-the-original-value-object
 title: 'Ruby Tidbit: String, the original value object'

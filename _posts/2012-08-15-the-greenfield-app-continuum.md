@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2012-08-15 14:01:25
 layout: post
 slug: the-greenfield-app-continuum
 title: The Greenfield App Continuum

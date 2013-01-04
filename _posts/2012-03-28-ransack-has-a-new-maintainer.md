@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2012-03-28 14:16:35
 layout: post
 slug: ransack-has-a-new-maintainer
 title: Ransack has a new maintainer!

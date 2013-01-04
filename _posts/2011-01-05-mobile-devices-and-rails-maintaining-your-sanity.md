@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-01-05 07:30:22
 layout: post
 slug: mobile-devices-and-rails-maintaining-your-sanity
 title: 'Mobile Devices and Rails: Maintaining your Sanity'

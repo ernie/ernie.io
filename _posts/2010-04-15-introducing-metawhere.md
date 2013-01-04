@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-04-15 21:10:59
 layout: post
 slug: introducing-metawhere
 title: Introducing MetaWhere

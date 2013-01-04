@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-05-15 14:25:00
 layout: post
 slug: heading-to-railsconf
 title: Heading to RailsConf!

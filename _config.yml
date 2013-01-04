@@ -4,8 +4,8 @@ redcarpet:
 permalink: pretty
 pygments: true
 title: Ernie Miller
+description: "No, I don't work in NYC, DC, or the valley, and I'm cool with that."
 url: http://erniemiller.org
-description: 'No, I don&#039;t work in NYC, DC, or the valley, and I&#039;m cool with that.'
 exclude:
 - Gemfile
 - Gemfile.lock

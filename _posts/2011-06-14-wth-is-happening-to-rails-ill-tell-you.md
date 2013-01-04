@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-06-14 08:00:49
 layout: post
 slug: wth-is-happening-to-rails-ill-tell-you
 title: '"WTH is happening to Rails?" I''ll tell you.'

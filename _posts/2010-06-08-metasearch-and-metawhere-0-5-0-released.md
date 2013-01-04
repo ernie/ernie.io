@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-06-08 19:29:36
 layout: post
 slug: metasearch-and-metawhere-0-5-0-released
 title: MetaSearch and MetaWhere 0.5.0 released!

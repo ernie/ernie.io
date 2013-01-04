@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-08-30 16:30:23
 layout: post
 slug: slow-mysql-query-ill-give-you-a-hint
 title: Slow MySQL query? I'll give you a hint.

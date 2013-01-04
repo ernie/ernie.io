@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2008-04-04 16:07:24
 layout: post
 slug: simplified-active-directory-authentication
 title: Simplified Active Directory User Authentication

@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-09-09 09:17:55
 layout: post
 slug: valium-0-4-0-released-now-with-100-more-english
 title: Valium 0.4.0 released, now with 100% more English

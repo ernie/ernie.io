@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-08-30 19:01:33
 layout: post
 slug: rails-3-0-release
 title: Rails 3.0 release!

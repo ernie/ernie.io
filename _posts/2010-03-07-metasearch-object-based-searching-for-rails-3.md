@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-03-07 20:18:22
 layout: post
 slug: metasearch-object-based-searching-for-rails-3
 title: MetaSearch, Object-based searching for Rails 3

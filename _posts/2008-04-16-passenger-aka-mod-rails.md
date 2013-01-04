@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2008-04-16 09:55:49
 layout: post
 slug: passenger-aka-mod-rails
 title: Passenger, AKA mod_rails

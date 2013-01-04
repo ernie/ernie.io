@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2012-11-29 11:48:08
 layout: post
 slug: ruby-tidbit-include-vs-extend-with-module-class-variables
 title: 'Ruby Tidbit: Include vs Extend with Module Class Variables'

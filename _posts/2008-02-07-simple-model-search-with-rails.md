@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2008-02-07 12:52:50
 layout: post
 slug: simple-model-search-with-rails
 title: Simple Model Search with Rails

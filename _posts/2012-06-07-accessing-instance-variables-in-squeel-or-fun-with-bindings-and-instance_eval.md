@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2012-06-07 00:45:36
 layout: post
 slug: accessing-instance-variables-in-squeel-or-fun-with-bindings-and-instance_eval
 title: Accessing Instance Variables in Squeel (or, Fun with Bindings and instance_eval)

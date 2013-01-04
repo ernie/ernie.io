@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2012-06-13 08:30:41
 layout: post
 slug: im-a-livingsocialite
 title: I'm a LivingSocialite!

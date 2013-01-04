@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-11-02 12:12:01
 layout: post
 slug: metawhere-is-about-to-get-func-y
 title: MetaWhere Is About To Get Func-y

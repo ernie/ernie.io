@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-04-03 17:42:48
 layout: post
 slug: metasearch-testers-wanted
 title: 'MetaSearch: Testers wanted'

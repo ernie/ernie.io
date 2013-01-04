@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2009-07-08 10:12:03
 layout: post
 slug: is-google-about-to-jump-the-shark
 title: Is Google about to jump the shark?

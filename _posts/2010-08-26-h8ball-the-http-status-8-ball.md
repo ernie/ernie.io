@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-08-26 19:41:45
 layout: post
 slug: h8ball-the-http-status-8-ball
 title: H8ball, the HTTP Status 8-ball

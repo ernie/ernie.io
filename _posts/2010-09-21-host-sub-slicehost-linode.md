@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-09-21 07:40:03
 layout: post
 slug: host-sub-slicehost-linode
 title: host.sub! /Slicehost/, 'Linode'

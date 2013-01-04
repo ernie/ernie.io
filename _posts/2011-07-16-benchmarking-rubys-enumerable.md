@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-07-16 16:43:19
 layout: post
 slug: benchmarking-rubys-enumerable
 title: Benchmarking Ruby's Enumerable

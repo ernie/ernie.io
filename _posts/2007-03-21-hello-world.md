@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2007-03-21 20:33:22
 layout: post
 slug: hello-world
 title: Hello, world.

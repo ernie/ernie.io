@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-07-09 07:37:58
 layout: post
 slug: uploadify-and-rails-3
 title: Uploadify and Rails 3

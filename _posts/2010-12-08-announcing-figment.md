@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-12-08 09:56:01
 layout: post
 slug: announcing-figment
 title: Announcing Figment!

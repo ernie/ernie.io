@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-02-23 15:34:05
 layout: post
 slug: what-ive-been-up-to-and-a-few-plugs
 title: What I've been up to, and a few plugs

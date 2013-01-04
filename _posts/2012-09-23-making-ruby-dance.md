@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2012-09-23 16:54:39
 layout: post
 slug: making-ruby-dance
 title: Making Ruby Dance!

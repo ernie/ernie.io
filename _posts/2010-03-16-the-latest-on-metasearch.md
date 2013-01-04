@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-03-16 20:15:33
 layout: post
 slug: the-latest-on-metasearch
 title: The latest on MetaSearch

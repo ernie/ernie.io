@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2008-03-31 10:32:06
 layout: post
 slug: why-us-networks-lag-behind
 title: Why U.S. Networks "Lag Behind"

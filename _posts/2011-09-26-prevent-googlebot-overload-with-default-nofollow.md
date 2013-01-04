@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-09-26 12:15:49
 layout: post
 slug: prevent-googlebot-overload-with-default-nofollow
 title: Prevent GoogleBot Overload with Default Nofollow

@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2012-04-11 09:13:30
 layout: post
 slug: squeel-now-has-a-wiki
 title: Squeel now has a wiki!

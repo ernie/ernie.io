@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-06-30 20:33:55
 layout: post
 slug: scoping-searches-with-metasearch
 title: Scoping Searches with MetaSearch

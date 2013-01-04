@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-12-12 18:44:23
 layout: post
 slug: textmate-2-rmate-awesome
 title: TextMate 2 + rmate = Awesome

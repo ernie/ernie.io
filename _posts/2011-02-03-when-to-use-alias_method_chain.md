@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-02-03 07:09:00
 layout: post
 slug: when-to-use-alias_method_chain
 title: When to use alias_method_chain

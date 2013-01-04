@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2010-04-26 20:30:47
 layout: post
 slug: metaupdates
 title: MetaUpdates

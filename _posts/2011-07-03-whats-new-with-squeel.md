@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-07-03 20:04:48
 layout: post
 slug: whats-new-with-squeel
 title: What's new with Squeel?

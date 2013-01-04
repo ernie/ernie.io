@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-01-27 22:08:09
 layout: post
 slug: attr_bucket-a-gem-for-your-lolrus-model
 title: attr_bucket, A Gem for Your Lolrus Model

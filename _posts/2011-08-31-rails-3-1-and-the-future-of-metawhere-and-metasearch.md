@@ -1,6 +1,5 @@
 ---
 comments: true
-date: 2011-08-31 14:19:11
 layout: post
 slug: rails-3-1-and-the-future-of-metawhere-and-metasearch
 title: Rails 3.1 and the future of MetaWhere and MetaSearch
