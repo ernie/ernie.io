@@ -31,7 +31,7 @@ First, I've updated check_boxes and collection_check_boxes to return an array of
             <%= check.box %>
             <%= check.label %>
           <% end %>
-          <br></br>
+          <br />
         <% end %>
       </p>
 ```

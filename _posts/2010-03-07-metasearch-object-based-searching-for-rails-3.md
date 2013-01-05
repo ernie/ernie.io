@@ -36,11 +36,11 @@ And in your view, something like this:
 ```erb
       <% form_for :search, @search, :html => {:method => :get} do |f| %>
         <%= f.label :title_contains %>
-        <%= f.text_field :title_contains %><br></br>
+        <%= f.text_field :title_contains %><br />
         <%= f.label :comments_created_at_greater_than, 'With comments after' %>
         <%= f.datetime_select :comments_created_at_greater_than,
-            :include_blank => true %><br></br>
-        
+            :include_blank => true %><br />
+
         <%= f.submit %>
       <% end %>
 ```

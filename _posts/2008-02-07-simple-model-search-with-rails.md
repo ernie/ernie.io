@@ -25,15 +25,15 @@ I wanted to be able to wrap my search form in a form_for against a Search model 
       <%= f.collection_select :offense_type_id, @offensetypes,
                               :id_before_type_cast, :name,
                               { :include_blank => true } %>
-      <br></br>
+      <br />
       <%= f.label :offense_level_id, "Level" %>
       <%= f.collection_select :offense_level_id, @offenselevels,
                               :id_before_type_cast, :name,
                               { :include_blank => true } %>
-      <br></br>
+      <br />
       <%= f.label :investigation_number, "Investigation #" %>
       <%= f.text_field :investigation_number %>
-      <br></br>
+      <br />
       <%= f.label :created_from, "Created after" %>
       <%= f.date_select :created_from, :order => [:month, :day, :year],
                         :include_blank => true %>
