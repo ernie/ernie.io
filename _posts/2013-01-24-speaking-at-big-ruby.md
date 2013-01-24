@@ -1,7 +1,7 @@
 ---
 comments: true
 layout: post
-title: Speaking at Big Ruby
+title: Speaking at Big Ruby (and Ruby Midwest!)
 tags:
 - speaking
 - conferences
@@ -19,3 +19,5 @@ on [Twitter](http://twitter.com/erniemiller) or here in the comments.
 
 Not able to make it to Big Ruby? I'll be giving the talk at another conference,
 to be announced as soon as the organizers make it public.
+
+\[Update: It's [Ruby Midwest](http://rubymidwest.com), on April 5th and 6th!]
