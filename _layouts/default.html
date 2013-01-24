@@ -6,6 +6,8 @@
     <meta name="author" content="Your Name" />
     <title>{{ page.title }} - {{ site.title }}</title>
     <link rel="stylesheet" href="/stylesheets/site.css" />
+    <script type="text/javascript" src="/javascripts/jquery.min.js"></script>
+    <script type="text/javascript" src="/javascripts/jquery.tweet.js"></script>
     {% include analytics.html %}
   </head>
   <body>
@@ -24,10 +26,6 @@
             Kentucky. This blog used to be called "metautonomo.us", which I
             thought was kind of clever, but nobody, including me, could type it.
             Lesson learned.
-          </p>
-          <p>
-            <a href="https://twitter.com/erniemiller" class="twitter-follow-button" data-show-count="false">Follow @erniemiller</a><br />
-            <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script><a href='http://coderwall.com/ernie'><img src='http://api.coderwall.com/ernie/endorsecount.png' /></a>
           </p>
         </section>
         <section>
@@ -54,6 +52,11 @@
             </a>
           </dl>
         </section>
+        <section id="tweets">
+          <h1>Tweets <a href="https://twitter.com/erniemiller" class="twitter-follow-button" data-show-count="false" data-show-screen-name="false" data-dnt="true">Follow @erniemiller</a>
+<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script></h1>
+          <div></div>
+        </section>
       </aside>
       <section id="content">
         {{ content }}
@@ -62,5 +65,16 @@
       </footer>
     </div> <!-- container -->
     {% include disqus_comment_count.html %}
+    <script type="text/javascript">
+      $(function(){
+        $('#tweets div').tweet({
+          fetch: 30,
+          count: 5,
+          filter: function(t) { return ! /^@\w+/.test(t.tweet_raw_text); },
+          username: 'erniemiller',
+          template: '<div class="tweet_text">{tweet_text_fancy}</div><div class="tweet_time"><a href="{tweet_url}" title="view tweet on twitter">{tweet_relative_time}</a></div>'
+        });
+      });
+    </script>
   </body>
 </html>
