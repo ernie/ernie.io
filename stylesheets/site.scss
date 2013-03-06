@@ -2,7 +2,7 @@
 ---
 
 @import "normalize";
-@import "ir_black";
+@import "solarized-dark";
 
 body {
   font-family: Georgia, Arial, sans-serif;
@@ -13,8 +13,13 @@ pre {
   border: 5px solid #ccc;
   padding: 10px;
   white-space: pre-wrap;
+  font-family: Monaco, "DejaVu Sans Mono", "Lucida Console", "Andale Mono", monospace;
   font-size: 12px;
   box-shadow: 5px 5px 5px #888;
+}
+
+code {
+  font-family: Monaco, "DejaVu Sans Mono", "Lucida Console", "Andale Mono", monospace;
 }
 
 a { text-decoration: none; color: #777; }
@@ -128,4 +133,6 @@ footer {
 #ernie_photo {
   float: left;
   margin: 5px 10px 0 0;
+  width: 64px;
+  height: 64px;
 }
