@@ -9,6 +9,8 @@ tags:
 - philosophy
 ---
 
+*[Update: You can now [view my talk on this subject](/2013/05/02/talk-the-most-important-optimization-happiness/).]*
+
 For a while now, I've had the tagline you see on this site's header as of this writing:
 
 > No, I don't work in NYC, DC, or the valley, and I'm cool with that.
