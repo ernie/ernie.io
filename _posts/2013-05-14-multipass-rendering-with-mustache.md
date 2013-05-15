@@ -55,7 +55,7 @@ Now you have a problem.
 
 ## Problem? What problem?
 
-"No biggie. I'm super-smart. I'll just supply mustache tags as values!"
+"No biggie. I'm super-smart. I'll just supply Mustache tags as values!"
 
 Great, let's try that:
 
@@ -197,7 +197,7 @@ end
 ```
 
 The various parts of your Mustache template are split into chunks of static
-content and mustache tags of various kinds:
+content and Mustache tags of various kinds:
 
 * **section** - `{{#person}}{{name}}{{/person}}`
 * **inverted_section** - `{{^person}}Nobody here!{{/person}}`
@@ -274,7 +274,7 @@ The rendered template would be:
 ```
 
 In Ruby, the dot is essentially an alias to the object's `to_s` method (or key),
-because the mustache parser creates "fetch" expressions that split the value
+because the Mustache parser creates "fetch" expressions that split the value
 inside the key on the "." character. When the generator encounters an empty
 array to fetch, it returns the Ruby code: `ctx[:to_s]` (where ctx is the current
 context in the stack).
@@ -342,7 +342,7 @@ class Multistache < Mustache
 end
 ```
 
-Now, let's create `MultistacheTemplate`, which will use our to-be-build custom
+Now, let's create `MultistacheTemplate`, which will use our to-be-built custom
 generator:
 
 ```ruby
@@ -425,7 +425,7 @@ end
 In other words, if the value returned from the context is a `Proc`, we want its
 return value to be treated as our special kind of template, and not the default
 Mustache one. If the value ends up as a `LaterContext` or `DotContext`, we want
-to render a string that corresponds to the mustache syntax for an "e_tag", to be
+to render a string that corresponds to the Mustache syntax for an "etag", to be
 rendered in a different pass.
 
 The other 3 tag types are handled similarly, with the interesting part being
