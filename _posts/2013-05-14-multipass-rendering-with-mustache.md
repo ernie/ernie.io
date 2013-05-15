@@ -140,7 +140,7 @@ What if we had an object that had any key we could ask for, and returned the
 template? Well, it wouldn't be that easy, since the object doesn't really know
 how it is being used. When you call `Mustache#render`, Mustache converts the
 object passed as the first parameter into a `Mustache::Template`, which is what
-actually does the rendering. If we take a look at `Mustache::Temaplate#render`,
+actually does the rendering. If we take a look at `Mustache::Template#render`,
 we can see how this happens:
 
 ```ruby
@@ -178,7 +178,7 @@ alias_method :to_s, :compile
 `Mustache::Generator` creates the aforementioned string of Ruby source from a
 tokenized version of your template, stepping through the tokens and firing
 events as they are encountered, SAX-style. This happens in
-`Mustache::Generator#compile!` (the root expression is a :multi containing an
+`Mustache::Generator#compile!` (the root expression is a `:multi` containing an
 array of other expressions):
 
 ```ruby
