@@ -96,11 +96,10 @@ If I've ever made any kind of positive impact on your life or work, whether it
 be through open source, writing, or otherwise, and you believe even a little bit
 in the mission I want to undertake, would you consider helping me get there?
 
-**Donations are tax-deductible. Please write "Ernie Miller, Kenya Medical &
-Counseling" in the memo field of the check or in an included note to ensure the
-funds are applied against my outstanding balance.**
-
-Please send to:
+**Donations are tax-deductible. Please make checks (Yes, checks. Ick, I know.
+But it's for a good cause!) payable to "Southeast Christian Church" and write
+"Ernie Miller, Kenya Medical & Counseling" in the memo field or in an included
+note and send to:**
 
     International Missions
     Southeast Christian Church
