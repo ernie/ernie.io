@@ -110,6 +110,8 @@ blockquote {
   }
 }
 
+.clear { clear: both; line-height: 0; height: 0; }
+
 #content {
   float: left;
   width: 720px;
@@ -119,7 +121,7 @@ article {
   header {
     h1 { margin-bottom: 5px; }
     time { float: right; }
-    p { margin: 0 }
+    p { margin: 0; }
     border-bottom: 1px solid #ccc;
   }
   &.excerpt {
