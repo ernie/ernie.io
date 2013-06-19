@@ -9,7 +9,7 @@ tags:
 ---
 
 As anyone who's seen my
-[talk on happiness](/2013/05/02/talk-the-most-important-optimization-happiness/),
+[talk on happiness](/2013/05/02/talk-the-most-important-optimization-happiness/)
 knows, I've learned plenty of lessons the hard way. Sometimes it's hard to know
 what you truly appreciate until you don't have it, or to know what you're
 missing, until you experience it. So, with that said, I present to you a short
