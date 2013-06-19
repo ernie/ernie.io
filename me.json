@@ -5,6 +5,12 @@
     "state": "Kentucky",
     "country": "US"
   },
+  "presence": {
+    "web": ["http://erniemiller.org", "http://ernie.io"]
+    "twitter": "erniemiller",
+    "github": "ernie",
+    "skype": "ernie.io"
+  },
   "occupation": {
     "company": "LivingSocial",
     "title": "Lead Software Engineer"
