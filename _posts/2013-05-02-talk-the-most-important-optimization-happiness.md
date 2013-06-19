@@ -5,6 +5,7 @@ title: 'Talk: "The Most Important Optimization: Happiness"'
 tags:
 - speaking
 - conferences
+- happiness
 ---
 
 Recently, I saw Ashe Dryden's excellent

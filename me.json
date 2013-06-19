@@ -1,0 +1,38 @@
+{
+  "name": "Ernie Miller",
+  "location": {
+    "city": "Louisville",
+    "state": "Kentucky",
+    "country": "US"
+  },
+  "occupation": {
+    "company": "LivingSocial",
+    "title": "Lead Software Engineer"
+  },
+  "happiness": {
+    "occupational": [
+      {"type": "environment", "name": "remote-friendly", "value": 10},
+      {"type": "environment", "name": "trusts employees", "value": 10},
+      {"type": "environment", "name": "strong leadership", "value": 8},
+      {"type": "environment", "name": "team culture", "value": 7},
+      {"type": "environment", "name": "compensation/benefits", "value": 6},
+      {"type": "environment", "name": "schedule flexibility", "value": 4},
+      {"type": "environment", "name": "office location", "value": 2},
+      {"type": "environment", "name": "invasive contract", "value": -8},
+      {"type": "environment", "name": "deep hierarchy", "value": -10},
+      {"type": "environment", "name": "rigid roles", "value": -10},
+      {"type": "activity", "name": "problem solving", "value": 10},
+      {"type": "activity", "name": "evangelism/speaking", "value": 9},
+      {"type": "activity", "name": "shipping code", "value": 9},
+      {"type": "activity", "name": "writing", "value": 8},
+      {"type": "activity", "name": "leadership", "value": 8},
+      {"type": "activity", "name": "teaching", "value": 7},
+      {"type": "activity", "name": "research", "value": 5},
+      {"type": "activity", "name": "meetings", "value": -7},
+      {"type": "activity", "name": "management", "value": -8},
+      {"type": "activity", "name": "on-call", "value": -9},
+      {"type": "activity", "name": "busy work", "value": -10}
+    ],
+    "personal": []
+  }
+}

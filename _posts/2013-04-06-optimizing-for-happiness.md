@@ -5,6 +5,7 @@ title: Optimizing for Happiness
 tags:
 - speaking
 - conferences
+- happiness
 ---
 
 While I was on my way to [Ruby Midwest](http://rubymidwest.com) on Thursday,
