@@ -89,27 +89,6 @@ blockquote {
   }
 }
 
-#tweets {
-  iframe.twitter-follow-button {
-    float: right;
-  }
-  ul.tweet_list {
-    margin: 0;
-    padding: 0;
-    list-style-type: none;
-    li {
-      width: 200px;
-      margin: 0;
-      padding: 5px 0;
-      border-bottom: 1px solid #ccc;
-    }
-    .tweet_time {
-      margin-top: 5px;
-      text-align: right;
-    }
-  }
-}
-
 .clear { clear: both; line-height: 0; height: 0; }
 
 #content {
