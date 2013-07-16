@@ -75,6 +75,6 @@ long-term harm to itself. Be sure to set a reasonable lock-out on the
 administration of overtime, so that your company sets realistic goals and
 achieves sustainable success.
 
-Don't let your company to mask the pain for so long that it wakes up one day and
+Don't let your company mask the pain for so long that it wakes up one day and
 finds itself in septic shock or missing an appendage. That missing appendage
 may well include a burnt-out you.
