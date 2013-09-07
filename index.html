@@ -3,7 +3,9 @@ layout: default
 ---
 
 {% for post in site.posts limit: 15 %}
-  {% include excerpt.html %}
+  <article class="excerpt">
+    {% include excerpt.html %}
+  </article>
 {% endfor %}
 
 <p>Looking for a previous post? Check <a href="/archives/">the archives</a>.</p>
