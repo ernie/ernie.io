@@ -66,7 +66,7 @@ I've come to one conclusion: If my next job is a poor fit, it won't be because I
 only had a few options to choose from. It'll be for one of two reasons:
 
 1. I chose poorly. This would also be the case if I joined a company that
-   misrepresented itself, since choosing to work with liars always a poor
+   misrepresented itself, since choosing to work with liars is always a poor
    choice.
 2. I'm simply *not good enough* to get the job I want.
 
