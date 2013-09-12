@@ -18,7 +18,8 @@ interesting exercise. I gave myself a 5 minute limit so I wouldn't overthink it,
 and this is what I came up with:
 
 > If you use Rails, you're probably already using at least
-> [a few lines of code I wrote](http://contributors.rubyonrails.org/contributors/ernie-miller/commits).
+> [a few lines](http://contributors.rubyonrails.org/contributors/ernie-miller/commits)
+> [of code I wrote](https://github.com/rails/arel/commits?author=ernie).
 > I truly love writing code in Ruby, but can occasionally be persuaded to hack
 > in other languages. I speak on
 > [technical topics](/2013/05/22/talk-an-intervention-for-activerecord/) and
