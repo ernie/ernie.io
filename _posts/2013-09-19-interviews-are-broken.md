@@ -17,6 +17,8 @@ Through this process, I've grown to recognize a couple of important things:
 
 I want to spend a little bit of time unpacking why I think that second thing.
 
+<!--more-->
+
 ## I Am Special
 
 Don't take that the wrong way. You're special, too. But the standard interview
