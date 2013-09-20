@@ -124,3 +124,7 @@ Is it possible I've missed out on a great opportunity because of this? Yes, but
 I'm OK with that risk. If a company isn't making efforts to recognize you as an
 individual during the interview process, an accepted offer letter isn't going
 to promote you to personhood.
+
+[Update: Enjoy this article? Check out what my friend
+[Ben Scofield](http://benscofield.com) has to
+[say on the topic](http://benscofield.com/on-valuing-people/) as well.]
