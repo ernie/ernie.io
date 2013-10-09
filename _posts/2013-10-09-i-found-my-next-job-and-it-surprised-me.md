@@ -133,4 +133,4 @@ I'm super-psyched to see what's in store for me at Appriss. And if it took a
 nationwide search to draw the contrasts that made this fit obvious for me, then
 I'd definitely do it all again.
 
-*Here's to "my next job!"*
+Here's to "my next job!"
