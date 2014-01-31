@@ -47,7 +47,7 @@ difference in effort between *thinking about* our domain model and actually
 *coding it!*
 
 And so it was that I began doing inside-out TDD of an application with complex
-complex requirements, yet spent the first two weeks without ever typing
+requirements, yet spent the first two weeks without ever typing
 "`< ActiveRecord::Base`".
 
 Each object in my new Rails app's app/models directory started its life as a
