@@ -8,13 +8,13 @@ tags:
 - coding
 ---
 Recently, my friend [Kinsey Ann Durham](https://twitter.com/KinseyAnnDurham)
-asked if I'd be willing to be a mentor for gSchool. I agreed, despite being
-unsure what to expect. I've never mentored someone in a "dev bootcamp" before.
-Yesterday, she introduced me to
-[Kaylee Edmonson](https://twitter.com/KayleeEdmonson), who I'll be mentoring
-for the next 6 months. Kaylee asked if I had any advice for "a non-programmer
-entering the programming world," and I wanted to share my response to that
-question here.
+asked if I'd be willing to be a mentor for [gSchool](https://www.gschool.it/).
+I agreed, despite being unsure what to expect. I've never mentored someone in a
+"dev bootcamp" before.  Yesterday, she introduced me to [Kaylee
+Edmonson](https://twitter.com/KayleeEdmonson), who I'll be mentoring for the
+next 6 months. Kaylee asked if I had any advice for "a non-programmer entering
+the programming world," and I wanted to share my response to that question
+here.
 
 <!--more-->
 
