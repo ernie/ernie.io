@@ -31,10 +31,6 @@ faint of heart.
 
 <!--more-->
 
-<div class="speakerrate-widget">
-  <script src="http://speakerrate.com/talks/22221/widget.js" id="speakerrate-widget-22221"></script>
-</div>
-
 <iframe width="718" height="435" src="http://www.youtube.com/embed/yuh9COzp5vo" frameborder="0" allowfullscreen></iframe>
 
 <script async class="speakerdeck-embed" data-id="eeb225f094480130ceff62d24062172a" data-ratio="1.33333333333333" src="//speakerdeck.com/assets/embed.js"></script>
