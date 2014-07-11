@@ -21,7 +21,9 @@ Turns out that it wasn't as simple as I expected, as the information that was
 out there was mostly geared towards experienced Erlangers (which I am not), and
 seems to assume you want to run your own SNMP agent (which I do not). As such,
 I thought I'd contribute what I've learned.
+
 <!--more-->
+
 ## Erlang's Opinionated About SNMP
 
 We might expect that using the `snmp` app would be as simple as adding the
