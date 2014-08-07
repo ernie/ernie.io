@@ -23,13 +23,28 @@ code {
   font-size: 12px;
 }
 
-a { text-decoration: none; color: #777; }
+a { text-decoration: none; color: #44f; }
 a:hover { text-decoration: underline; }
 
 blockquote {
   border-left: 3px solid #777;
   padding-left: 15px;
   font-style: italic;
+}
+
+.button {
+  display: block-inline;
+  font-weight: bold;
+  padding: 0.4em;
+  background: #44f;
+  color: #fff;
+  border-radius: 0.3em;
+  box-shadow: 2px 2px 5px #888888;
+  transition: box-shadow 0.5s ease;
+  &:hover {
+    text-decoration: none;
+    box-shadow: 5px 5px 5px #888888;
+  }
 }
 
 #container {
@@ -44,6 +59,28 @@ blockquote {
   h1 { font-size: 48px; font-weight: normal; }
   h2 { font-size: small; font-weight: normal; }
   a { color: #000; }
+  nav {
+    float: right;
+    padding: 3px;
+    background: #000;
+    color: #fff;
+    a { color: #fff; }
+    border-top-left-radius: 0.5em;
+    border-top-right-radius: 0.5em;
+    ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      li {
+        display: inline;
+        padding: 0 10px;
+        margin: 0;
+      }
+      li+li {
+        border-left: 1px solid #999;
+      }
+    }
+  }
 }
 
 #sidebar {

@@ -2,8 +2,12 @@
 comments: true
 layout: post
 title: 'Keynote: "That''s Not Very Ruby of You"'
+talk: "That's Not Very Ruby of You"
+conference: RubyConf 2013
 tags:
 - speaking
+- talk
+- keynote
 - conferences
 ---
 

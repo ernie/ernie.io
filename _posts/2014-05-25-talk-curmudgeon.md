@@ -2,8 +2,10 @@
 comments: true
 layout: post
 title: 'Talk: "Curmudgeon"'
+talk: Curmudgeon
+conference: RailsConf 2014
 tags:
-- speaking
+- talk
 - conferences
 ---
 

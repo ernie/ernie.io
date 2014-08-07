@@ -4,6 +4,7 @@ layout: post
 title: Speaking at RailsConf!
 tags:
 - speaking
+- upcoming-talk
 - conferences
 - railsconf
 ---

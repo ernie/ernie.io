@@ -1,0 +1,47 @@
+---
+layout: default
+---
+
+<article>
+  <header>
+    <h1>Talks</h1>
+  </header>
+
+  <p>
+    I've been speaking since I was about a year old, but only doing conference
+    speaking since 2013, when I finally made a
+    <a href="/2013/01/01/my-new-years-resolution-is-speaking/">New Year's
+      resolution</a> to start doing so. Apparently, an accountability partner
+     was all it took. Yes, I named "everyone on the Internet" my accountability
+     partner, because apparently I suck at boundaries.
+  </p>
+
+  <p>
+    Anyway, I've been blessed with the opportunity to speak at a number of
+    conferences and user groups since then. When I speak on a new topic, I post
+    videos and slides once they're made available. As I do so, they'll show up
+    in the list below.
+  </p>
+
+  <p>
+    I'd probably enjoy speaking at your event, too, but there's only one way to
+    find out:
+  </p>
+  <p>
+    <a href='&#109;ail&#116;o&#58;e%72n&#105;&#101;+%73pe&#37;61king&#64;e%7&#50;n&#105;e&#109;%69%6Cler&#46;%6Frg' class="button">contact me!</a>
+  </p>
+
+  <h2>Published Talks:</h2>
+  <ul>
+  {% for post in site.posts %}
+    {% if post.tags contains 'talk' %}
+      <li>
+        <a href="{{post.url}}">{{post.talk}}</a>, {{post.conference}}
+        {% if post.tags contains 'keynote' %}
+          (Keynote)
+        {% endif %}
+      </li>
+    {% endif %}
+  {% endfor %}
+  </ul>
+</article>

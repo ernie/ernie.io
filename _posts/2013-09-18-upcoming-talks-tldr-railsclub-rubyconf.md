@@ -4,6 +4,7 @@ layout: post
 title: Upcoming Talks! (TLDR; RailsClub, RubyConf)
 tags:
 - speaking
+- upcoming-talk
 - conferences
 ---
 

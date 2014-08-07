@@ -2,8 +2,11 @@
 comments: true
 layout: post
 title: 'Talk: "The Most Important Optimization: Happiness"'
+talk: "The Most Important Optimization: Happiness"
+conference: Ruby Midwest 2013
 tags:
 - speaking
+- talk
 - conferences
 - happiness
 ---

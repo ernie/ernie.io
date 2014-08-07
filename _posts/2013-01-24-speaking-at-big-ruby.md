@@ -5,6 +5,7 @@ title: Speaking at Big Ruby (and Ruby Midwest!)
 tags:
 - speaking
 - conferences
+- upcoming-talk
 ---
 
 In what has to be my most successful

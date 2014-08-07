@@ -2,8 +2,11 @@
 comments: true
 layout: post
 title: 'Talk: "An Intervention for ActiveRecord"'
+talk: An Intervention for ActiveRecord
+conference: RailsConf 2013
 tags:
 - speaking
+- talk
 - conferences
 ---
 
