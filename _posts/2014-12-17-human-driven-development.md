@@ -317,7 +317,7 @@ to prove it:
 > and our context, and that can activate different areas of our brain. If the
 > answer wasn't in the part of the brain we were using, it might be in another.
 > If we're lucky, in the next context we may hear or see something that
-> relates&emdash;distantly&emdash;to the problem that we had temporarily put
+> relates&mdash;distantly&mdash;to the problem that we had temporarily put
 > aside.
 >
 > &mdash; R. Keith Sawyer
