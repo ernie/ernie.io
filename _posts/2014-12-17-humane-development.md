@@ -1,12 +1,18 @@
 ---
 comments: true
 layout: post
-title: Human-Driven Development
+title: Humane Development
 tags:
 - coding
 - life
 - philosophy
+alias: [2014/12/17/human-driven-development/]
 ---
+
+[Update: This post (and the philosophy it described) was formerly titled
+Human-Driven Development, but I've since realized that Humane Development is a
+better term to describe its goals, so it's been updated accordingly]
+
 Since taking on my role at [nVisium](https://nvisium.com), I've been given wide
 latitude to influence company culture in ways I haven't experienced before. This
 is a great thing, but it means that if I'm unhappy with how things are going
@@ -14,7 +20,7 @@ from a culture standpoint, there's a pretty good chance that I'm directly to
 blame.
 
 That's a lot of pressure, so I've been doing a lot of thinking. The bulk of my
-thoughts keep relating back to something I'm calling "Human-Driven Development."
+thoughts keep relating back to something I'm calling "Humane Development."
 I'd like to share those thoughts with you, since you are (most likely) a human.
 
 <!--more-->
@@ -22,13 +28,13 @@ I'd like to share those thoughts with you, since you are (most likely) a human.
 ## What's in a name?
 
 As we all know, naming things is hard. It feels like all the good names are
-taken. The term "Human-Driven Development" is no different, and a quick search
+taken. The term "Humane Development" is no different, and a quick search
 yielded a handful of different uses for the term.
 
 I don't care if it's taken. I can't think of a name that better embodies what
 I'm trying to say.
 
-**Human-Driven Development, to me, means the acknowledgement that we are humans
+**Humane Development, to me, means the acknowledgement that we are humans
 working with humans to develop software for the benefit of humans.**
 
 It sounds trite, doesn't it? It may be easier to explain why I think it's
@@ -66,7 +72,7 @@ The notion of hustle-as-a-virtue is one of the most damaging memes afflicting
 software developers today. It seeks to trade unsustainable tactics and pace for
 outsize payoffs, racking up debt, both relational and restful, in the process.
 
-Human-Driven Development, on the other hand, says that the ends don't justify
+Humane Development, on the other hand, says that the ends don't justify
 the means.
 
 ## It's Not a Sprint, It's a Marathon
@@ -152,7 +158,7 @@ in phases, then do so. It's the right thing to do for them.
 ## Crunch Mode is a Production Error
 
 **It's better to have an environment in which heroes are not needed than a team
-full of heroes.** As such, when crunch mode becomes necessary, a Human-Driven
+full of heroes.** As such, when crunch mode becomes necessary, a Humane
 Development shop considers it a production error. Whether a failure of systems,
 processes, or communication, a post-mortem analysis should be conducted to find
 out how it came to crunch mode, and what can be done to prevent the problem from
@@ -161,7 +167,7 @@ happening again, as it would for any other error affecting production.
 ## Be Skeptical of Named Development Processes
 
 I realize the irony of a heading encouraging skepticism toward named development
-processes in a post titled "Human-Driven Development." I'm okay with it. You
+processes in a post titled "Humane Development." I'm okay with it. You
 should be skeptical of HDD, too.
 
 My friend [Chad Fowler](https://twitter.com/chadfowler) recently wrote an
@@ -243,7 +249,7 @@ that they have the ability to change the situation.
 
 You may think "well, sure, they can always quit if they don't like their job,"
 but that's a pretty poor option. Software development is an amazing job that
-naturally offers a ton of flexibility. Human-Driven Development encourages
+naturally offers a ton of flexibility. Humane Development encourages
 developers to work:
 
 * when they want to
@@ -322,7 +328,7 @@ to prove it:
 >
 > &mdash; R. Keith Sawyer
 
-Because of this, we're *all* pretty much *always* working. In Human-Driven
+Because of this, we're *all* pretty much *always* working. In Humane
 Development, we should recognize that. Instead of striving to be constantly
 visible, we should focus on being available. If there's an emergency, team
 members should know who to contact, and how (hint: it's not e-mail). Protect one
@@ -341,7 +347,7 @@ mean they should have.
 
 ## Summary
 
-Human-Driven Development values:
+Humane Development values:
 
 * sustainability over speed
 * communication over colocation
