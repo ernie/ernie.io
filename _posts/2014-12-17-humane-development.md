@@ -168,7 +168,7 @@ happening again, as it would for any other error affecting production.
 
 I realize the irony of a heading encouraging skepticism toward named development
 processes in a post titled "Humane Development." I'm okay with it. You
-should be skeptical of HDD, too.
+should be skeptical of Humane Development, too.
 
 My friend [Chad Fowler](https://twitter.com/chadfowler) recently wrote an
 [article](http://chadfowler.com/blog/2014/11/25/the-curse-of-a-name-how-to-kill-a-good-idea/)
