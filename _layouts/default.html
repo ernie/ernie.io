@@ -40,6 +40,19 @@
         <section>
           <a href="/archives/" title="Archives">View the archives</a>
         </section>
+        <section id="lets-talk">
+          <h1>Let's Talk!</h1>
+          <dl>
+            {% for talk in site.data.upcoming_talks %}
+              <dt>{{ talk.dates }}</dt>
+              <dd>
+                <a href="{{talk.url}}">{{ talk.conference }}</a>
+                <em>{{ talk.location }}</em>
+              </dd>
+            {% endfor %}
+          </dl>
+          <a href="/talks">Past talks...</a>
+        </section>
         <section id="links">
           <h1>Links</h1>
           <dl>

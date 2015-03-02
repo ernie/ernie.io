@@ -96,6 +96,13 @@ blockquote {
   }
 }
 
+#lets-talk {
+  h1 a { font-size: 10px; color: #000; }
+  dt { font-weight: bold; margin-top: 5px; }
+  dd { margin-left: 0px; margin-top: 3px; }
+  em { display: block; clear: left; color: #555; }
+}
+
 #links dl {
   dt {
     float: left;
