@@ -1,7 +1,7 @@
 ---
 comments: true
 layout: post
-title: "Speaking: Ruby on Ales, MWRC, RailsConf, and Full Stack Fest!"
+title: "Speaking: Ruby on Ales, MWRC, Ancient City Ruby, RailsConf, and Full Stack Fest!"
 tags:
 - speaking
 - upcoming-talk
