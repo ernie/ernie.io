@@ -19,7 +19,8 @@ something that's become really important to me lately: [Humane
 Development](http://erniemiller.org/2014/12/17/humane-development/).
 
 I realize it's late notice, so if I don't see you there, maybe we can catch up
-at [RailsConf](http://railsconf.com)?
+at [Ancient City Ruby](http://www.ancientcityruby.com) or
+[RailsConf](http://railsconf.com)?
 
 Lastly, I'll be heading to beautiful Barcelona in September for
 [Full Stack Fest](http://fullstackfest.com)! I won't be speaking directly about
