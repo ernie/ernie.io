@@ -43,9 +43,8 @@ faces in our community *before* they become our next conference speakers.
 
 Think I'm making a stretch? [Liz Certa](https://twitter.com/Gogglor_Smash), a
 friend of mine from Louisville, was an opportunity scholar at RubyConf 2014, and
-only 5 months later here she is speaking on the a much-needed topic of
-diversity, the very thing the opportunity scholar program is designed to
-foster!
+only 5 months later here she is speaking on the much-needed topic of diversity,
+the very thing the opportunity scholar program is designed to foster!
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/VAYbUEViW-I" frameborder="0" allowfullscreen></iframe>
 
