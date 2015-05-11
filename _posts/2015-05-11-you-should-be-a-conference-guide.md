@@ -81,7 +81,7 @@ created Rails, so he's kind of a big deal."
 keynote, Kristin leaned over to me and said something along the lines of "Oh my
 gosh, I thought you were joking. He's actually the guy who created Rails!"
 
-It refreshing to be reminded that we are only one small corner of an industry
+It's refreshing to be reminded that we are only one small corner of an industry
 that is one small corner of this big and wonderful world, and the things and
 people we assume are common knowledge, aren't.
 
