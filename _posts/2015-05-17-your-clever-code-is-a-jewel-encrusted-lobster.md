@@ -85,7 +85,7 @@ appreciate its worth?
 
 Only they don't. It's too clever for its own good. It's priced itself out of the
 marketplace of ideas. It might be interesting as a curiosity, but my "clever"
-code doesn't really exist to be accessible to others, but to make me feel good
+code doesn't really exist to be useful to others, but to make me feel good
 about myself.
 
 **In the end, I realized that our clever code is a jewel-encrusted lobster: we
