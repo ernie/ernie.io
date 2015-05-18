@@ -38,7 +38,7 @@ behind us. I watched as they, too, slowed down to look at Lobby. We humans are
 a suggestible lot.
 
 On the day I was leaving, I asked my friend
-[Barret](https://twitter.com/barretclark) to make one last trek to visit Lobby
+[Barrett](https://twitter.com/barrettclark) to make one last trek to visit Lobby
 with me, where he snapped this great photo of us expressing our mutual
 appreciation (Lobby's pointing at me, too!):
 
