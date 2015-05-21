@@ -90,3 +90,15 @@ about myself.
 
 **In the end, I realized that our clever code is a jewel-encrusted lobster: we
 might think it's fancy, but it's really just shellfish.**
+
+---
+
+*Update: NOW EVERYONE CAN HAVE A LOBBY OF THEIR VERY OWN! Lobby is now
+available as a clear vinyl sticker!*
+
+![Lobby, the sticker](/assets/2015/lobby-sticker.png)
+
+*If you want one, find me at a conference, and I'd be happy to give you one.
+Or, if you just can't wait, you can order one
+[here](https://www.stickermule.com/marketplace/5621-lobby-the-jewel-encrusted-lobster)!*
+
