@@ -19,8 +19,8 @@ So, here are the settings I use and recommend:
 # config/application.rb
 
 config.generators do |g|
-  g.assets         = false
-  g.helper         = false
+  g.assets = false
+  g.helper = false
 end
 
 config.action_controller.include_all_helpers = false
