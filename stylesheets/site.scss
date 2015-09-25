@@ -53,18 +53,32 @@ blockquote {
 }
 
 #site_header {
-  padding-bottom: 10px;
-  border-bottom: 1px solid #000;
-  h1, h2 { margin: 0; }
+  position: relative;
+  background-color: #000;
+  background-image: url("/assets/images/banner.jpg");
+  background-repeat: no-repeat;
+  background-size: 940px 240px;
+  padding-top: 40px;
+  color: #fff;
+  height: 200px;
+  h1, h2 { margin: 0 20px; }
   h1 { font-size: 48px; font-weight: normal; }
-  h2 { font-size: small; font-weight: normal; }
-  a { color: #000; }
+  h2 {
+    font-size: small;
+    font-weight: normal;
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+  }
+  a { color: #fff; }
   nav {
-    float: right;
+    position: absolute;
+    bottom: 0;
+    right: 10px;
     padding: 3px;
-    background: #000;
-    color: #fff;
-    a { color: #fff; }
+    background: #fff;
+    color: #000;
+    a { color: #000; }
     border-top-left-radius: 0.5em;
     border-top-right-radius: 0.5em;
     ul {
