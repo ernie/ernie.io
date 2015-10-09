@@ -23,6 +23,6 @@ away with a different perspective on how you build software.
 
 <!--more-->
 
-<iframe width="718" height="435" src="http://www.youtube.com/embed/7MeBuDLbF98" frameborder="0" allowfullscreen></iframe>
+<iframe width="718" height="435" src="//www.youtube.com/embed/7MeBuDLbF98" frameborder="0" allowfullscreen></iframe>
 
 <script async class="speakerdeck-embed" data-id="9b01f04e33b44bdb8a3dc3fe8d5e44bb" data-ratio="1.33333333333333" src="//speakerdeck.com/assets/embed.js"></script>

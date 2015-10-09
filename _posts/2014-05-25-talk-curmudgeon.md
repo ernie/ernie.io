@@ -26,6 +26,6 @@ Turns out, the decisions that Rails made for us had consequences.
 
 <!--more-->
 
-<iframe width="718" height="435" src="http://www.youtube.com/embed/uDLtgjx5_Ss" frameborder="0" allowfullscreen></iframe>
+<iframe width="718" height="435" src="//www.youtube.com/embed/uDLtgjx5_Ss" frameborder="0" allowfullscreen></iframe>
 
 <script async class="speakerdeck-embed" data-id="8dd10ca0af6c013157f056ebe6298001" data-ratio="1.77777777777778" src="//speakerdeck.com/assets/embed.js"></script>

@@ -34,6 +34,6 @@ faint of heart.
 
 <!--more-->
 
-<iframe width="718" height="435" src="http://www.youtube.com/embed/yuh9COzp5vo" frameborder="0" allowfullscreen></iframe>
+<iframe width="718" height="435" src="//www.youtube.com/embed/yuh9COzp5vo" frameborder="0" allowfullscreen></iframe>
 
 <script async class="speakerdeck-embed" data-id="eeb225f094480130ceff62d24062172a" data-ratio="1.33333333333333" src="//speakerdeck.com/assets/embed.js"></script>

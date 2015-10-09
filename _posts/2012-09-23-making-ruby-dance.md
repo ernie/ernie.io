@@ -15,7 +15,7 @@ I just got back from Ruby Hoedown 2012, and it was even more fun than last year.
 
 <!--more-->
 
-<iframe width="640" height="360" src="http://www.youtube.com/embed/so8-u4F6K5s" frameborder="0" allowfullscreen></iframe>
+<iframe width="640" height="360" src="//www.youtube.com/embed/so8-u4F6K5s" frameborder="0" allowfullscreen></iframe>
 
 Code: [here](https://gist.github.com/3772859) and [here](https://gist.github.com/3772848)
 Slides: [here](https://speakerdeck.com/u/erniemiller/p/making-ruby-dance)

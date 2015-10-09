@@ -23,6 +23,6 @@ Is that it, then? Has Ruby entered its twilight years?
 
 <!--more-->
 
-<iframe width="718" height="435" src="http://www.youtube.com/embed/EgjJYkuV0Sc" frameborder="0" allowfullscreen></iframe>
+<iframe width="718" height="435" src="//www.youtube.com/embed/EgjJYkuV0Sc" frameborder="0" allowfullscreen></iframe>
 
 <script async class="speakerdeck-embed" data-id="6a6b91b052640132b9b762e7bb117668" data-ratio="1.77777777777778" src="//speakerdeck.com/assets/embed.js"></script>
