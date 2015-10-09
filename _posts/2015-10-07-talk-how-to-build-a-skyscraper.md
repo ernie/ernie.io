@@ -10,7 +10,7 @@ tags:
 ---
 
 **Conference**: [Full Stack Fest 2015](http://fullstackfest.com)  
-**Location**: Barcelona, Spain
+**Location**: Barcelona, Spain  
 **Dates**: 9/1/2015 - 9/5/2015
 
 Since 1884, humans have been building skyscrapers. This means that we had 6
