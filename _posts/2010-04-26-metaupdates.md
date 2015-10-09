@@ -15,7 +15,7 @@ tags:
 
 ## MetaSearch
 
-It's been a few weeks since [my last update on MetaSearch](http://erniemiller.org/2010/04/03/metasearch-testers-wanted/), but that doesn't mean there's been no new progress. Hot on the heels of being featured in a [talk](http://www.slideshare.net/tsechingho/modelsearch) by Tse-Ching Ho at Rubyconf Taiwan, a new release of MetaSearch incorporates the following changes.
+It's been a few weeks since [my last update on MetaSearch](/2010/04/03/metasearch-testers-wanted/), but that doesn't mean there's been no new progress. Hot on the heels of being featured in a [talk](http://www.slideshare.net/tsechingho/modelsearch) by Tse-Ching Ho at Rubyconf Taiwan, a new release of MetaSearch incorporates the following changes.
 
 ## Checkboxy changes
 
@@ -63,7 +63,7 @@ Head on over to [the docs](http://rdoc.info/projects/ernie/meta_search/) for the
 
 ## MetaWhere
 
-Since [MetaWhere's introduction](http://erniemiller.org/2010/04/15/introducing-metawhere/), I've been busy tweaking it to make it more helpful. Here's what I've come up with.
+Since [MetaWhere's introduction](/2010/04/15/introducing-metawhere/), I've been busy tweaking it to make it more helpful. Here's what I've come up with.
 
 ## More finger-saving goodness
 

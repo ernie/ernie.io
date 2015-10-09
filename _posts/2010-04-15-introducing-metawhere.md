@@ -18,7 +18,7 @@ MetaWhere offers the ability to call any Arel predicate methods on your model’
 
 Normally, ActiveRecord interprets a conditions hash as an Arel predicate of type Equality or In, depending on whether you supply a single value or an array on the value side of the hash.
 
-MetaWhere allows you to specify what specific Arel "predication" method you would like to use. As I've [discussed before](http://erniemiller.org/2010/03/28/advanced-activerecord-3-queries-with-arel/), these are methods on attributes which cause Arel to generate different SQL on your behalf.
+MetaWhere allows you to specify what specific Arel "predication" method you would like to use. As I've [discussed before](/2010/03/28/advanced-activerecord-3-queries-with-arel/), these are methods on attributes which cause Arel to generate different SQL on your behalf.
 
 Enough with the description. On to the samples!
 

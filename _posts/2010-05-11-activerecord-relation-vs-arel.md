@@ -256,5 +256,5 @@ Adding additional wheres to an Arel::Relation works as you might expect from dea
 That’s about it, for now. Hope this helps sharpen up that blurry line between ActiveRecord 3.0 and Arel for a few of you out there!
 
  [1]: http://m.onkey.org/2010/1/22/active-record-query-interface
- [2]: http://erniemiller.org/metawhere
- [3]: http://erniemiller.org/2010/03/28/advanced-activerecord-3-queries-with-arel/  
+ [2]: /projects/metawhere
+ [3]: /2010/03/28/advanced-activerecord-3-queries-with-arel/

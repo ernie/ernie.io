@@ -22,6 +22,6 @@ SInce joining Mission Data, I've been the primary developer on [Stream That Caus
 
 In my personal time, I've done some dabbling with an unreleased Facebook app built around social storytelling, and a web-based markup tool for inductive Bible study.
 
-I've been meaning to do a revisit of my old [Simple Model Search with Rails](http://erniemiller.org/2008/02/07/simple-model-search-with-rails/) post, since I've done some major rework to my standard Search model since then, mainly aimed at putting more power in our designers' hands for building search forms. I still have to do a bit of cleanup to the sample code, though, since it's currently too tightly coupled to the codebase I'm using it in. Look for that sometime soon.
+I've been meaning to do a revisit of my old [Simple Model Search with Rails](/2008/02/07/simple-model-search-with-rails/) post, since I've done some major rework to my standard Search model since then, mainly aimed at putting more power in our designers' hands for building search forms. I still have to do a bit of cleanup to the sample code, though, since it's currently too tightly coupled to the codebase I'm using it in. Look for that sometime soon.
 
 That's it for now. Happy coding!

@@ -9,7 +9,7 @@ tags:
 - squeel
 ---
 
-I've been hard at work trying to finish up [Squeel](http://erniemiller.org/projects/squeel) before RailsConf (if you're going, and you'd like to meet up, feel free to [stalk me](http://en.oreilly.com/rails2011/profile/111648)). Here's what's new since my last post:
+I've been hard at work trying to finish up [Squeel](/projects/squeel) before RailsConf (if you're going, and you'd like to meet up, feel free to [stalk me](http://en.oreilly.com/rails2011/profile/111648)). Here's what's new since my last post:
 
 <!--more-->
 

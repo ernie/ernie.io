@@ -75,7 +75,7 @@ A temporary table and a filesort? Really?? Then you notice that the query planne
 
 ## Subselect or Supplementation
 
-The fix is easy enough. You can split things into two queries, either using something like [Valium](http://erniemiller.org/2011/08/24/the-cure-for-activerecord-instantiation-anxiety-valium/) to get the valid article_ids first, then eliminating the need for the join, or (preferably) using a subquery in the DB:
+The fix is easy enough. You can split things into two queries, either using something like [Valium](/2011/08/24/the-cure-for-activerecord-instantiation-anxiety-valium/) to get the valid article_ids first, then eliminating the need for the join, or (preferably) using a subquery in the DB:
 
 ```ruby
     # Rails 3.1 only (Or with Squeel)

@@ -119,4 +119,4 @@ But I’ll save that for another post.
  [7]: http://github.com/rails/arel/commit/eef61ab909b614ce6f2d100cfb50044c063bc24a
  [8]: http://github.com/ernie/meta_search/tree/arel-2.0
  [9]: http://github.com/ernie/meta_where/tree/arel-2.0
- [10]: http://erniemiller.org/2010/03/28/advanced-activerecord-3-queries-with-arel/
+ [10]: /2010/03/28/advanced-activerecord-3-queries-with-arel/

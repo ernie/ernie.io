@@ -270,7 +270,7 @@ does not magically produce work. Focus on results, not time spent. **If a
 developer doesn't feel she can go off and do a bit of needed research because
 she won't have enough commits for the day, you're doing it wrong.**
 
-[It's no secret](http://erniemiller.org/2012/12/15/why-i-love-being-a-programmer-in-louisville-or-why-i-wont-relocate-to-work-for-your-startup/)
+[It's no secret](/2012/12/15/why-i-love-being-a-programmer-in-louisville-or-why-i-wont-relocate-to-work-for-your-startup/)
 that I think requiring developers to work on site is a joke. Let developers work
 where they're happiest. They'll do better work that way. If you can't trust
 them to do the work without being on-site then you shouldn't have hired them to

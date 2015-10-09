@@ -13,7 +13,7 @@ I just pushed version 0.5.2 of MetaWhere after some [discussion on the Rails cor
 
 <!--more-->
 
-While the to_sql method is a handy way to show your query, but [as I've written about before](http://erniemiller.org/2010/05/11/activerecord-relation-vs-arel/#to_sql), it has its shortcomings. When your query is going to eager load some records and has conditions referencing the eager loaded tables, ActiveRecord changes its generated query, but to_sql is none the wiser. Enter debug_sql:
+While the to_sql method is a handy way to show your query, but [as I've written about before](/2010/05/11/activerecord-relation-vs-arel/#to_sql), it has its shortcomings. When your query is going to eager load some records and has conditions referencing the eager loaded tables, ActiveRecord changes its generated query, but to_sql is none the wiser. Enter debug_sql:
 
 ```irb
     ruby-1.9.2-head > Article.includes(:comments).where(:comments => {:body => 'hey'}).to_sql

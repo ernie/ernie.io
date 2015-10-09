@@ -68,7 +68,7 @@ Since all you’re doing is supplying an array of integers to an attribute write
 
 ...will do the trick.
 
-Of course, everyone hates multiple selection boxes, so let me make a gratuitous plug for [MetaSearch’s](http://erniemiller.org/projects/metasearch/) collection_checks method:
+Of course, everyone hates multiple selection boxes, so let me make a gratuitous plug for [MetaSearch’s](/projects/metasearch/) collection_checks method:
 
 ```erb
 <%= f.label :category_ids, "Categories" %><br /> 

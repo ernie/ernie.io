@@ -168,14 +168,14 @@ Obviously, when you’re dealing with raw SQL, escaping any user-supplied input 
 
 I’m really excited to hit this milestone. If you haven’t given Squeel a try yet, because you were waiting on it to mature, now’s the time. Please give it a try and let me know what you think, and what you’d like to see next! Thanks!
 
- [1]: http://erniemiller.org/2011/02/18/the-metawhere-2-0-rewrite/ "The MetaWhere 2.0 Rewrite"
+ [1]: /2011/02/18/the-metawhere-2-0-rewrite/ "The MetaWhere 2.0 Rewrite"
  [2]: https://github.com/ernie/squeel/ "Squeel on GitHub"
  [3]: https://github.com/ernie/squeel/commit/ff85468ff6698f1415d4441769bea37756d5bd34 "Version 1.0.0 commit"
  [4]: https://github.com/ernie/meta_where/commit/fa14f343c41ab6f78345213e0638ecefd8affe56 "Rewrite commit on MetaWhere"
  [5]: https://github.com/ernie/squeel/issues/113
  [6]: https://github.com/ernie/squeel/issues/83
  [7]: https://github.com/ernie/squeel/issues/114
- [8]: http://erniemiller.org/2011/02/18/the-metawhere-2-0-rewrite/
+ [8]: /2011/02/18/the-metawhere-2-0-rewrite/
  [9]: https://github.com/ernie/polyamorous "Polyamorous on GitHub"
  [10]: https://github.com/ernie/squeel/wiki/Common-issues#wiki-instance_eval
  [11]: https://github.com/ernie/squeel/issues/67  

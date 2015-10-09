@@ -29,7 +29,7 @@ and this is what I came up with:
 > [working remotely](/2012/12/15/why-i-love-being-a-programmer-in-louisville-or-why-i-wont-relocate-to-work-for-your-startup/).
 > I both contribute to and maintain
 > [open source projects](https://github.com/ernie), and I've worked remotely on
-> [my past three jobs](http://erniemiller.org/resume.html), so I know how to act
+> [my past three jobs](/resume.html), so I know how to act
 > as a capable and considerate member of a distributed team.
 
 If you haven't written an elevator pitch for yourself, try it! It's the kind of

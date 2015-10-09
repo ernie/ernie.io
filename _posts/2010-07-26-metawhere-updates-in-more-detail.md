@@ -9,7 +9,7 @@ tags:
 - rails
 ---
 
-With [Rails 3.0 RC released](http://weblog.rubyonrails.org/2010/7/26/rails-3-0-release-candidate), I decided I'd better step up the pace on the [promise](http://erniemiller.org/2010/06/30/scoping-searches-with-metasearch/) I made to cover recent updates to MetaWhere and MetaSearch in more detail prior to Rails 3 final. Tonight, I'd like to spend some time on detailing the changes to MetaWhere since 0.3.3.
+With [Rails 3.0 RC released](http://weblog.rubyonrails.org/2010/7/26/rails-3-0-release-candidate), I decided I'd better step up the pace on the [promise](/2010/06/30/scoping-searches-with-metasearch/) I made to cover recent updates to MetaWhere and MetaSearch in more detail prior to Rails 3 final. Tonight, I'd like to spend some time on detailing the changes to MetaWhere since 0.3.3.
 
 <!--more-->
 

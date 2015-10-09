@@ -8,7 +8,7 @@ tags:
 - coding
 - rails
 ---
-In a [few](http://erniemiller.org/2010/03/28/advanced-activerecord-3-queries-with-arel/) [recent](http://erniemiller.org/2010/04/03/metasearch-testers-wanted/) [posts](http://erniemiller.org/2010/04/10/ruby-1-9-basicobject-and-not/), you [may have noticed](http://erniemiller.org/2010/04/15/introducing-metawhere/) me mention [my Arel fork on GitHub](http://github.com/ernie/arel). I’ve never really devoted a post to discussing that fork, what’s different about it, and why it exists, so here’s some background.
+In a [few](/2010/03/28/advanced-activerecord-3-queries-with-arel/) [recent](/2010/04/03/metasearch-testers-wanted/) [posts](/2010/04/10/ruby-1-9-basicobject-and-not/), you [may have noticed](/2010/04/15/introducing-metawhere/) me mention [my Arel fork on GitHub](http://github.com/ernie/arel). I’ve never really devoted a post to discussing that fork, what’s different about it, and why it exists, so here’s some background.
 
 <!--more-->
 
@@ -18,7 +18,7 @@ I’m not advocating any kind of long-term fork of Arel. I’m just giving the r
 
 ## The MetaSearch of yore (okay, a month ago)
 
-The initial version of [MetaSearch](http://erniemiller.org/2010/03/07/metasearch-object-based-searching-for-rails-3/) generated SQL fragments in the typical sanitize_sql fashion, assembling table and column names, and using ? for variable substitution.
+The initial version of [MetaSearch](/2010/03/07/metasearch-object-based-searching-for-rails-3/) generated SQL fragments in the typical sanitize_sql fashion, assembling table and column names, and using ? for variable substitution.
 
 Let me be clear: **I hate SQL fragments in Rails code.** Resorting to `where('name LIKE ?', '%something%')` is an admission of defeat. It says, “I concede to allow your rigid, 1970′s-era syntax into my elegant Ruby world of object oriented goodness.” While sometimes such concessions are necessary, they should *always* be a last resort, because **once you move away from an abstract representation of your intended query, your query becomes more brittle.** You’re now reduced to hacking about with regular expressions, string scans, and the occasional deferred variable interpolation trick (like ‘#{quoted_table_name}’) in order to maintain some semblance of flexibility.
 
@@ -53,7 +53,7 @@ I started noticing other little details. For instance, the complement to Inequal
 
 ## Just for fun
 
-If you’ve read [my writeup on BasicObject#!](http://erniemiller.org/2010/04/10/ruby-1-9-basicobject-and-not/), you’ll know what came next. All that staring at Arel code and thinking about complements led to Arel::Predicates::Predicate#complement, designed to be overridden by subclasses. This is in keeping with the original vision for Arel, I think, in that it allows for a restatement of problems. You can define an arbitrarily complex set of conditions describing what you *don’t* want in your returned set of data, then with a simple flip of a switch, turn that into a query that returns what you *do* want. For example:
+If you’ve read [my writeup on BasicObject#!](/2010/04/10/ruby-1-9-basicobject-and-not/), you’ll know what came next. All that staring at Arel code and thinking about complements led to Arel::Predicates::Predicate#complement, designed to be overridden by subclasses. This is in keeping with the original vision for Arel, I think, in that it allows for a restatement of problems. You can define an arbitrarily complex set of conditions describing what you *don’t* want in your returned set of data, then with a simple flip of a switch, turn that into a query that returns what you *do* want. For example:
 
 ```ruby
  Article.where(

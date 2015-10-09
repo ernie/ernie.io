@@ -20,7 +20,7 @@ First up, Rails 3.2 has added a pluck method, which functions a lot like Valium,
 
 ## The attribute store
 
-Rails 3.2 has also added something called the [Active Record Store](http://edgeguides.rubyonrails.org/3_2_release_notes.html#active-record). At first glance, it looks pretty similar to [attr_bucket](http://erniemiller.org/projects/attr_bucket/), a library I cooked up last year to satisfy a need in one of my own apps. It allows for a simple database-backed key-value store that piggybacks on the AR serialized attribute support.
+Rails 3.2 has also added something called the [Active Record Store](http://edgeguides.rubyonrails.org/3_2_release_notes.html#active-record). At first glance, it looks pretty similar to [attr_bucket](/projects/attr_bucket/), a library I cooked up last year to satisfy a need in one of my own apps. It allows for a simple database-backed key-value store that piggybacks on the AR serialized attribute support.
 
 Based on a quick review of the [Active Record Store code](https://github.com/rails/rails/blob/master/activerecord/lib/active_record/store.rb), the implementation in core is, similarly to pluck, pretty simplistic. At this point, I plan to continue to maintain attr_bucket as well. It's way overdue for some love to allow the use of alternate coders and such in 3.1+.
 

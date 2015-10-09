@@ -43,6 +43,6 @@ You can also do some fun little tricks with scopes, if you're so inclined:
         AND (\"articles\".\"title\" LIKE '%there%')" 
 ```
 
-I tend to prefer using [MetaWhere](http://erniemiller.org/projects/metawhere/) for things like that but it's a neat trick, all the same.
+I tend to prefer using [MetaWhere](/projects/metawhere/) for things like that but it's a neat trick, all the same.
 
 So, there you have it: MetaSearch::Builder#relation. Use it wisely.

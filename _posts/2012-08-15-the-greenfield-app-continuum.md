@@ -10,7 +10,7 @@ tags:
 - ruby
 ---
 
-My last post, [Persistence is a Solved Problem](http://erniemiller.org/2012/07/17/persistence-is-a-solved-problem/), got some mixed responses. This post is a bit overdue, as Jeff Iacono asked me to elaborate on the previous post almost a month ago:
+My last post, [Persistence is a Solved Problem](/2012/07/17/persistence-is-a-solved-problem/), got some mixed responses. This post is a bit overdue, as Jeff Iacono asked me to elaborate on the previous post almost a month ago:
 
 > [@jeffreyiacono](https://twitter.com/jeffreyiacono) I'll see what I can do. It'll probably end up being a separate post if/when I get the time to write it :)
 > 

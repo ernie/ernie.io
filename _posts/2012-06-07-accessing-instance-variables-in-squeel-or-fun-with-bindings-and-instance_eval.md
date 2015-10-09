@@ -9,7 +9,7 @@ tags:
 - squeel
 ---
 
-In the spirit of the recent [post](http://erniemiller.org/2012/05/30/sql-literals-in-squeel-or-overriding-backticks-in-ruby/) on the ` method, I thought I might write a little bit about another interesting bit in the Squeel DSL. Again, less for the benefit of the Squeel user, and more from the "hey, this is a useful trick to have up your sleeve as a Ruby programmer" angle. If a few less people ask me how to access instance variables or methods from a Squeel DSL block, that's just a bonus.
+In the spirit of the recent [post](/2012/05/30/sql-literals-in-squeel-or-overriding-backticks-in-ruby/) on the ` method, I thought I might write a little bit about another interesting bit in the Squeel DSL. Again, less for the benefit of the Squeel user, and more from the "hey, this is a useful trick to have up your sleeve as a Ruby programmer" angle. If a few less people ask me how to access instance variables or methods from a Squeel DSL block, that's just a bonus.
 
 <!--more-->
 

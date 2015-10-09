@@ -11,7 +11,7 @@ tags:
 - ruby
 ---
 
-Good evening, Internet! I hope you had a wonderful and productive workday. Now, with those pleasantries out of the way, I'd like to point you in the direction of a little gem called [attr_bucket](http://erniemiller.org/projects/attr_bucket) that I am regretful for having written even as I type this blog post suggesting you go try it. That is because this gem, while tiny and unassuming, has tremendous potential for evil.
+Good evening, Internet! I hope you had a wonderful and productive workday. Now, with those pleasantries out of the way, I'd like to point you in the direction of a little gem called [attr_bucket](/projects/attr_bucket) that I am regretful for having written even as I type this blog post suggesting you go try it. That is because this gem, while tiny and unassuming, has tremendous potential for evil.
 
 <!--more-->
 

@@ -10,7 +10,7 @@ tags:
 - simplesearch
 ---
 
-About 2 years ago, I made a basic how-to [post](http://erniemiller.org/2008/02/07/simple-model-search-with-rails/) on building a search model that could be used with form_for. I still really enjoy this basic pattern for search forms, but it always seemed like most of the gems I found relating to search were far more involved than I need, providing integration with fulltext search engines, and so on.
+About 2 years ago, I made a basic how-to [post](/2008/02/07/simple-model-search-with-rails/) on building a search model that could be used with form_for. I still really enjoy this basic pattern for search forms, but it always seemed like most of the gems I found relating to search were far more involved than I need, providing integration with fulltext search engines, and so on.
 
 <!--more-->
 

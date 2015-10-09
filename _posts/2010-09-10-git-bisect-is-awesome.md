@@ -8,7 +8,7 @@ tags:
 - git
 ---
 
-As the sole developer on most of the projects I use git with, I generally know who breaks my code: me. However, when attempting to maintain [Rails plugins](http://erniemiller.org/projects/) that do some [pretty intrusive stuff](http://github.com/ernie/meta_where/blob/master/lib/meta_where/relation.rb) in core Rails functionality, I find myself waking up some mornings, doing a git pull in my vendor/rails submodule, and finding a bunch of failing tests. Then, I go get some coffee, and spend a bit of time scratching my head over what just caused the breakage. It comes with the territory. Still, better to track 3-0-stable as changes come along than scramble to figure this stuff out all at once and release a new version of MetaWhere every time a new Rails gem is released, right? Thus began my love affair with git bisect.
+As the sole developer on most of the projects I use git with, I generally know who breaks my code: me. However, when attempting to maintain [Rails plugins](/projects/) that do some [pretty intrusive stuff](http://github.com/ernie/meta_where/blob/master/lib/meta_where/relation.rb) in core Rails functionality, I find myself waking up some mornings, doing a git pull in my vendor/rails submodule, and finding a bunch of failing tests. Then, I go get some coffee, and spend a bit of time scratching my head over what just caused the breakage. It comes with the territory. Still, better to track 3-0-stable as changes come along than scramble to figure this stuff out all at once and release a new version of MetaWhere every time a new Rails gem is released, right? Thus began my love affair with git bisect.
 
 <!--more-->
 

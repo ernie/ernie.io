@@ -88,6 +88,6 @@ If you’d like to prevent certain associations or attributes from being searcha
       )
 ```
 
-<del>Excluding certain attributes of an association is not (yet) supported.</del> ([Update](http://erniemiller.org/2010/03/16/the-latest-on-metasearch))
+<del>Excluding certain attributes of an association is not (yet) supported.</del> ([Update](/2010/03/16/the-latest-on-metasearch))
 
 That's about it for now. Go do a gem install meta_search, read [the docs](http://rdoc.info/projects/ernie/meta_search), and try it out!
