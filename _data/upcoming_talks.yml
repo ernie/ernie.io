@@ -1,4 +1,8 @@
-- conference: RubyConf Australia
-  url: http://www.rubyconf.org.au/2016
-  location: Gold Coast, Australia
-  dates: 2/10/16 - 2/13/16
+- conference: MountainWest RubyConf
+  url: http://mtnwestrubyconf.org
+  location: Salt Lake City, UT, USA
+  dates: 3/21/16 - 3/22/16
+- conference: Ruby on Ales
+  url: https://ruby.onales.com
+  location: Bend, OR, USA
+  dates: 3/31/16 - 4/1/16
