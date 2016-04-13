@@ -1,12 +1,8 @@
-- conference: MountainWest RubyConf
-  url: http://mtnwestrubyconf.org
-  location: Salt Lake City, UT, USA
-  dates: 3/21/16 - 3/22/16
-- conference: Ruby on Ales
-  url: https://ruby.onales.com
-  location: Bend, OR, USA
-  dates: 3/31/16 - 4/1/16
 - conference: RailsConf
   url: http://railsconf.com
   location: Kansas City, MO, USA
   dates: 5/4/16 - 5/6/16
+- conference: Nordic Ruby
+  url: http://www.nordicruby.org/
+  location: Stockholm, Sweden
+  dates: 6/17/16 - 6/19/16
