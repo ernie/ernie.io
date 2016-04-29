@@ -29,5 +29,5 @@ domain object. Until recently, I would have probably done one of three things
 Thankfully, in Rails 5, the ActiveRecord Attributes API offers a fourth option,
 and it's much nicer. Even better, we can already use this functionality in
 Rails 4.2. Head on over to
-[my post on the nVisium blog](https://blog.nvisium.com/2015/06/using-rails-5-attributes-api-today-in.html)
+[my post on the nVisium blog](https://nvisium.com/blog/2015/06/22/using-rails-5-attributes-api-today-in/)
 to read how.
