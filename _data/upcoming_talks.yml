@@ -1,8 +1,8 @@
-- conference: Nordic Ruby
-  url: http://www.nordicruby.org/
-  location: Stockholm, Sweden
-  dates: 6/17/16 - 6/19/16
 - conference: Deccan RubyConf
   url: http://www.deccanrubyconf.org/
   location: Pune, India
   dates: 8/6/16
+- conference: Elixir & Phoenix Conf 2016
+  url: http://www.elixirconf.com
+  location: Orlando, FL
+  dates: 9/1/16 - 9/2/16
