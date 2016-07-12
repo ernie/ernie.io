@@ -1,8 +1,12 @@
+- conference: "*.rb"
+  url: https://www.eventbrite.com/e/rb-july-meetup-tickets-26524931785
+  location: Seattle, WA, USA
+  dates: 7/20/16
 - conference: Deccan RubyConf
   url: http://www.deccanrubyconf.org/
   location: Pune, India
   dates: 8/6/16
 - conference: Elixir & Phoenix Conf 2016
   url: http://www.elixirconf.com
-  location: Orlando, FL
+  location: Orlando, FL, USA
   dates: 9/1/16 - 9/2/16
