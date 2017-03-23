@@ -6,6 +6,11 @@ tags:
 - life
 ---
 
+**[TL;DR: I'm not submitting to speak at any conferences this year. If you
+organize a conference and specifically want your attendees to hear about the
+things I enjoy talking about, please do get in touch, as I'm open to a few
+invited-speaker slots.]**
+
 Have you ever come to the start of a new year and realized that the entire
 previous year went by in the blink of an eye? That happened to me this year,
 and while last year was full of great things, I've decided to slow things down a
