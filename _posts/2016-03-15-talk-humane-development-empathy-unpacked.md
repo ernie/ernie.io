@@ -27,6 +27,6 @@ It's about time we have a hard talk about a soft skill.
 
 <!--more-->
 
-<iframe allowfullscreen frameborder="0" height="370" scrolling="no" src="https://rubyconf.eventer.com/rubyconf-australia-2016-1489/humane-development-empathy-by-ernie-miller-1945?embed=true&embed_size=standard" width="640"></iframe>
+<iframe width="718" height="404" src="//www.youtube.com/embed/JeuavD5QFXs" frameborder="0" allowfullscreen></iframe>
 
 <script async class="speakerdeck-embed" data-id="b67d7b4fc55747febf8db95327ccb1cf" data-ratio="1.77777777777778" src="//speakerdeck.com/assets/embed.js"></script>
