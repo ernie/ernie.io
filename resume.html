@@ -39,7 +39,7 @@
 
       h4 {
         margin: 0;
-        font-style: italic;
+        font-size: 16pt;
       }
 
       div#contact {
@@ -65,14 +65,16 @@
       ul.employment {
         font-weight: bold;
         list-style-type: none;
-        margin: 15px 0 0 0;
+        width: 100%;
+        margin: 30px 0 0 0;
         padding: 0;
       }
 
       ul.employment li {
-        text-align: center;
-        display: inline;
-        margin: 0 100px 0 0;
+        display: inline-block;
+        width: 30%;
+        margin: 0;
+        padding: 0;
       }
     </style>
   </head>
@@ -83,31 +85,34 @@
         <a href="https://ernie.io" title="Weblog">https://ernie.io</a>
       </div>
       <h1>Ernie Miller</h1>
-      <h3>Objective</h3>
+      <h3>Summary</h3>
       <p>
-        To contribute meaningfully to the betterment of the software
-        engineering profession, and the world, by exercising my strengths in
-        leadership, mentorship, public speaking, and software development, both
-        in my team and the community at large.
+        Passionate engineering leader and systems thinker with 20+ years spent
+        leading, coding for, and caring deeply about people. Proven track
+        record of influencing engineering culture with and without authority.
+        Creator of a hiring process that drove 300% team growth, increased
+        representation from underrepresented groups, and received praise such
+        as "this restored my faith in the tech industry," from successful and
+        unsuccessful applicants.
       </p>
       <h3>Skills</h3>
+      <ul class="skills">
+        <li>Leadership</li>
+        <li>Mentorship</li>
+        <li>Communication</li>
+        <li>Empathy</li>
+      </ul>
+      <ul class="skills">
+        <li>Recruiting</li>
+        <li>Distributed Teams</li>
+        <li>Systems Thinking</li>
+        <li>Public Speaking</li>
+      </ul>
       <ul class="skills">
         <li>Ruby</li>
         <li>Rails</li>
         <li>Elixir</li>
         <li>Phoenix</li>
-      </ul>
-      <ul class="skills">
-        <li>JavaScript</li>
-        <li>React</li>
-        <li>Public Speaking</li>
-        <li>*nix Server Administration</li>
-      </ul>
-      <ul class="skills">
-        <li>SQL</li>
-        <li>Git</li>
-        <li>Guessing (aka estimating)</li>
-        <li>Communication</li>
       </ul>
       <br />
       <h3>Open Source</h3>
@@ -126,16 +131,15 @@
       </ul>
       <h4>Engineering Manager</h4>
       <ul class="accomplishments">
-        <li>Tripled the size of the backend engineering team as our first backend engineering manager, hiring 10 engineers within my first 8 months, and managing the kind of cultural impact such an influx can have</li>
-        <li>Successfully managed a wide-ranging reorganization, leading two product engineering teams consisting of the frontend, backend, QA and desktop engineers responsible for all of Splice's revenue-generating product offerings</li>
-        <li>Designed both the Engineer and Engineering Management hiring processes, hiring 2 EMs to take on roles required in another reorganization</li>
-        <li>Managed 18 direct reports, at peak, fully 2/5ths of our entire Engineering organization, while onboarding new managers</li>
-        <li>Redesigned our iteration and engineering leadership meeting cadence/process for the entire technology team</li>
-        <li>Mentored/coached engineering managers, both as peers and direct reports, as we grew the team</li>
-        <li>Designed Engineering's on-call and incident response guidelines</li>
-        <li>Acted in an advisory capacity to our VP Eng, serving in something akin to a &quot;fractional Chief of Staff&quot; role</li>
-        <li>Drove other new processes and procedures to our now 50+ engineering team, gaining buy-in from cross-functional stakeholders</li>
-        <li>Managed relationships with external consultancies and with business partners</li>
+        <li>Designed a recruiting and interview process for ICs and managers that drove 300% growth, increased representation from underrepresented groups, and received praise such as "this restored my faith in the tech industry," from successful and unsuccessful applicants.</li>
+        <li>Scaled the backend engineering team at an unprecedented rate, tripling its size in 8 months</li>
+        <li>Scaled the leadership team as hiring manager for two additional engineering managers</li>
+        <li>Supported hitting our quarterly revenue targets by leading the over 40% of our engineering organization building and supporting our revenue-generating products</li>
+        <li>Led team members through two wide-ranging reorganizations as we grew</li>
+        <li>Improved efficiency by redesigning our engineering organization's meeting schedule, both cadence and content</li>
+        <li>Contributed to individual growth of leadership team members, both peers and direct reports, through coaching/mentorship</li>
+        <li>Improved company culture through contribution of ideas and processes to our broader team, and by acting in advisory capacity to our VP of Engineering</li>
+        <li>Helped Splice scale by managing relationships with external consultancies and business partners</li>
       </ul>
       <ul class="employment">
         <li>1/2016 &minus; 7/2017</li>
@@ -144,12 +148,12 @@
       </ul>
       <h4>Engineering Manager</h4>
       <ul class="accomplishments">
-        <li>Led the Developer Experience team, a team devoted to work that helps the rest of our team do more effective and enjoyable work at CareZone</li>
-        <li>Migrated a mission-critical application's frontend code to ES6/Webpack build process</li>
-        <li>Led efforts for a major version upgrade of our oldest application's framework</li>
-        <li>Rolled out new on-call process for developers</li>
-        <li>Created repository and tooling for runbooks for on-call troubleshooting/mitigation work</li>
-        <li>Represented CareZone at numerous conferences and events</li>
+        <li>Improved engineer happiness and efficiency through creating and leading a team devoted specifically to developer tooling, refactoring, and process optimizations</li>
+        <li>Reduced technical debt by upgrading our application's frontend build process and leading efforts for a major version upgrade of our core application's framework</li>
+        <li>Protected against future debt by introducing framework update guidelines and processes</li>
+        <li>Reduced engineer stress and increased confidence when on-call by defining and implementing improved on-call processes, documentation, and tooling</li>
+        <li>Secured critical infrastructure through coordination of our bug bounty program</li>
+        <li>Improved deployment efficiency and consistency by standardizing our build and deployment tooling to pave the way for our migration to Kubernetes</li>
       </ul>
       <ul class="employment">
         <li>9/2014 &minus; 12/2015</li>
@@ -158,12 +162,11 @@
       </ul>
       <h4>Director of Engineering</h4>
       <ul class="accomplishments">
-        <li>Wrote library to generate attractive, in-depth security assessment report PDFs from findings entered in an existing web app, saving hours of text-editing busy work per assessment</li>
-        <li>Created a more <a href="http://humanedevelopment.org">humane development</a> environment for team members by asking questions, streamlining heavyweight processes, and encouraging more open communication</li>
-        <li>Advocated for TDD and other beneficial engineering practices in a young company without an existing engineering organization</li>
-        <li>Stood up new infrastructure to support more streamlined development process</li>
-        <li>Brought existing applications current with latest versions of languages/frameworks</li>
-        <li>Represented nVisium at numerous conferences and events</li>
+        <li>Greatly increased researcher efficiency through development of a library that generated attractive security assessment report PDFs from their findings</li>
+        <li>Improved developer happiness and efficiency through implementation of streamlined processes and improved infrastructure to support them</li>
+        <li>Improved reliability by driving TDD adoption</li>
+        <li>Managed and mentored team members</li>
+        <li>Generated leads and visibility through software conference representation</li>
       </ul>
       <ul class="employment">
         <li>10/2013 &minus; 9/2014</li>
@@ -172,11 +175,9 @@
       </ul>
       <h4>Senior Rubyist</h4>
       <ul class="accomplishments">
-        <li>Drove test coverage and code quality on existing applications</li>
-        <li>Led efforts to introduce pair programming into our workflow</li>
-        <li>Evaluated/recommended new technology</li>
-        <li>Mentored team members</li>
-        <li>Gave internal tech talks on topics of interest to the broader company team</li>
+        <li>Improved reliability and reduced regressions by implementing tests and educating team members in effective TDD</li>
+        <li>Improved the engineering culture by challenging existing approaches and architecture choices</li>
+        <li>Grew individual team members through coaching/mentoring</li>
       </ul>
       <ul class="employment">
         <li>7/2013 &minus; 9/2013</li>
@@ -185,10 +186,8 @@
       </ul>
       <h4>Senior Engineer</h4>
       <ul class="accomplishments">
-        <li>Improved readability and maintainability of a monolithic Rails app.</li>
-        <li>Made drastic performance improvements to code in the critical path of most web requests.</li>
-        <li>Extracted and improved (from a performance and maintainability standpoint) a core part of our business, the recommendations engine.</li>
-        <li>Made adjustments to our Git-based workflow to better suit our current needs.</li>
+        <li>Improved application responsiveness by optimizing bottlenecks</li>
+        <li>Drove increased sales by improving the quality and maintainability of our recommendations engine</li>
       </ul>
       <ul class="employment">
         <li>6/2012 &minus; 7/2013</li>
@@ -197,12 +196,11 @@
       </ul>
       <h4>Lead Software Engineer, E-mail Tools</h4>
       <ul class="accomplishments">
-        <li>Directly managed team members of the team responsible for tooling for creation and scheduling of the majority of outgoing e-mail for LivingSocial.</li>
-        <li>Make architectural decisions and interact with product and project management to determine priorities and provide estimates.</li>
-        <li>Improved and extended our internal application for management of deals.</li>
-        <li>Authored McFeely, the application that manages our e-mail templates, collects data from services around the network, and schedules our e-mail digest deliveries.</li>
-        <li>Actively contributed to security improvements, including finding and fixing a Rails vulnerability in my first week on the job.</li>
-        <li>Authored an internal Ruby gem that allowed us to not just delete lines of code, but shut down an entire web service that stood in the critical path involved in e-mail rendering and delivery.</li>
+        <li>Grew, mentored, and directly managed the team responsible for tooling that created/scheduled most of LivingSocial's outgoing e-mail</li>
+        <li>Delivered on-time and on-budget by making the architectural decisions and tradeoffs, and managing product and project management relationships</li>
+        <li>Increased employee efficiency with improvements and extensions to our internal deal management application</li>
+        <li>Secured critical infrastructure with audits and fixes of Rails security vulnerabilities</li>
+        <li>Reduced hosting and maintenance costs and increased reliability by authoring a library that could allow us to shut down a redundant web service in the critical path of all e-mail delivery</li>
       </ul>
       <ul class="employment">
         <li>10/2011 &minus; 6/2012</li>
@@ -211,12 +209,13 @@
       </ul>
       <h4>Lead Solutions Architect</h4>
       <ul class="accomplishments">
-        <li>Architect Rails hosting solutions for current and prospective customers</li>
-        <li>Assist customers, most of whom are early- to mid-stage startups, in troubleshooting performance bottlenecks and committing fixes to their repositories when needed</li>
-        <li>Handle all incoming sales leads</li>
-        <li>Update internal tools and company open source projects</li>
-        <li>Lead daily standups to ensure all scheduled work is flowing smoothly through the system</li>
-        <li>Other duties as requested by the CEO</li>
+        <li>Improved company culture by advising the CEO on management issues</li>
+        <li>Consistently delivered results by triaging incoming work and coordinating project planning and estimation efforts</li>
+        <li>Helped customers scale by recommending architectural and hosting approaches for prospects and existing clients, and committing to their codebases when required</li>
+        <li>Drove team growth by interviewing and hiring engineers</li>
+        <li>Drove individual growth by coaching/mentoring team members</li>
+        <li>Improved efficiency by updating internal tools</li>
+        <li>Solidified our presence in the open source community through contributions to our OSS projects</li>
       </ul>
       <ul class="employment">
         <li>9/2009 &minus; 10/2011</li>
@@ -225,11 +224,9 @@
       </ul>
       <h4>Senior Architect</h4>
       <ul class="accomplishments">
-        <li>Lead Developer on multiple Ruby on Rails-based applications, including <a href="http://figment.com">Figment.com</a></li>
-        <li>Lead Developer for Tasting Table To-Go iOS application</li>
-        <li>Systems architecture</li>
-        <li>Client relations</li>
-        <li>Project planning and estimating</li>
+        <li>Reduced training costs by mentoring junior engineers</li>
+        <li>Ensured client satisfaction by leading development efforts and partnering closely with clients on iOS, web, and other projects</li>
+        <li>Consistently delivered projects on time and under budget</li>
       </ul>
       <ul class="employment">
         <li>10/2006 &minus; 9/2009</li>
@@ -238,59 +235,23 @@
       </ul>
       <h4>Systems Developer</h4>
       <ul class="accomplishments">
-        <li>Developed a number of internal Ruby on Rails applications</li>
-        <li>Served as interim BMC Remedy Admin/Developer</li>
-        <li>Lead developer on transition from Remedy to open-source ticketing system</li>
-        <li>Evaluate and recommend new technology</li>
+        <li>Increased efficiency by driving internal adoption of Ruby on Rails to replace ASP.NET and other technology with longer development cycle time</li>
+        <li>Reduced expenses by acting as an interim Remedy Admin/Developer</li>
+        <li>Eliminated Remedy licensing costs by leading the transition to an open source ticketing system</li>
+        <li>Ensured Insight's technical relevance by evaluating and recommending new technologies</li>
       </ul>
       <ul class="employment">
-        <li>6/2002 &minus; 10/2006</li>
+        <li>6/1999 &minus; 10/2006</li>
         <li>Charter Communications</li>
-        <li>Louisville, KY</li>
+        <li>Greensburg, PA/Louisville, KY</li>
       </ul>
-      <h4>Sr. Application Developer</h4>
+      <h4>Systems Administrator/InfoSec Officer/Sr. Applications Developer</h4>
       <ul class="accomplishments">
-        <li>Developed a Perl/Tk customer database, trouble ticketing, and equipment polling application used to support all of Charter Communications' commercial customers</li>
-        <li>Co-developed a Perl-based SNMP cable modem monitoring and provisioning package used in Charter's cable systems throughout the country</li>
-        <li>Managed development efforts involving a number of web-based applications and systems automation</li>
-        <li>Mentored NOC personnel in programming techniques</li>
-        <li>Served as a key technical resource to other divisions and Corporate in matters involving UNIX, programming, and security</li>
-      </ul>
-      <ul class="employment">
-        <li>6/1999 &minus; 6/2002</li>
-        <li>Charter Communications</li>
-        <li>Greensburg, PA</li>
-      </ul>
-      <h4>Systems Administrator/Info Security Officer</h4>
-      <ul class="accomplishments">
-        <li>Coordinated transitioning of systems from Helicon Online to Charter Communications after acquisition</li>
-        <li>Administered dozens of UNIX-based systems across the Mid-Atlantic region serving over 40,000 customers</li>
-        <li>Developed numerous custom web-based applications in Perl and Java, saving hundreds of thousands in commercial software licensing fees</li>
-        <li>Coordinated periodic security audits of the network</li>
-        <li>Engineered the office firewall/NAT machine securing access to the Internet, corporate Intranet, and an NT-based billing server on its own subnet</li>
-        <li>Interviewed job candidates</li>
-      </ul>
-      <ul class="employment">
-        <li>6/1998 &minus; 6/1999</li>
-        <li>QCOL, Inc.</li>
-        <li>Markleysburg, PA</li>
-      </ul>
-      <h4>Systems Administrator</h4>
-      <ul class="accomplishments">
-        <li>Determined server specifications, built servers, and performed day-to-day administration of them</li>
-        <li>Developed company web site and administration tools to simplify common tasks for company owners and other employees</li>
-        <li>Handled all technical support calls during regular business hours</li>
-      </ul>
-      <ul class="employment">
-        <li>1997 &minus; 6/1998</li>
-        <li>Helicon Online</li>
-        <li>Uniontown, PA</li>
-      </ul>
-      <h4>Technical Support Representative/Systems Administrator</h4>
-      <ul class="accomplishments">
-        <li>Assisted in office relocation to Greensburg, PA, training numerous new staff members hired locally</li>
-        <li>Performed many UNIX administration tasks</li>
-        <li>Supported residential end-users via phone and e-mail</li>
+        <li>Reduced the cost of acquisition for Charter by transitioning Helicon Online accounts and data to Charter infrastructure</li>
+        <li>Secured the data of all customers in the Mid-Atlantic region across dozens of *nix servers</li>
+        <li>Reduced software licensing costs by solely developing the in-house application that handled our customer database, trouble ticketing, and equipment polling that served all Charter business customers</li>
+        <li>Reduced software licensing costs by developing the SNMP cable modem monitoring and provisioning package used in Charter's cable systems throughout the country</li>
+        <li>Reduced training expenses by mentoring team members in software development</li>
       </ul>
     </div>
   </body>
