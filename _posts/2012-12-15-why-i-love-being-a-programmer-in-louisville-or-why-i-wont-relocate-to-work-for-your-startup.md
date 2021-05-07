@@ -11,6 +11,8 @@ tags:
 
 *[Update: You can now [view my talk on this subject](/2013/05/02/talk-the-most-important-optimization-happiness/).]*
 
+*[Additional update: The more observant among you may notice I have since moved to Naples, FL. I have found a place that I enjoy even more, and for all the reasons outlined in this post, am still able to do my job from here. That is the point -- it's not about a specific city -- it's about finding **your** ideal city.]*
+
 For a while now, I've had the tagline you see on this site's header as of this writing:
 
 > No, I don't work in NYC, DC, or the valley, and I'm cool with that.
@@ -29,7 +31,7 @@ _Duh. Everyone does that,_ you might think.
 
 Maybe. As I've talked to other programmers, I get the distinct impression that if they are optimizing for happiness, they're being a good deal less _intentional_ about it.
 
-Let's get this out of the way: Being a programmer is one of the most singularly satifying careers in the world. We get to wake up every morning and create things, solve interesting problems, and, if we're doing our jobs well, make people happy. **AND WE CAN DO THIS FROM ANYWHERE IN THE WORLD.** This means that we get to shape our lives and careers in ways that are impossible in many professions. If that doesn't make you smile, please see your doctor (who, by the way, doesn't get to have as much fun on his job as you do).
+Let's get this out of the way: Being a programmer is one of the most singularly satifying careers in the world. We get to wake up every morning and create things, solve interesting problems, and, if we're doing our jobs well, make people happy. **AND WE CAN DO THIS FROM ANYWHERE IN THE WORLD.** This means that we get to shape our lives and careers in ways that are impossible in many professions. If that doesn't make you smile, please see your doctor (who, by the way, doesn't get to have as much fun in their job as you do).
 
 Anyway, back to shaping our lives. Since we can do our job from anywhere in the world, and only a company that is either ignorant or supremely distrustful of its employees would insist otherwise (Right? _RIGHT?_), we can live anywhere, and that choice impacts so many other areas of our lives that we should pick a place that works for us, and then sort out the rest.
 

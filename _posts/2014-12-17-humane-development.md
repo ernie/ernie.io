@@ -6,7 +6,6 @@ tags:
 - coding
 - life
 - philosophy
-alias: [2014/12/17/human-driven-development/]
 ---
 
 [Update: This post (and the philosophy it described) was formerly titled

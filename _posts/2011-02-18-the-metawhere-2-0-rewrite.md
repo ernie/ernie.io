@@ -15,6 +15,8 @@ If you [follow me on Twitter](http://twitter.com/erniemiller) or have been follo
 
 <!--more-->
 
+{% raw %}
+
 ## The Rationale
 
 When I was first writing MetaWhere, I experimented with a lot of interesting features and design choices. Some of them (autojoin) were less reasonable and useful than others, so before we ever hit 1.0, I removed them. However, some of the design decisions that were made to support these features cascaded throughout the library. In the process of trying to be responsive to support tickets, I often found myself applying patches that fixed the issue in the most expedient, rather than elegant, manner. All of this is to say that while MetaWhere in its current state works great for many, and I use it on every project I work on, its source had accumulated significant technical debt, and it's time to pay it off.
@@ -122,3 +124,5 @@ All in all, I'm really excited about how things are shaping up. If you haven't t
 * rake console
 
 Open up spec/support/schema.rb to take a look at the models you can play with. Play around, and let me know what you think!
+
+{% endraw %}

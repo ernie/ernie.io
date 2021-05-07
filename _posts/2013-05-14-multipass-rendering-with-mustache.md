@@ -8,8 +8,6 @@ tags:
 - mustache
 ---
 
-{% raw %}
-
 I love [Mustache](http://mustache.github.io/) for rendering. Its simplicity
 pretty much forces you to do The Right Thing&trade; in code that uses it, and
 it's got an implementation in just about any language you might find yourself
@@ -18,6 +16,8 @@ multipass rendering. So, loving both Mustache and Ruby, I decided to add support
 for multipass rendering to the Ruby implementation of Mustache.
 
 <!--more-->
+
+{% raw %}
 
 ## What's multipass rendering?
 
