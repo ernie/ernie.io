@@ -86,15 +86,15 @@ It is at these moments that, while the organization stretches vertically, gaps
 can be left, even if the org chart indicates all positions are filled. This is
 where your donut holes come from.
 
-Maybe the CEO waited until it was absolutely obvious that a leader (or several)
-was needed before beginning the search, whether out of a sacrificial impulse to
-save money through their own unsustainable working hours, or a desire to
-maintain tighter control over the day-to-day for "just one more quarter."
+Maybe you're a CEO who waited until it was absolutely obvious that a leader (or
+several) was needed before beginning the search, whether out of a sacrificial
+impulse to save money through your own unsustainable working hours, or a desire
+to maintain tighter control over the day-to-day for "just one more quarter."
 
-Maybe a VP who was managing a bunch of ICs directly didn't realize that they'd
-need to prioritize a manager or two before expanding the team, and now they
-don't have the bandwidth to conduct a longer and more exhaustive search for the
-right candidate.
+Maybe you're a VP who was managing a bunch of ICs directly didn't realize that
+you'd need to prioritize a manager or two before expanding the team, and now
+you don't have the bandwidth to conduct a longer and more exhaustive search for
+the right candidate.
 
 In the interest of expediency, you bring in an outside leader who seemes, at a
 glance, "close enough." Maybe there's a sign or two during the interview that
