@@ -1,30 +1,24 @@
 ---
 layout: default
 ---
-<article>
-  <header>
-    <h1>{{ page.title }}</h1>
-    {% if page.comments %}
-      <a href="{{ page.url }}#disqus_thread">Comments</a>
-    {% endif %}
-    <time pubdate datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
-    <div class="clear"></div>
-  </header>
+<article class="prose">
   {{ content }}
-  <footer>
-    Tagged: {{ page | tags }}
-  </footer>
-  {% if page.comments %}
-    <section id="disqus_thread"></section>
-    <script type="text/javascript">
-        var disqus_shortname = 'metautonomous';
-        (function() {
-            var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
-            dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-        })();
-    </script>
-    <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-    <a href="http://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
-  {% endif %}
 </article>
+{% if page.related_posts.size > 0 %}
+  <section class="column related">
+    <h2>Related posts</h2>
+    {% include post_list.html posts=page.related_posts %}
+  </section>
+{% endif %}
+{% if page.comments and jekyll.environment == "production" %}
+  <section class="column" id="disqus_thread"></section>
+  <script>
+    var disqus_shortname = 'metautonomous';
+    (function() {
+      var dsq = document.createElement('script'); dsq.async = true;
+      dsq.src = 'https://' + disqus_shortname + '.disqus.com/embed.js';
+      document.head.appendChild(dsq);
+    })();
+  </script>
+  <noscript><p class="column">Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></p></noscript>
+{% endif %}

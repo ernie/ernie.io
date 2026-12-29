@@ -6,8 +6,9 @@ title: Toward a More Egalitarian ObjectSpace
 tags:
 - coding
 - equivalence
-- gem
-- ruby
+related:
+- 2012-11-01-ruby-tidbit-string-the-original-value-object
+- 2013-10-07-activerecord-where-not-sane-true
 ---
 > **Egalitarianism** (from French égal, meaning “equal”) is a trend of thought that favors equality among living entities.  
 > –[Wikipedia][1]

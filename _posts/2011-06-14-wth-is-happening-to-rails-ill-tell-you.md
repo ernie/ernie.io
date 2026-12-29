@@ -6,8 +6,10 @@ title: '"WTH is happening to Rails?" I''ll tell you.'
 tags:
 - coding
 - philosophy
-- rails
-- ruby
+related:
+- 2008-08-20-php-a-bridge-too-many
+- 2014-08-16-keynote-burlington-ruby-conference
+- 2014-05-25-talk-curmudgeon
 ---
 
 I just read the blog post that got some traction on HN last night, entitled "[What the hell is happening to rails?](http://blog.stevecoast.com/what-the-hell-is-happening-to-rails)" It goes on to list a litany of complaints against changes in Rails 3.x, ranging from the default commenting of the catch-all route to, yes, of course, CoffeeScript. They all end up sounding a lot like "I don't like change," an argument we've all heard before. The difference is that Steve Coast, the post's author, casts himself in the role of a crusader for the newbies. He says that _he, personally, "gets" why these changes were made_, but that the most recent versions of Rails are actually harder to learn than the older ones were. The post highlighted two things, to me:

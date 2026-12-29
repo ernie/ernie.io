@@ -5,10 +5,13 @@ slug: ransack-the-library-formerly-known-as-metasearch-2-0
 title: Ransack, the library formerly known as MetaSearch 2.0
 tags:
 - coding
-- gem
 - meta_search
 - meta_where
 - ransack
+related:
+- 2011-04-13-introducing-squeel
+- 2012-03-28-ransack-has-a-new-maintainer
+- 2012-05-11-why-your-ruby-class-macros-might-suck-mine-did
 ---
 
 A couple of nights ago, I pushed [Ransack](https://github.com/ernie/ransack) to GitHub. What's Ransack? Well, previously I was calling it MetaSearch 2.0, and it's a complete rewrite, not unlike the MetaWhere 2.0 development in the [rewrite](https://github.com/ernie/meta_where/tree/rewrite) branch (a name change is also forthcoming for MW 2.0, if you're curious). Why change names? A few reasons:

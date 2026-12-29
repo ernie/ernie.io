@@ -1,0 +1,20 @@
+{%- if page.description -%}
+  {{ page.description | escape }}
+{%- elsif page.date -%}
+  {%- assign summary = "" -%}
+  {%- assign prose = page.excerpt | split: "<div" | first | split: "</p>" -%}
+  {%- for paragraph in prose -%}
+    {%- assign text = paragraph | strip_html | normalize_whitespace | strip -%}
+    {%- assign start = text | slice: 0 -%}
+    {%- if start == "[" -%}{%- continue -%}{%- endif -%}
+    {%- if page.talk and forloop.first -%}{%- continue -%}{%- endif -%}
+    {%- assign summary = summary | append: " " | append: text -%}
+  {%- endfor -%}
+  {%- assign summary = summary | strip -%}
+  {%- if summary == "" and page.talk -%}
+    {%- assign summary = page.talk | append: ", a talk by Ernie Miller at " | append: page.conference -%}
+  {%- endif -%}
+  {{ summary | default: site.description | truncatewords: 35, "…" | escape_once }}
+{%- else -%}
+  {{ site.description | escape }}
+{%- endif -%}

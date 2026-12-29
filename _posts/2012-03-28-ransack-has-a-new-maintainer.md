@@ -4,9 +4,13 @@ layout: post
 slug: ransack-has-a-new-maintainer
 title: Ransack has a new maintainer!
 tags:
-- gem
+- coding
 - news
 - ransack
+related:
+- 2011-04-01-ransack-the-library-formerly-known-as-metasearch-2-0
+- 2013-11-17-anyone-interested-in-activerecord-hackery
+- 2011-01-25-how-writing-libraries-restored-my-faith-in-open-source
 ---
 
 I'm really psyched (and more than a little bit relieved) to announce that Ransack has a new maintainer. [Ryan Bigg](https://twitter.com/#!/ryanbigg), of Ruby Hero fame and SpreeCommerce employ, has agreed to take on maintaining it. I've long known (and been flattered by knowing) that Spree used MetaSearch to do a bunch of searching legwork in the application, and wondered what would happen when it came time to update to Ransack. I had a vested interest in Ransack as a user, back when writing it, but between my change in job focus and lack of any new apps with the particular use case that Ransack was written to address, I've had difficulty finding time to give it the attention it deserves.

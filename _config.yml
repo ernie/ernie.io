@@ -1,6 +1,7 @@
 permalink: pretty
 title: Ernie Miller
-description: "No, I don't work in NYC, DC, or the valley, and I'm cool with that."
+tagline: You’re bigger than your code.
+description: "Ernie Miller on leading people, growing engineers, and making stuff in the age of AI."
 url: https://ernie.io
 exclude:
 - Gemfile

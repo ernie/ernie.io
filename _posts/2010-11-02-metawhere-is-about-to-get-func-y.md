@@ -6,10 +6,14 @@ title: MetaWhere Is About To Get Func-y
 tags:
 - arel
 - meta_where
-- rails
+- coding
+related:
+- 2010-10-15-converting-your-code-to-arel-2-0
+- 2010-11-21-metasearch-metawhere-and-rails-3-0-3
+- 2012-05-30-sql-literals-in-squeel-or-overriding-backticks-in-ruby
 ---
 
-The next release of [MetaWhere](/projects/metawhere/) is shaping up to add a couple of cool new features to ActiveRecord -- control over join type, and access to SQL functions supported by your database. Before I go into details about them, I'd like to ask those of you who are testing Rails 3-0-stable branch and ARel master already to try out the [arel-2.0 branch](http://github.com/ernie/meta_where/tree/arel-2.0), where these fun changes live. I'd appreciate feedback on how well they work for your apps. Now, on with the show.
+The next release of [MetaWhere](https://github.com/activerecord-hackery/meta_where) is shaping up to add a couple of cool new features to ActiveRecord -- control over join type, and access to SQL functions supported by your database. Before I go into details about them, I'd like to ask those of you who are testing Rails 3-0-stable branch and ARel master already to try out the [arel-2.0 branch](http://github.com/ernie/meta_where/tree/arel-2.0), where these fun changes live. I'd appreciate feedback on how well they work for your apps. Now, on with the show.
 
 <!--more-->
 

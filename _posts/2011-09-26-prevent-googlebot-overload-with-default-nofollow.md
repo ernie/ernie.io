@@ -4,9 +4,10 @@ layout: post
 slug: prevent-googlebot-overload-with-default-nofollow
 title: Prevent GoogleBot Overload with Default Nofollow
 tags:
-- rails
-- ruby
+- coding
 - tip
+related:
+- 2011-01-05-mobile-devices-and-rails-maintaining-your-sanity
 ---
 
 Here's a quick tip to exert greater control over which parts of your site a search engine should crawl: modify your link_to helper to make links rel="nofollow" by default. It's easy:

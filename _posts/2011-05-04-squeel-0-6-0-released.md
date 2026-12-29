@@ -4,12 +4,14 @@ layout: post
 slug: squeel-0-6-0-released
 title: Squeel 0.6.0 released
 tags:
-- gem
-- rails
+- coding
 - squeel
+related:
+- 2011-04-13-introducing-squeel
+- 2011-07-03-whats-new-with-squeel
 ---
 
-I've been hard at work trying to finish up [Squeel](/projects/squeel) before RailsConf (if you're going, and you'd like to meet up, feel free to [stalk me](http://en.oreilly.com/rails2011/profile/111648)). Here's what's new since my last post:
+I've been hard at work trying to finish up [Squeel](https://github.com/activerecord-hackery/squeel) before RailsConf (if you're going, and you'd like to meet up, feel free to [stalk me](http://en.oreilly.com/rails2011/profile/111648)). Here's what's new since my last post:
 
 <!--more-->
 

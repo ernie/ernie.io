@@ -3,10 +3,11 @@ comments: true
 layout: post
 title: Using the ActiveRecord Attributes API
 tags:
-- ruby
-- rails
-- activerecord
 - coding
+- activerecord
+related:
+- 2012-07-17-persistence-is-a-solved-problem
+- 2013-10-07-activerecord-where-not-sane-true
 ---
 
 I've been working on a project at [nVisium](https://nvisium.com) that has

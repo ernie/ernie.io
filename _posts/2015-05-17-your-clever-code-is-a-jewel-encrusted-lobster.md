@@ -4,6 +4,10 @@ layout: post
 title: Your Clever Code is a Jewel-Encrusted Lobster
 tags:
 - coding
+related:
+- 2013-09-16-the-cost-of-if
+- 2016-11-22-talk-lies
+- 2008-08-19-today-youre-as-dumb-as-youll-ever-be
 ---
 
 I want to share a quick story with you. It's about one of the most memorable

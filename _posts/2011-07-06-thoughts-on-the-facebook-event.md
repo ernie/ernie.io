@@ -7,6 +7,9 @@ tags:
 - facebook
 - google
 - industry
+related:
+- 2009-07-08-is-google-about-to-jump-the-shark
+- 2008-03-31-why-us-networks-lag-behind
 ---
 
 By my use of sarcastic quotes in the title, I suppose you can surmise that my general opinion is that the [Facebook "Something Awesome" event](http://livestre.am/Rftx), wasn't. Group text chat, a new design, and Skype integration? Seriously?

@@ -5,10 +5,12 @@ slug: squeel-1-0-released
 title: Squeel 1.0 Released!
 tags:
 - activerecord
-- gem
-- rails
-- ruby
+- coding
 - squeel
+related:
+- 2011-02-18-the-metawhere-2-0-rewrite
+- 2011-09-29-a-belated-post-on-squeel-sifters
+- 2012-05-30-sql-literals-in-squeel-or-overriding-backticks-in-ruby
 ---
 I can’t begin to say how long I’ve been looking forward to writing this post. Actually, I guess I can. About a year and 2 months, based on the date of my post about [“The MetaWhere 2.0 Rewrite”][1]. [Squeel][2] has just reached an important milestone in its life: [version 1.0][3]. Since I [initially started working on it][4], it’s evolved in ways I didn’t even imagine.  
 

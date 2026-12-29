@@ -4,9 +4,12 @@ layout: post
 slug: accessing-instance-variables-in-squeel-or-fun-with-bindings-and-instance_eval
 title: Accessing Instance Variables in Squeel (or, Fun with Bindings and instance_eval)
 tags:
-- gem
-- ruby
+- coding
 - squeel
+related:
+- 2012-05-30-sql-literals-in-squeel-or-overriding-backticks-in-ruby
+- 2012-09-23-making-ruby-dance
+- 2011-09-29-a-belated-post-on-squeel-sifters
 ---
 
 In the spirit of the recent [post](/2012/05/30/sql-literals-in-squeel-or-overriding-backticks-in-ruby/) on the ` method, I thought I might write a little bit about another interesting bit in the Squeel DSL. Again, less for the benefit of the Squeel user, and more from the "hey, this is a useful trick to have up your sleeve as a Ruby programmer" angle. If a few less people ask me how to access instance variables or methods from a Squeel DSL block, that's just a bonus.

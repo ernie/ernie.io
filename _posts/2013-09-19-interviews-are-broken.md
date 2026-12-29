@@ -5,6 +5,10 @@ title: Interviews are Broken
 tags:
 - career
 - culture
+related:
+- 2013-09-23-on-snark
+- 2013-09-07-on-funemployment-and-my-next-job
+- 2015-12-05-market-rate-is-for-lobsters
 ---
 Since last week, I've lost count of the number of interviews I've done, thanks
 to a well-received article about my

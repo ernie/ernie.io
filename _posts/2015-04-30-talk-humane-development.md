@@ -5,8 +5,12 @@ title: 'Talk: "Humane Development"'
 talk: Humane Development
 conference: RailsConf 2015
 tags:
-- talk
+- speaking
 - conferences
+related:
+- 2014-12-17-humane-development
+- 2016-03-15-talk-humane-development-empathy-unpacked
+- 2013-07-16-overtime-is-morphine
 ---
 
 **Conference**: [RailsConf 2015](http://railsconf.com/)  

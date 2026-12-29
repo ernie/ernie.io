@@ -6,7 +6,10 @@ title: MetaUpdates
 tags:
 - meta_search
 - meta_where
-- rails
+- coding
+related:
+- 2010-04-15-introducing-metawhere
+- 2010-03-07-metasearch-object-based-searching-for-rails-3
 ---
 
 [MetaSearch](http://github.com/ernie/meta_search) and [MetaWhere](http://github.com/ernie/meta_where) updates, I mean. I spent some time over the weekend (and technically tonight, as well) wrapping up some nifty new features on MetaSearch and MetaWhere. Read on for the highlights.

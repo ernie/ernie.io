@@ -5,7 +5,9 @@ slug: importing-legacy-data-to-your-rails-database
 title: Importing Legacy Data to Your Rails Database
 tags:
 - coding
-- rails
+related:
+- 2008-06-02-updating-mysql-datetimes-for-rails-21-time-zones
+- 2008-02-22-parsing-the-wow-armory-with-rails
 ---
 
 A while back, I faced the need to migrate some old data out of a simple web application done by another group within my company. The app was designed on the quick, and basically just dumped all input into one table, without much (any?) sanity-checking. As I sat down with my trusty text editor, ready to whip out a few lines of Perl as I'd done so many times before to quickly scrub and load this data into its appropriate place within its new home, it occurred to me that I was just about to reimplement a bunch of validations and transformations I'd already taken care of once in Ruby. Yes, I had temporarily taken leave of my senses. There had to be a better way, and there was.

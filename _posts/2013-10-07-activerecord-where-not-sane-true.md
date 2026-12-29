@@ -3,10 +3,13 @@ comments: true
 layout: post
 title: ActiveRecord.where.not(:sane => true)
 tags:
-- ruby
 - coding
 - squeel
 - activerecord
+related:
+- 2013-05-22-talk-an-intervention-for-activerecord
+- 2013-07-14-squeel-1-1-0-released
+- 2013-11-17-anyone-interested-in-activerecord-hackery
 ---
 TL;DR - ActiveRecord: This is yak country.
 

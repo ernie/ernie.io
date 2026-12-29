@@ -5,6 +5,9 @@ title: Recent Podcast Appearances
 tags:
   - humanedevelopment
   - media
+related:
+- 2014-12-17-humane-development
+- 2015-04-30-talk-humane-development
 ---
 
 It's been a busy few weeks, with a visit to St. Augustine to speak at

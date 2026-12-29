@@ -1,11 +1,6 @@
 ---
 layout: default
 ---
-<h2>Posts tagged: {{ page.tag }}</h2>
-<ul>
-  {% for post in page.posts %}
-  <li>
-    <a href="{{ post.url }}">{{ post.title }}</a> ({{ post.date | date_to_string }} | Tags: {{ post | tags }})
-  </li>
-  {% endfor %}
-</ul>
+<div class="column tagged">
+  {% include post_list.html posts=page.posts %}
+</div>

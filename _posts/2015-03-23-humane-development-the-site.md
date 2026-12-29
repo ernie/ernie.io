@@ -4,6 +4,9 @@ layout: post
 title: Humane Development (the site)
 tags:
   - humanedevelopment
+related:
+- 2014-12-17-humane-development
+- 2015-04-13-recent-podcast-appearances
 ---
 
 Over the weekend, I pushed up an early version of [the new Humane Development

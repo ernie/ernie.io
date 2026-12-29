@@ -6,6 +6,10 @@ title: 'PHP: A Bridge Too Many?'
 tags:
 - coding
 - philosophy
+related:
+- 2011-06-14-wth-is-happening-to-rails-ill-tell-you
+- 2013-12-06-keynote-thats-not-very-ruby-of-you
+- 2014-03-26-youre-already-a-programmer
 ---
 
 Development language preferences are funny things. I'm well aware of the benefits that come from being familiar with many languages, not least of which is the perspective needed to discern the right tool for each job. As they say, when the only tool you have is a hammer, everything looks like a nail. I've had exposure (in varying degrees) to a fair number of programming languages in my time: BASIC, Pascal, Ada, C, Bourne Shell, Perl, Python, PHP, Java, Javascript, VB, and Ruby among them, so I feel as though I do have some general ideas about the kinds of features I look for in a language.

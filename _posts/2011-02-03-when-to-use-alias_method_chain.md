@@ -5,7 +5,10 @@ slug: when-to-use-alias_method_chain
 title: When to use alias_method_chain
 tags:
 - coding
-- ruby
+related:
+- 2014-10-23-in-defense-of-alias
+- 2012-10-11-ruby-tidbit-super-and-parameter-reassignment
+- 2008-08-02-modifying-association-methods-dynamically
 ---
 
 Recently, I stumbled upon a fork of one of my projects in which someone made a really intelligent-sounding commit: "Remove needless indirection of alias_method_chain." He used the term _indirection_, so I was duly impressed, and my curiosity was piqued: had I sinned against the programming gods and used an alias_method_chain when it wasn't needed? No, I hadn't. alias_method_chain is frequently abused in the Rails world, but it wouldn't exist if there wasn't a valid use case.

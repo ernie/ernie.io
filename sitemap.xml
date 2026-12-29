@@ -5,7 +5,12 @@ layout: null
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{{ site.url }}{{ site.baseurl }}/talks/</loc>
-    <lastmod>{{ site.tags.talk.first.date | date_to_xmlschema }}</lastmod>
+    <lastmod>{{ site.posts | where_exp: "post", "post.talk" | map: "date" | first | date_to_xmlschema }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>{{ site.url }}{{ site.baseurl }}/about/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>

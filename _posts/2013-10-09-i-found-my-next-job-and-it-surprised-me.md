@@ -6,6 +6,10 @@ tags:
 - life
 - career
 - happiness
+related:
+- 2013-09-07-on-funemployment-and-my-next-job
+- 2013-09-23-on-snark
+- 2012-12-15-why-i-love-being-a-programmer-in-louisville-or-why-i-wont-relocate-to-work-for-your-startup
 ---
 A month ago, I wrote a
 [post about being funemployed](/2013/09/07/on-funemployment-and-my-next-job/).

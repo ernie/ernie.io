@@ -6,6 +6,10 @@ tags:
 - coding
 - design
 - philosophy
+related:
+- 2013-06-14-no
+- 2015-05-17-your-clever-code-is-a-jewel-encrusted-lobster
+- 2008-08-19-today-youre-as-dumb-as-youll-ever-be
 ---
 Complexity.
 

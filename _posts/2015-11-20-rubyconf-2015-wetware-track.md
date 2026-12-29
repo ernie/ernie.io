@@ -6,6 +6,10 @@ tags:
   - conferences
   - happiness
   - life
+related:
+- 2015-05-11-you-should-be-a-conference-guide
+- 2016-03-15-talk-humane-development-empathy-unpacked
+- 2014-12-17-humane-development
 ---
 
 This year, when people asked me what I was speaking about at RubyConf, I got to

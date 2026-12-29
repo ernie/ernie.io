@@ -5,8 +5,12 @@ title: 'Talk: "Curmudgeon"'
 talk: Curmudgeon
 conference: RailsConf 2014
 tags:
-- talk
+- speaking
 - conferences
+related:
+- 2011-06-14-wth-is-happening-to-rails-ill-tell-you
+- 2014-12-18-talk-ruby-after-rails
+- 2013-12-06-keynote-thats-not-very-ruby-of-you
 ---
 
 **Conference**: [RailsConf 2014](http://railsconf.com/)  

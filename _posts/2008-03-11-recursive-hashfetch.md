@@ -5,7 +5,9 @@ slug: recursive-hashfetch
 title: Recursive Hash#fetch
 tags:
 - coding
-- rails
+related:
+- 2011-07-16-benchmarking-rubys-enumerable
+- 2008-08-02-modifying-association-methods-dynamically
 ---
 
 Recently, I found myself wishing for a recursive version of Hash#fetch that would get all values from a nested hash structure. I looked around for a while, and couldn't find one, so I made a little mixin called Hash#fetch_all. It returns an array containing all values matching a given key from any level within such a structure. It definitely still feels like it could be improved on, but it works.

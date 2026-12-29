@@ -3,9 +3,12 @@ comments: true
 layout: post
 title: Anyone Interested in ActiveRecord Hackery?
 tags:
-- ruby
-- gems
+- coding
 - activerecord
+related:
+- 2011-01-25-how-writing-libraries-restored-my-faith-in-open-source
+- 2012-03-28-ransack-has-a-new-maintainer
+- 2013-10-07-activerecord-where-not-sane-true
 ---
 I've been maintaining a bunch of gems that integrate deeply with ActiveRecord
 for going on 5 years now. I'm really proud of some of the things I've built, and

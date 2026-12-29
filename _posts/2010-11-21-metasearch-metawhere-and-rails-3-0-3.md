@@ -4,9 +4,11 @@ layout: post
 slug: metasearch-metawhere-and-rails-3-0-3
 title: MetaSearch, MetaWhere, and Rails 3.0.3
 tags:
-- gem
+- coding
 - meta_search
-- rails
+related:
+- 2010-11-02-metawhere-is-about-to-get-func-y
+- 2010-10-12-metasearch-0-9-7-1
 ---
 
 Well, Rails 3.0.3 is out, and it includes all of that ARel 2.x goodness I was rambling about a few weeks ago. Anyway, I just wanted to make a quick post here because I haven't gotten around to updating docs with details on how to use all the new toys.

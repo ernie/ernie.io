@@ -6,8 +6,11 @@ talk: An Intervention for ActiveRecord
 conference: RailsConf 2013
 tags:
 - speaking
-- talk
 - conferences
+related:
+- 2013-10-07-activerecord-where-not-sane-true
+- 2012-07-17-persistence-is-a-solved-problem
+- 2010-05-11-activerecord-relation-vs-arel
 ---
 
 **Conference**: [RailsConf 2013](http://railsconf.com/)  

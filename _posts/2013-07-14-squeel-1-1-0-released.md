@@ -4,8 +4,11 @@ layout: post
 title: Squeel 1.1.0 released!
 tags:
 - squeel
-- ruby
+- coding
 - activerecord
+related:
+- 2013-11-17-anyone-interested-in-activerecord-hackery
+- 2013-10-07-activerecord-where-not-sane-true
 ---
 
 It's taken a good bit of work to get [Squeel](https://github.com/ernie/squeel)

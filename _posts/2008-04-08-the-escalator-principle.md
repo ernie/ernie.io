@@ -5,6 +5,9 @@ slug: the-escalator-principle
 title: The Escalator Principle
 tags:
 - philosophy
+related:
+- 2011-06-02-scaling-web-applications-my-3-questions-philosophy
+- 2008-03-26-when-less-is-more
 ---
 
 I love Google's quote of the day feature. Every so often a real gem shows up there. Today was one of those days. Let me introduce you to the Escalator Principle.

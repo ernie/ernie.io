@@ -5,10 +5,10 @@ slug: whats-new-with-squeel
 title: What's new with Squeel?
 tags:
 - coding
-- gem
-- rails
-- ruby
 - squeel
+related:
+- 2011-09-29-a-belated-post-on-squeel-sifters
+- 2012-04-23-squeel-1-0-released
 ---
 
 Why, I'm glad you asked! It's been a while since I've made any updates about Squeel -- since before RailsConf, actually! A lot's been added since then.

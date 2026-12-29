@@ -5,6 +5,9 @@ title: SNMP in Elixir
 tags:
 - elixir
 - coding
+related:
+- 2016-01-07-venture-released
+- 2008-03-18-of-badgers-and-xml-custom-xml-serialization-in-rails
 ---
 Not too long ago, I finally got around to trying out Elixir. It's amazing.
 Seriously, you should try it out. It has this peculiar and compelling quality

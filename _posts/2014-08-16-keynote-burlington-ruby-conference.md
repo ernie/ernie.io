@@ -6,9 +6,11 @@ talk: Opening Keynote
 conference: Burlington Ruby Conference 2014
 tags:
 - speaking
-- talk
 - keynote
 - conferences
+related:
+- 2014-12-18-talk-ruby-after-rails
+- 2014-05-25-talk-curmudgeon
 ---
 
 **Conference**: [Burlington Ruby Conference](http://burlingtonrubyconference.com/)  

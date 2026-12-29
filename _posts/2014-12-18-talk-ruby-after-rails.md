@@ -5,8 +5,11 @@ title: 'Talk: "Ruby after Rails"'
 talk: Ruby after Rails
 conference: RubyConf 2014
 tags:
-- talk
+- speaking
 - conferences
+related:
+- 2014-08-16-keynote-burlington-ruby-conference
+- 2011-06-14-wth-is-happening-to-rails-ill-tell-you
 ---
 
 **Conference**: [RubyConf 2014](http://rubyconf.org/)  

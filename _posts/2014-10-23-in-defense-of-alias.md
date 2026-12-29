@@ -3,8 +3,11 @@ comments: true
 layout: post
 title: In Defense of Alias
 tags:
-- ruby
 - coding
+related:
+- 2011-02-03-when-to-use-alias_method_chain
+- 2015-05-17-your-clever-code-is-a-jewel-encrusted-lobster
+- 2012-10-11-ruby-tidbit-super-and-parameter-reassignment
 ---
 As some of you already know, I've recently started a new job as Director of
 Engineering at [nVisium](https://nvisium.com).

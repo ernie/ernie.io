@@ -4,9 +4,12 @@ layout: post
 slug: metawhere-updates-in-more-detail
 title: MetaWhere updates, in more detail
 tags:
-- gem
+- coding
 - meta_where
-- rails
+related:
+- 2010-04-15-introducing-metawhere
+- 2010-08-26-why-metawhere-0-9-2-raises-errors-and-why-youll-thank-me-later
+- 2010-11-02-metawhere-is-about-to-get-func-y
 ---
 
 With [Rails 3.0 RC released](http://weblog.rubyonrails.org/2010/7/26/rails-3-0-release-candidate), I decided I'd better step up the pace on the [promise](/2010/06/30/scoping-searches-with-metasearch/) I made to cover recent updates to MetaWhere and MetaSearch in more detail prior to Rails 3 final. Tonight, I'd like to spend some time on detailing the changes to MetaWhere since 0.3.3.

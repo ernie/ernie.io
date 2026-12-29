@@ -6,6 +6,9 @@ tags:
 - speaking
 - upcoming-talk
 - conferences
+related:
+- 2013-12-06-keynote-thats-not-very-ruby-of-you
+- 2013-05-22-talk-an-intervention-for-activerecord
 ---
 
 Next week, I'm traveling to Moscow, to meet new people and speak at the

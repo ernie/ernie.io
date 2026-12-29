@@ -5,10 +5,11 @@ slug: the-metawhere-2-0-rewrite
 title: The MetaWhere 2.0 Rewrite
 tags:
 - coding
-- gem
 - meta_where
-- rails
-- ruby
+related:
+- 2011-04-13-introducing-squeel
+- 2011-04-01-ransack-the-library-formerly-known-as-metasearch-2-0
+- 2012-04-23-squeel-1-0-released
 ---
 
 If you [follow me on Twitter](http://twitter.com/erniemiller) or have been following the rails core mailing list lately, you might have seen mention of the MetaWhere rewrite I've been working on. If you haven't, let me start by linking you to the [rewrite branch on GitHub](http://github.com/ernie/meta_where/tree/rewrite). This is just a quick post explaining why I'm rewriting it, and why you should care.

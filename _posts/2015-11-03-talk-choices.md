@@ -5,8 +5,12 @@ title: 'Talk: "Choices"'
 talk: Choices
 conference: Keep Ruby Weird 2015
 tags:
-- talk
+- speaking
 - conferences
+related:
+- 2016-01-07-venture-released
+- 2014-04-28-talk-dont
+- 2017-01-19-stepping-back
 ---
 
 **Conference**: [Keep Ruby Weird](http://keeprubyweird.com)  

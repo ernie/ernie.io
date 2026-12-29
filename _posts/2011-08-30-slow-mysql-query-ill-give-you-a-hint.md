@@ -7,8 +7,11 @@ tags:
 - activerecord
 - mysql
 - postgresql
-- rails
+- coding
 - sql
+related:
+- 2011-08-24-the-cure-for-activerecord-instantiation-anxiety-valium
+- 2011-06-02-scaling-web-applications-my-3-questions-philosophy
 ---
 
 I have a confession to make: I've placed too much trust in MySQL's query planner. By the phrase, "too much trust," I mean to say, "any trust, at all, ever." 

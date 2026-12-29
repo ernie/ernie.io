@@ -6,6 +6,10 @@ title: How Writing Libraries Restored my Faith in Open Source
 tags:
 - coding
 - philosophy
+related:
+- 2011-10-18-you-should-write-a-ruby-gem
+- 2013-11-17-anyone-interested-in-activerecord-hackery
+- 2012-03-28-ransack-has-a-new-maintainer
 ---
 
 37signals recently [announced](http://productblog.37signals.com/products/2011/01/well-be-retiring-our-support-of-openid-on-may-1.html) that they intend to drop support for OpenID authentication in their products. Good move. Even as a geek -- someone who understands the reasoning behind OpenID -- I've always found the actual implementations of OpenID to be needlessly cumbersome. But that's not what this post is about. This post is about how a parenthetical in a [comment](http://news.ycombinator.com/item?id=2139586) by DHH on a [HN post about the news](http://news.ycombinator.com/item?id=2139352) helped me realize something huge about my experiences in the open source community.

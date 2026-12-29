@@ -4,7 +4,9 @@ layout: post
 title: 7 Lines Every Gem's Rakefile Should Have
 tags:
 - coding
-- ruby
+related:
+- 2011-10-18-you-should-write-a-ruby-gem
+- 2011-01-25-how-writing-libraries-restored-my-faith-in-open-source
 ---
 Having ample documentation and solid test coverage for your gem is great. But
 nothing beats dropping into a console and just playing around.

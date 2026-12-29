@@ -6,7 +6,10 @@ title: ActiveRecord::Relation vs Arel
 tags:
 - arel
 - coding
-- rails
+related:
+- 2010-03-28-advanced-activerecord-3-queries-with-arel
+- 2010-10-15-converting-your-code-to-arel-2-0
+- 2010-05-03-why-i-forked-arel
 ---
 Since the release of [ActiveRecord Query Interface 3.0][1], I think the line has been pretty blurry for the Rails community about where ActiveRecord ends and Arel begins. I’ve seen folks attribute ActiveRecord::PredicateBuilder to Arel, and I’ve seen folks assume that an ActiveRecord::Relation is an Arel object. Neither is the case. Since MetaSearch and MetaWhere both use combinations of ActiveRecord::Relation and Arel under the hood, and I’ve spent some time putting together patches for both Rails core and Arel, the blurry line between them has become more distinct for me. In this post, I hope to clear up some misunderstandings before Rails 3 is released, and the AR 3.0 query interface becomes the norm.
 
@@ -256,5 +259,5 @@ Adding additional wheres to an Arel::Relation works as you might expect from dea
 That’s about it, for now. Hope this helps sharpen up that blurry line between ActiveRecord 3.0 and Arel for a few of you out there!
 
  [1]: http://m.onkey.org/2010/1/22/active-record-query-interface
- [2]: /projects/metawhere
+ [2]: https://github.com/activerecord-hackery/meta_where
  [3]: /2010/03/28/advanced-activerecord-3-queries-with-arel/

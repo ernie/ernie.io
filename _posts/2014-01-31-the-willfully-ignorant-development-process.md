@@ -4,6 +4,10 @@ layout: post
 title: The Willfully Ignorant Development Process
 tags:
 - coding
+related:
+- 2012-08-15-the-greenfield-app-continuum
+- 2012-07-17-persistence-is-a-solved-problem
+- 2013-09-16-the-cost-of-if
 ---
 Almost a year and a half ago, I wrote a post entitled
 ["The Greenfield App Continuum"](/2012/08/15/the-greenfield-app-continuum/). It

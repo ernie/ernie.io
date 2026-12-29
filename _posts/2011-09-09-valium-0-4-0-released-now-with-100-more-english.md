@@ -5,10 +5,11 @@ slug: valium-0-4-0-released-now-with-100-more-english
 title: Valium 0.4.0 released, now with 100% more English
 tags:
 - activerecord
-- gem
-- rails
-- ruby
+- coding
 - valium
+related:
+- 2011-08-24-the-cure-for-activerecord-instantiation-anxiety-valium
+- 2012-01-11-valium-0-5-0-and-the-future-of-valium-attr_bucket
 ---
 
 Just a quick update about Valium [0.4.0](https://github.com/ernie/valium/tree/v0.4.0). In [0.3.0](https://github.com/ernie/valium/tree/v0.3.0), I enabled support for extracting attribute values from associations (a la User.posts[:id]). That was awesome, but as it turns out, [not too compatible with 3.0.x associations](https://github.com/ernie/valium/issues/4).

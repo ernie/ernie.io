@@ -3,8 +3,10 @@ comments: true
 layout: post
 title: Rails application.rb Recommendations
 tags:
-- rails
 - coding
+related:
+- 2015-06-24-using-the-activerecord-attributes-api
+- 2014-05-25-talk-curmudgeon
 ---
 
 Today's post is going to be short and sweet.  Because I find myself using a few

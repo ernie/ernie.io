@@ -6,9 +6,12 @@ talk: "That's Not Very Ruby of You"
 conference: RubyConf 2013
 tags:
 - speaking
-- talk
 - keynote
 - conferences
+related:
+- 2015-05-17-your-clever-code-is-a-jewel-encrusted-lobster
+- 2014-05-25-talk-curmudgeon
+- 2014-01-31-the-willfully-ignorant-development-process
 ---
 
 **Conference**: [RubyConf 2013](http://rubyconf.org/)  

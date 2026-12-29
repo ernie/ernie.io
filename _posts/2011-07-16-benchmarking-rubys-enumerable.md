@@ -7,7 +7,10 @@ tags:
 - jruby
 - performance
 - rubinius
-- ruby
+- coding
+related:
+- 2011-08-24-the-cure-for-activerecord-instantiation-anxiety-valium
+- 2008-03-11-recursive-hashfetch
 ---
 
 Lately, I've been spending some time filtering data sets in Ruby. A common pattern when filtering data on multiple criteria involves short-circuiting processing at the first match or non-match, depending on whether conditions are being evaluated in an any/or or all/and context, respectively. As a result, I thought I'd run a few quick benchmarks on several implementations of this pattern. The results surprised me, so I thought I would share them here.

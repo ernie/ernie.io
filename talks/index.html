@@ -1,11 +1,8 @@
 ---
 layout: default
+title: Speaking
 ---
-<article>
-  <header>
-    <h1>Talks</h1>
-  </header>
-
+<article class="prose">
   <p>
     I've been speaking since I was about a year old, but only doing conference
     speaking since 2013, when I finally made a
@@ -27,13 +24,22 @@ layout: default
     find out:
   </p>
   <p>
-    <a href="&#109;ail&#116;o&#58;e%&#55;2nie+spea%&#54;Bi&#37;&#54;Eg&#64;&#101;rn&#105;e%2E&#105;&#111;" class="button">invite me!</a>
+    <a href="&#109;ail&#116;o&#58;e%&#55;2nie+spea%&#54;Bi&#37;&#54;Eg&#64;&#101;rn&#105;e%2E&#105;&#111;" class="button">Invite me to speak</a>
   </p>
 
-  <h2>Published Talks:</h2>
+  {% if site.data.upcoming_talks.size > 0 %}
+  <h2>Upcoming talks</h2>
+  <ul>
+  {% for talk in site.data.upcoming_talks %}
+    <li><a href="{{ talk.url }}">{{ talk.conference }}</a>, {{ talk.location }}, {{ talk.dates }}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+
+  <h2>Published talks</h2>
   <ul>
   {% for post in site.posts %}
-    {% if post.tags contains 'talk' %}
+    {% if post.talk %}
       <li>
         <a href="{{post.url}}">{{post.talk}}</a>, {{post.conference}}
         {% if post.tags contains 'keynote' %}

@@ -6,8 +6,10 @@ title: The Greenfield App Continuum
 tags:
 - coding
 - philosophy
-- rails
-- ruby
+related:
+- 2012-07-17-persistence-is-a-solved-problem
+- 2014-01-31-the-willfully-ignorant-development-process
+- 2015-10-07-talk-how-to-build-a-skyscraper
 ---
 
 My last post, [Persistence is a Solved Problem](/2012/07/17/persistence-is-a-solved-problem/), got some mixed responses. This post is a bit overdue, as Jeff Iacono asked me to elaborate on the previous post almost a month ago:

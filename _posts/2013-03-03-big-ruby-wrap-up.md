@@ -5,6 +5,10 @@ title: Big Ruby Wrap Up
 tags:
 - speaking
 - conferences
+related:
+- 2013-05-02-talk-the-most-important-optimization-happiness
+- 2013-01-01-my-new-years-resolution-is-speaking
+- 2015-05-11-you-should-be-a-conference-guide
 ---
 
 I returned from [Big Ruby](http://bigrubyconf.com) yesterday, and have had a day

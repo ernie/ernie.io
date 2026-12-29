@@ -6,10 +6,12 @@ title: Scoping Searches with MetaSearch
 tags:
 - coding
 - meta_search
-- rails
+related:
+- 2010-09-20-metasearchbuilderrelation-and-you
+- 2010-03-07-metasearch-object-based-searching-for-rails-3
 ---
 
-Earlier this month, [I released new gems](/2010/06/08/metasearch-and-metawhere-0-5-0-released/) of [MetaSearch](/projects/metasearch/) and [MetaWhere](/projects/metawhere/). These gems were important personal milestones for me, because with the release of Rails 3 beta 4 and Arel 0.4.0, I was finally able to make a gem release of the work I'd been putting in on GitHub the past few months. I gave a few summary release notes, and then all fell silent on this blog. Part of this is because I've been busy at [the office](http://www.missiondata.com), working on a new iPhone app for a client of ours. Starting tonight, and in preparation for Rails 3 final, I'm going to cover some of the features in more detail. First up: scoping searches.
+Earlier this month, [I released new gems](/2010/06/08/metasearch-and-metawhere-0-5-0-released/) of [MetaSearch](https://github.com/activerecord-hackery/meta_search) and [MetaWhere](https://github.com/activerecord-hackery/meta_where). These gems were important personal milestones for me, because with the release of Rails 3 beta 4 and Arel 0.4.0, I was finally able to make a gem release of the work I'd been putting in on GitHub the past few months. I gave a few summary release notes, and then all fell silent on this blog. Part of this is because I've been busy at [the office](http://www.missiondata.com), working on a new iPhone app for a client of ours. Starting tonight, and in preparation for Rails 3 final, I'm going to cover some of the features in more detail. First up: scoping searches.
 
 <!--more-->
 

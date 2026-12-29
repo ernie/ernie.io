@@ -4,6 +4,9 @@ layout: post
 title: Elevator Pitching Myself
 tags:
 - career
+related:
+- 2013-09-07-on-funemployment-and-my-next-job
+- 2021-08-04-reclaiming-the-manager-readme
 ---
 In the business world, the concept of an "elevator pitch" is well known. The
 idea is that you craft a short summary of your company or product, such that it

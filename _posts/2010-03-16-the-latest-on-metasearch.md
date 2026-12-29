@@ -5,9 +5,11 @@ slug: the-latest-on-metasearch
 title: The latest on MetaSearch
 tags:
 - coding
-- gem
 - meta_search
-- rails
+related:
+- 2010-03-07-metasearch-object-based-searching-for-rails-3
+- 2010-09-20-metasearchbuilderrelation-and-you
+- 2010-10-02-the-underused-collection_singular_ids-method
 ---
 
 Version 0.3.0 of MetaSearch is out. Changes since the last time I posted include additional view helpers for gathering array input, the addition of unit tests, and easier attribute and association exclusion that honors excluded attributes through associations.

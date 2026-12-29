@@ -5,7 +5,9 @@ slug: parsing-the-wow-armory-with-rails
 title: Parsing the WoW Armory with Rails
 tags:
 - coding
-- rails
+related:
+- 2008-03-18-of-badgers-and-xml-custom-xml-serialization-in-rails
+- 2008-05-02-importing-legacy-data-to-your-rails-database
 ---
 
 So, in the not-too-distant future, I'm going to need to tie this app I just deployed into a third-party API that exposes data via XML. In the interest of familiarizing myself with working with XML output from non-ActiveResource sources in Rails, I decided to use a publicly-accessible resource many of you may be familiar with: [The World of Warcraft Armory](http://www.wowarmory.com). Since my actual source API isn't available yet, seems as good a choice as any. Plus, given the notorious unreliability of the armory, it also gave me a good chance to see how exception handling needs to be set up.

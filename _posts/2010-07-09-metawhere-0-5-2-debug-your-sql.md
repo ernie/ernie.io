@@ -6,7 +6,9 @@ title: MetaWhere 0.5.2 - Debug your SQL
 tags:
 - coding
 - meta_where
-- rails
+related:
+- 2010-05-11-activerecord-relation-vs-arel
+- 2010-07-26-metawhere-updates-in-more-detail
 ---
 
 I just pushed version 0.5.2 of MetaWhere after some [discussion on the Rails core mailing list](http://groups.google.com/group/rubyonrails-core/browse_thread/thread/cd51596294dbd897), adding the debug_sql method. What's the difference between debug_sql and to_sql, you ask?

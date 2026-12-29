@@ -6,6 +6,10 @@ tags:
 - coding
 - life
 - philosophy
+related:
+- 2016-03-15-talk-humane-development-empathy-unpacked
+- 2013-07-16-overtime-is-morphine
+- 2021-06-14-the-values-donut
 ---
 
 [Update: This post (and the philosophy it described) was formerly titled

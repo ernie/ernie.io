@@ -5,10 +5,12 @@ slug: introducing-squeel
 title: Introducing Squeel!
 tags:
 - coding
-- gem
 - meta_where
-- rails
 - squeel
+related:
+- 2011-02-18-the-metawhere-2-0-rewrite
+- 2012-04-23-squeel-1-0-released
+- 2011-09-29-a-belated-post-on-squeel-sifters
 ---
 
 Not too long ago, I [mentioned](/2011/04/01/ransack-the-library-formerly-known-as-metasearch-2-0/) that a rename for MetaWhere 2.0 was coming. It's here, and the new name is [Squeel](https://github.com/ernie/squeel). A lot has happened since my [post about the rewrite](/2011/02/18/the-metawhere-2-0-rewrite/) a couple months ago, but before we get into that, a bit about the name...

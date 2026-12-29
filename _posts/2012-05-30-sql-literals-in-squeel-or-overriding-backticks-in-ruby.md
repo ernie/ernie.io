@@ -5,8 +5,11 @@ slug: sql-literals-in-squeel-or-overriding-backticks-in-ruby
 title: SQL Literals in Squeel (or, Overriding Backticks in Ruby)
 tags:
 - coding
-- ruby
 - squeel
+related:
+- 2012-06-07-accessing-instance-variables-in-squeel-or-fun-with-bindings-and-instance_eval
+- 2010-04-10-ruby-1-9-basicobject-and-not
+- 2012-04-23-squeel-1-0-released
 ---
 
 A little-known feature of the Squeel DSL is its support for creating SQL Literals via backticks. I didn't make a very big deal about this, because it was ridiculously simple to implement, but it's part of the DSL that I'm really happy with, for reasons I'll go into below. Anyway, a Twitter conversation reminded me that the simple trick I used to implement SQL Literals in Squeel is less well-known than I thought it was.

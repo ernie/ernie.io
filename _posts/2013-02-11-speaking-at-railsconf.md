@@ -7,6 +7,9 @@ tags:
 - upcoming-talk
 - conferences
 - railsconf
+related:
+- 2013-05-22-talk-an-intervention-for-activerecord
+- 2013-10-07-activerecord-where-not-sane-true
 ---
 
 I just got word this weekend that my talk,

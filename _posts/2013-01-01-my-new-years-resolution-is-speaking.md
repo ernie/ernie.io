@@ -5,6 +5,10 @@ title: My New Year's Resolution is Speaking
 tags:
 - life
 - career
+related:
+- 2013-05-02-talk-the-most-important-optimization-happiness
+- 2013-03-03-big-ruby-wrap-up
+- 2017-01-19-stepping-back
 ---
 
 Happy new year, everyone! Since I've found that without an accountability

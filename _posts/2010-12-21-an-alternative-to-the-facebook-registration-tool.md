@@ -7,8 +7,11 @@ tags:
 - devise
 - facebook
 - omniauth
-- rails
+- coding
 - registration
+related:
+- 2008-04-04-simplified-active-directory-authentication
+- 2010-12-08-announcing-figment
 ---
 
 With the [recent announcement](http://developers.facebook.com/blog/post/440) of the Facebook registration tool, there's no doubt that you, the intrepid Rails developer, will be looking into it as a possible means of new user signup, either by choice or by client request. My preference has always been to limit an app's dependence on Facebook as much as possible. I guess it's a holdover from my hardcore OSS zealot days, or something -- though I never had a hacker beard, I can't help feeling there's something inherently evil about Facebook (apart from their love affair with PHP ;)). Anyway, I recently implemented something very much like this feature using Devise and OmniAuth, so I thought I'd share.

@@ -4,6 +4,10 @@ layout: post
 title: And Now for Something Completely Different...
 tags:
 - life
+related:
+- 2017-01-19-stepping-back
+- 2016-03-15-talk-humane-development-empathy-unpacked
+- 2013-12-13-on-cancer
 ---
 
 I don't normally make this kind of post here, because I try to keep this site

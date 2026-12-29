@@ -5,8 +5,12 @@ title: 'Talk: "Stating the Obvious"'
 talk: Stating the Obvious
 conference: RailsConf 2018
 tags:
-- talk
+- speaking
 - conferences
+related:
+- 2016-03-15-talk-humane-development-empathy-unpacked
+- 2015-05-11-you-should-be-a-conference-guide
+- 2021-08-04-reclaiming-the-manager-readme
 ---
 
 **Conference**: [RailsConf](http://railsconf.com/)  

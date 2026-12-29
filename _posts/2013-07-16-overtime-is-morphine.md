@@ -5,6 +5,10 @@ title: Overtime is Morphine
 tags:
 - philosophy
 - happiness
+related:
+- 2014-12-17-humane-development
+- 2013-06-14-no
+- 2013-06-19-my-happiness-formula-me-json
 ---
 
 Overtime. It's a word used often by those who are compensated for their hours

@@ -6,9 +6,12 @@ talk: "The Most Important Optimization: Happiness"
 conference: Ruby Midwest 2013
 tags:
 - speaking
-- talk
 - conferences
 - happiness
+related:
+- 2012-12-15-why-i-love-being-a-programmer-in-louisville-or-why-i-wont-relocate-to-work-for-your-startup
+- 2013-06-19-my-happiness-formula-me-json
+- 2013-09-07-on-funemployment-and-my-next-job
 ---
 
 Recently, I saw Ashe Dryden's excellent

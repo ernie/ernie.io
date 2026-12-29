@@ -5,8 +5,9 @@ slug: updating-mysql-datetimes-for-rails-21-time-zones
 title: Updating MySQL DATETIMEs for Rails 2.1 Time Zones
 tags:
 - coding
-- rails
-- ruby
+related:
+- 2008-05-02-importing-legacy-data-to-your-rails-database
+- 2011-08-30-slow-mysql-query-ill-give-you-a-hint
 ---
 
 So, if you haven't heard, [Rails 2.1 was released yesterday](http://weblog.rubyonrails.org/2008/6/1/rails-2-1-time-zones-dirty-caching-gem-dependencies-caching-etc), And it comes chock full of time zoney goodness. But wait, don't run off and enable time zone support in your app without reading this first!

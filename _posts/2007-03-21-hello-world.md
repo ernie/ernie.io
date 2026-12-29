@@ -6,6 +6,10 @@ title: Hello, world.
 tags:
 - coding
 - site
+related:
+- 2014-03-26-youre-already-a-programmer
+- 2010-08-04-coder-archetypes-the-line-worker-and-the-artist
+- 2008-03-28-the-joy-of-user-driven-development
 ---
 
 Hi. My name is Ernie. I like to write software. It's something I've been doing since I was 6 years old, when my folks got a TRS-80 Color Computer 2 from our local Radio Shack. I pored through books at my school library that had programs I could type in and run, and saved a bunch of them to tape (yes, tape) to mess with later.

@@ -5,6 +5,9 @@ slug: a-little-subversion-gotcha
 title: A little Subversion gotcha
 tags:
 - coding
+related:
+- 2010-09-10-git-bisect-is-awesome
+- 2011-12-12-textmate-2-rmate-awesome
 ---
 
 At the office, my development machine is (unfortunately) a Windows box. I was setting up [Capistrano](http://www.capify.org) for an app I was about to deploy, and checked the deploy.rb, Capfile, and script/spin files into Subversion from my Windows machine. This led to an interesting little gotcha.

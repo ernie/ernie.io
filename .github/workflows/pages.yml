@@ -14,13 +14,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1 # reads .ruby-version
+      - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
       - run: bundle exec jekyll build --trace
         env:
           JEKYLL_ENV: production
-          TZ: America/New_York # post dates have no zone; keeps feed timestamps stable
+          TZ: America/New_York
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

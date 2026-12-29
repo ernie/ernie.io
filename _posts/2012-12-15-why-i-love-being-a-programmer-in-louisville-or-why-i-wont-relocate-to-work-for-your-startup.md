@@ -7,6 +7,10 @@ tags:
 - career
 - life
 - philosophy
+related:
+- 2015-12-05-market-rate-is-for-lobsters
+- 2013-05-02-talk-the-most-important-optimization-happiness
+- 2013-09-07-on-funemployment-and-my-next-job
 ---
 
 *[Update: You can now [view my talk on this subject](/2013/05/02/talk-the-most-important-optimization-happiness/).]*

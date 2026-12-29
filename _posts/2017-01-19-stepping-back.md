@@ -4,6 +4,10 @@ layout: post
 title: Stepping Back
 tags:
 - life
+related:
+- 2013-06-14-no
+- 2013-12-13-on-cancer
+- 2015-11-03-talk-choices
 ---
 
 **[TL;DR: I'm not submitting to speak at any conferences this year. If you

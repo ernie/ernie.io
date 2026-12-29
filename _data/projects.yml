@@ -1,0 +1,8 @@
+- name: Gander
+  url: https://gander.ernie.io
+  image: /assets/images/projects/gander.jpg
+  description: "A VR mod for Untitled Goose Game. Experience total goose embodiment. Your head is its head, your arms are its wings, and you can actually honk to honk. If you loved the village the first time, come back and see it through a goose’s eyes."
+- name: Trinity
+  url: https://trinity.run
+  image: /assets/images/projects/trinity.jpg
+  description: "An entire VR-focused ecosystem around Quake III Arena: a modernized engine, a mod, and a site that tracks every match. Play in VR against friends on a regular screen, then check your stats, replay the match, or watch the next one live, right in your browser."

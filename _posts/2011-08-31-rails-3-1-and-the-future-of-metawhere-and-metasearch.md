@@ -4,12 +4,15 @@ layout: post
 slug: rails-3-1-and-the-future-of-metawhere-and-metasearch
 title: Rails 3.1 and the future of MetaWhere and MetaSearch
 tags:
-- gem
+- coding
 - meta_search
 - meta_where
-- rails
 - ransack
 - squeel
+related:
+- 2011-04-13-introducing-squeel
+- 2011-04-01-ransack-the-library-formerly-known-as-metasearch-2-0
+- 2013-11-17-anyone-interested-in-activerecord-hackery
 ---
 
 Rails 3.1.0 has dropped, and hours later I received my first "report" that MetaWhere doesn't work with Rails 3.1. For those of you who read this blog or [follow me on Twitter](http://twitter.com/erniemiller), this should come as no surprise. Still, I wanted to make a quick announcement here, if only to have a place to link people to when they inquire.

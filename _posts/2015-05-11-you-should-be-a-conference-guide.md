@@ -5,6 +5,10 @@ title: You Should be a Conference Guide
 tags:
 - conferences
 - happiness
+related:
+- 2015-11-20-rubyconf-2015-wetware-track
+- 2014-03-26-youre-already-a-programmer
+- 2018-05-17-talk-stating-the-obvious
 ---
 I've had a couple of weeks to reflect on my RailsConf experience, and now that
 I have, I can safely say I enjoyed this year's RailsConf more than any previous

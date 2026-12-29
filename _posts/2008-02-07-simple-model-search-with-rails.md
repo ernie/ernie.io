@@ -5,7 +5,10 @@ slug: simple-model-search-with-rails
 title: Simple Model Search with Rails
 tags:
 - coding
-- rails
+related:
+- 2010-02-24-simplesearch-searching-activerecord-objects-with-form-for
+- 2010-03-07-metasearch-object-based-searching-for-rails-3
+- 2011-04-01-ransack-the-library-formerly-known-as-metasearch-2-0
 ---
 
 One of the first things I think that many new Rails developers set out to do is to find a way to handle basic search forms in a reusable way.

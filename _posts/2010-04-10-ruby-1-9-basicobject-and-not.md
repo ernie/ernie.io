@@ -6,8 +6,10 @@ title: Ruby 1.9, BasicObject, and ! (not)
 tags:
 - coding
 - meta_search
-- rails
-- ruby
+related:
+- 2010-05-03-why-i-forked-arel
+- 2012-05-30-sql-literals-in-squeel-or-overriding-backticks-in-ruby
+- 2012-06-07-accessing-instance-variables-in-squeel-or-fun-with-bindings-and-instance_eval
 ---
 In a recent [discussion on the Rails-core mailing list](http://groups.google.com/group/rubyonrails-core/t/b692d489e0be09a), Joe Smith raised an issue that bothered me while I was working on my fork of Arel: predicate negation (not) has odd left-to-right readability. While only a minor annoyance, it did get me to spend some time tonight investigating a possible solution. This was when I got acquainted with Ruby 1.9′s BasicObject class, and more specifically, `BasicObject#!`.
 

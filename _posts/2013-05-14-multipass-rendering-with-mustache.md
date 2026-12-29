@@ -4,8 +4,10 @@ layout: post
 title: Multipass Rendering With Mustache
 tags:
 - coding
-- ruby
 - mustache
+related:
+- 2012-05-30-sql-literals-in-squeel-or-overriding-backticks-in-ruby
+- 2012-09-23-making-ruby-dance
 ---
 
 I love [Mustache](http://mustache.github.io/) for rendering. Its simplicity

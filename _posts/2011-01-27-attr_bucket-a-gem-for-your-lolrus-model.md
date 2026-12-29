@@ -6,12 +6,12 @@ title: attr_bucket, A Gem for Your Lolrus Model
 tags:
 - attr_bucket
 - coding
-- gem
-- rails
-- ruby
+related:
+- 2012-01-11-valium-0-5-0-and-the-future-of-valium-attr_bucket
+- 2015-06-24-using-the-activerecord-attributes-api
 ---
 
-Good evening, Internet! I hope you had a wonderful and productive workday. Now, with those pleasantries out of the way, I'd like to point you in the direction of a little gem called [attr_bucket](/projects/attr_bucket) that I am regretful for having written even as I type this blog post suggesting you go try it. That is because this gem, while tiny and unassuming, has tremendous potential for evil.
+Good evening, Internet! I hope you had a wonderful and productive workday. Now, with those pleasantries out of the way, I'd like to point you in the direction of a little gem called [attr_bucket](https://github.com/ernie/attr_bucket) that I am regretful for having written even as I type this blog post suggesting you go try it. That is because this gem, while tiny and unassuming, has tremendous potential for evil.
 
 <!--more-->
 

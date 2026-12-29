@@ -4,9 +4,11 @@ layout: post
 slug: squeel-1-0-11-1-1-and-the-future
 title: Squeel 1.0.11, 1.1, and the Future
 tags:
-- gem
-- ruby
+- coding
 - squeel
+related:
+- 2013-07-14-squeel-1-1-0-released
+- 2013-11-17-anyone-interested-in-activerecord-hackery
 ---
 
 Over the weekend, I released Squeel 1.0.10 (and then yanked it and released 1.0.11, because I fail at semantic versioning, putting a deprecation into a patch release). It's been a while since I made a post about a Squeel release, so I thought maybe it was time for an update on what's new, as well as what you can expect in Squeel 1.1/2.0.

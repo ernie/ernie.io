@@ -5,8 +5,9 @@ slug: modifying-association-methods-dynamically
 title: Modifying Association Methods Dynamically
 tags:
 - coding
-- rails
-- ruby
+related:
+- 2011-02-03-when-to-use-alias_method_chain
+- 2013-10-07-activerecord-where-not-sane-true
 ---
 
 Recently, I encountered [a bug in ActiveRecord’s AssociationCollection](http://rails.lighthouseapp.com/projects/8994/tickets/738). When you push a new record into an associated collection, the collection in memory is always appended to, even if :uniq is set for the association. This causes a discrepancy in such a collection’s contents until a reload from the database removes the duplicates. While waiting for feedback on the patch I submitted, I wanted to fix the problem in my application. Now, I could have just redefined the AssociationCollection class during my app’s initialization, but that wouldn’t be very interesting. Since Rails associations are full of strange and wonderful magic, this posed a fun little coding exercise for a Saturday morning.

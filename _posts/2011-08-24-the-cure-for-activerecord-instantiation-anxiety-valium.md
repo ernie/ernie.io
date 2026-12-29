@@ -4,10 +4,12 @@ layout: post
 slug: the-cure-for-activerecord-instantiation-anxiety-valium
 title: 'The Cure for ActiveRecord Instantiation Anxiety: Valium'
 tags:
-- gem
-- rails
-- ruby
+- coding
 - valium
+related:
+- 2012-01-11-valium-0-5-0-and-the-future-of-valium-attr_bucket
+- 2011-08-30-slow-mysql-query-ill-give-you-a-hint
+- 2011-07-16-benchmarking-rubys-enumerable
 ---
 
 No, not the drug -- the Ruby gem! Have you ever written code like this?

@@ -5,8 +5,10 @@ slug: ruby-tidbit-__line__-and-heredocs
 title: 'Ruby Tidbit: __LINE__ and heredocs'
 tags:
 - coding
-- ruby
 - tidbit
+related:
+- 2012-10-11-ruby-tidbit-super-and-parameter-reassignment
+- 2012-12-28-ruby-tidbit-proc-arity
 ---
 You’re probably familiar with __LINE__ keyword in Ruby. Wherever it’s used, it refers to the line number in the current file. It says so [right here in the Ruby docs][1].
 

@@ -5,8 +5,11 @@ slug: railsconf-reflect_on_all_lessons_learned
 title: RailsConf.reflect_on_all_lessons_learned
 tags:
 - coding
-- rails
 - railsconf
+related:
+- 2015-05-11-you-should-be-a-conference-guide
+- 2011-06-14-wth-is-happening-to-rails-ill-tell-you
+- 2011-05-15-heading-to-railsconf
 ---
 
 Today, I'm feeling mostly recovered from my first ever RailsConf, so I thought I would take some time to reflect on what I learned there, and share it with you, my dear reader. So, here we go, in no particular order...

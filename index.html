@@ -1,11 +1,22 @@
 ---
 layout: default
 ---
-
-{% for post in site.posts limit: 15 %}
-  <article class="excerpt">
-    {% include excerpt.html %}
-  </article>
-{% endfor %}
-
-<p>Looking for a previous post? Check <a href="/archives/">the archives</a>.</p>
+<section class="sea">
+  {% assign recent = site.posts | slice: 1, 6 %}
+  {% include post_list.html posts=recent %}
+  <p class="more"><a href="/archives/">All posts in the archives</a></p>
+</section>
+<section class="shore" id="projects">
+  <h2>Things I’m building</h2>
+  <ul>
+    {% for project in site.data.projects %}
+      <li>
+        <a href="{{ project.url }}">
+          <img src="{{ project.image }}" alt="" width="1000" height="525" loading="lazy">
+          <span class="title">{{ project.name }}</span>
+          <span class="about">{{ project.description }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

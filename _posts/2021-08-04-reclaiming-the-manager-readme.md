@@ -4,6 +4,10 @@ layout: post
 title: Reclaiming the Manager README
 tags:
 - leadership
+related:
+- 2021-06-14-the-values-donut
+- 2014-12-17-humane-development
+- 2018-05-17-talk-stating-the-obvious
 ---
 
 This article is long overdue. I promised I'd get around to writing it over two

@@ -6,6 +6,9 @@ tags:
 - speaking
 - upcoming-talk
 - conferences
+related:
+- 2014-12-17-humane-development
+- 2015-04-30-talk-humane-development
 ---
 
 I normally try to make a post here about upcoming conferences ahead of time.

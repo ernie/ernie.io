@@ -4,6 +4,9 @@ layout: post
 title: Humane Development (the shirt)
 tags:
   - humanedevelopment
+related:
+- 2014-12-17-humane-development
+- 2015-03-23-humane-development-the-site
 ---
 
 At this year's Ruby on Ales and MountainWest RubyConf, I gave the first versions

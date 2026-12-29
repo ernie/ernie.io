@@ -3,9 +3,12 @@ comments: true
 layout: post
 title: Venture Released!
 tags:
-- open-source
+- coding
 - elixir
 - react
+related:
+- 2015-11-03-talk-choices
+- 2014-07-10-snmp-in-elixir
 ---
 At Keep Ruby Weird last year, I tried giving a very different kind of talk. It
 was a choose-your-own-adventure-style talk entitled

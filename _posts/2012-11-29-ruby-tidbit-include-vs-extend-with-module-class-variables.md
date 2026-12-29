@@ -5,8 +5,10 @@ slug: ruby-tidbit-include-vs-extend-with-module-class-variables
 title: 'Ruby Tidbit: Include vs Extend with Module Class Variables'
 tags:
 - coding
-- ruby
 - tidbit
+related:
+- 2012-05-11-why-your-ruby-class-macros-might-suck-mine-did
+- 2012-10-11-ruby-tidbit-super-and-parameter-reassignment
 ---
 
 Ruby class variables don't see a lot of use, largely due to one of their more interesting properties -- inheriting classes see (and modify) the same object as their parent. Still, you will at some point find yourself using them, so it's good to understand as much as possible about their behavior. Since modules can have "class variables", I ran a quick experiment last night to see how they behaved. I found the result a little surprising, so I thought I would share.

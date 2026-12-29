@@ -4,8 +4,10 @@ layout: post
 title: "Ruby Tidbit: Proc#arity"
 tags:
 - coding
-- ruby
 - tidbit
+related:
+- 2012-09-10-ruby-tidbit-__line__-and-heredocs
+- 2012-11-01-ruby-tidbit-string-the-original-value-object
 ---
 
 Quick Ruby quiz for you. Consider the following code:

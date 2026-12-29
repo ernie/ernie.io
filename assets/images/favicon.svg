@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .orb { fill: #ff7a66; }
+    .sea { fill: #0b5c5a; }
+    @media (prefers-color-scheme: dark) {
+      .orb { fill: #f3e6bd; }
+      .sea { fill: #2f8f8a; }
+    }
+  </style>
+  <path class="orb" d="M1.6 42A32 32 0 1 1 62.4 42Z"/>
+  <path class="sea" d="M3.2 46H60.8A32 32 0 0 1 3.2 46Z"/>
+</svg>

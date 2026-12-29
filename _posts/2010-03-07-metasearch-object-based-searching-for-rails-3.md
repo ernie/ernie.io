@@ -5,9 +5,11 @@ slug: metasearch-object-based-searching-for-rails-3
 title: MetaSearch, Object-based searching for Rails 3
 tags:
 - coding
-- gem
 - meta_search
-- rails
+related:
+- 2010-03-16-the-latest-on-metasearch
+- 2010-06-30-scoping-searches-with-metasearch
+- 2011-04-01-ransack-the-library-formerly-known-as-metasearch-2-0
 ---
 
 This weekend, I spent some time playing around with [Rails 3](http://weblog.rubyonrails.org/2010/2/5/rails-3-0-beta-release/)'s new [Arel](http://magicscalingsprinkles.wordpress.com/2010/01/28/why-i-wrote-arel/)-based finder code, and put together a new object-based search gem for use with form_for. I'm calling it MetaSearch, both in reference to this domain, and all the metaprogramming fun in writing it. Here are the basics...

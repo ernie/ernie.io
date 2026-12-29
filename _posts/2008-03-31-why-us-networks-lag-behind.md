@@ -5,6 +5,9 @@ slug: why-us-networks-lag-behind
 title: Why U.S. Networks "Lag Behind"
 tags:
 - technology
+related:
+- 2009-07-08-is-google-about-to-jump-the-shark
+- 2011-07-06-thoughts-on-the-facebook-event
 ---
 
 Often, as I’m reading articles discussing the rollout of new mobile phone networks, or next-generation access to the Internet, I’m frustrated by the punditry that accompanies them. Frequently statements are made about how the U.S. “lags behind” Europe and Japan in terms next-gen network deployments, and very rarely are these statements given proper qualifiers, which leaves the average U.S. citizen wondering why we are so far behind the curve. Let me explain why the problem is one of profitability, not one of technology.

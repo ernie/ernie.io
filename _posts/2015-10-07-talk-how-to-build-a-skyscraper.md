@@ -5,8 +5,12 @@ title: 'Talk: "How to Build a Skyscraper"'
 talk: How to Build a Skyscraper
 conference: Full Stack Fest 2015
 tags:
-- talk
+- speaking
 - conferences
+related:
+- 2016-11-22-talk-lies
+- 2012-08-15-the-greenfield-app-continuum
+- 2015-05-17-your-clever-code-is-a-jewel-encrusted-lobster
 ---
 
 **Conference**: [Full Stack Fest 2015](http://fullstackfest.com)  

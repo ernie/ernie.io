@@ -6,7 +6,10 @@ title: Converting Your Code to ARel 2.0
 tags:
 - arel
 - coding
-- rails
+related:
+- 2010-05-11-activerecord-relation-vs-arel
+- 2010-05-03-why-i-forked-arel
+- 2010-11-02-metawhere-is-about-to-get-func-y
 ---
 If you haven’t read [Aaron Patterson’s post][1] about the massive rewrite of ARel that happened for version 2.0, do yourself a favor, and [go read it][1]. It’s good stuff, and Aaron’s work rewriting ARel was a monumental feat of awesomeness. Plus, it’s responsible for tipping me off that someone else did a momentous rewrite: porting the venerable [zombo.com][2] to [HTML5][3]. Back? Good. Aaron mentioned, “for people using ARel directly, some methods have been removed, but all previous functionality should be available in one way or another.” Since I [spent][4] [some][5] [time][6] [making sure][7] that the old functionality was available to support the arel-2.0 branch of [MetaSearch][8] and [MetaWhere][9], I thought I might tackle explaining some of the changes you’ll see.  
 

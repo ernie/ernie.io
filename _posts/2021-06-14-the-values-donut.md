@@ -4,6 +4,10 @@ layout: post
 title: The Values Donut
 tags:
 - leadership
+related:
+- 2021-08-04-reclaiming-the-manager-readme
+- 2014-12-17-humane-development
+- 2013-06-14-no
 ---
 
 During my career, I've been blessed to be part of a number of growing

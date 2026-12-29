@@ -6,6 +6,10 @@ title: 'Coder Archetypes: The Line Worker and the Artist'
 tags:
 - coding
 - philosophy
+related:
+- 2008-03-28-the-joy-of-user-driven-development
+- 2014-12-17-humane-development
+- 2013-09-19-interviews-are-broken
 ---
 
 It's no secret that there are two types of coders out there. The first went out and got a CS degree because someone once told him that there's a good future in anything having to do with computers. We'll call him the Line Worker. The second has a passion for coding. His degree might not be in CS. He may not even have a degree (oh, the _humanity_!), but he **loves** to code. He's an Artist. It's not just a day job for him. Companies who don't seek out and retain Artists are doomed.

@@ -6,6 +6,10 @@ tags:
 - life
 - career
 - happiness
+related:
+- 2013-10-09-i-found-my-next-job-and-it-surprised-me
+- 2013-09-19-interviews-are-broken
+- 2013-06-19-my-happiness-formula-me-json
 ---
 In software development, we don't generally worry about unemployment. We're so
 used to being in high demand that we have enthusiastically embraced a relatively

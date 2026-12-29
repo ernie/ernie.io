@@ -3,6 +3,9 @@ comments: true
 layout: post
 slug: announcing-figment
 title: Announcing Figment!
+related:
+- 2011-03-04-uncard-me
+- 2010-12-21-an-alternative-to-the-facebook-registration-tool
 ---
 
 Hey all. I'd like to take a quick break from our regularly scheduled programming to announce the launch of a site that [@toddbudnikas](http://twitter.com/toddbudnikas) and I have been working hard on for a great client: [Figment](http://figment.com). Technically, this is a couple of days late -- they launched on Monday but we've been busy tuning these past couple of days. About the site...

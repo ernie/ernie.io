@@ -1,0 +1,18 @@
+<ul class="posts">
+  {% for post in include.posts %}
+    {% assign topic = nil %}
+    {% for item in site.data.topics %}
+      {% if post.tags contains item.tag %}
+        {% assign topic = item.label %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% unless topic %}{% assign topic = post.tags.first | capitalize %}{% endunless %}
+    <li>
+      <a href="{{ post.url }}">
+        <span class="title">{{ post.title | smartify }}</span>
+        <span class="when">{% if topic and topic != "" %}{{ topic }}, {% endif %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %Y" }}</time></span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>

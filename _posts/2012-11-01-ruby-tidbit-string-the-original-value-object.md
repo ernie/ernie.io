@@ -5,8 +5,10 @@ slug: ruby-tidbit-string-the-original-value-object
 title: 'Ruby Tidbit: String, the original value object'
 tags:
 - coding
-- ruby
 - tidbit
+related:
+- 2012-08-21-toward-a-more-egalitarian-objectspace
+- 2012-11-29-ruby-tidbit-include-vs-extend-with-module-class-variables
 ---
 
 Recently, a really great article was published over on the [Code Climate Blog](http://blog.codeclimate.com/). Titled ["7 Patterns to Refactor Fat ActiveRecord Models"](http://blog.codeclimate.com/blog/2012/10/17/7-ways-to-decompose-fat-activerecord-models/), it's a must read for everyone who works with Rails. If you haven't read it, go do so.

@@ -6,7 +6,9 @@ title: 'Mobile Devices and Rails: Maintaining your Sanity'
 tags:
 - coding
 - mobile
-- rails
+related:
+- 2010-07-09-uploadify-and-rails-3
+- 2011-09-26-prevent-googlebot-overload-with-default-nofollow
 ---
 
 The "mobile web" may look more like the web we know and love as devices get more powerful, but there will always be a place for a bit of customization in the name of improved UX on mobile browsers. CSS media queries go a long way toward accomplishing this, but you may find yourself wanting to do more. Ask around or do some searches, and you'll find the usual answer to supporting mobile devices in Rails involves adding a MIME alias for text/html named "iphone" or "mobile" with register_alias, then forcing a mobile request's format to this MIME for use with respond_to. This can work, but it's a huge pain in the neck, and I believe there's a better way. Read on.

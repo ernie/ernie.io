@@ -5,8 +5,11 @@ slug: ruby-tidbit-super-and-parameter-reassignment
 title: 'Ruby Tidbit: Super and Parameter Reassignment'
 tags:
 - coding
-- ruby
 - tidbit
+related:
+- 2011-02-03-when-to-use-alias_method_chain
+- 2012-09-10-ruby-tidbit-__line__-and-heredocs
+- 2012-11-29-ruby-tidbit-include-vs-extend-with-module-class-variables
 ---
 
 Something I've always loved about Ruby is that no matter how long I've been using it, it continues to surprise and delight me with neat little tricks. Here's one I was really surprised I never knew until now:

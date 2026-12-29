@@ -6,6 +6,9 @@ title: H8ball, the HTTP Status 8-ball
 tags:
 - coding
 - geekery
+related:
+- 2010-09-27-reaper
+- 2011-03-04-uncard-me
 ---
 
 So, there's this pointless little side project I did last week. It's called [h8ball](http://h8ball.com), and it's completely stupid. I'll say it first so you don't have to. Still, I figured I'd make a quick post about it, all the same, just so you'd know how something so random and stupid came to be.

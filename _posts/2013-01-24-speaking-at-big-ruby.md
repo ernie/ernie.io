@@ -6,6 +6,10 @@ tags:
 - speaking
 - conferences
 - upcoming-talk
+related:
+- 2013-05-02-talk-the-most-important-optimization-happiness
+- 2012-12-15-why-i-love-being-a-programmer-in-louisville-or-why-i-wont-relocate-to-work-for-your-startup
+- 2013-03-03-big-ruby-wrap-up
 ---
 
 In what has to be my most successful

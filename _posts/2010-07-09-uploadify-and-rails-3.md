@@ -5,7 +5,9 @@ slug: uploadify-and-rails-3
 title: Uploadify and Rails 3
 tags:
 - coding
-- rails
+related:
+- 2011-01-05-mobile-devices-and-rails-maintaining-your-sanity
+- 2010-12-21-an-alternative-to-the-facebook-registration-tool
 ---
 
 If you're using [Uploadify](http://www.uploadify.com/), the nifty jQuery file upload plugin -- which we'll forgive for providing all its examples in PHP (*shudder*) -- there's a good chance you followed the general pattern [outlined](http://railstips.org/blog/archives/2009/07/21/uploadify-and-rails23/) by John Nunemaker over at [RailsTips](http://railstips.org/). His article describes in detail how to get Flash to play nicely with Rails sessions using Rack middleware. Unfortunately, Rails 3 requires a few minor changes to this setup.

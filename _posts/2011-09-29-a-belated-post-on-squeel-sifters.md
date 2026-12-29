@@ -4,9 +4,11 @@ layout: post
 slug: a-belated-post-on-squeel-sifters
 title: A Belated Post on Squeel Sifters
 tags:
-- gem
-- rails
+- coding
 - squeel
+related:
+- 2012-04-23-squeel-1-0-released
+- 2012-06-07-accessing-instance-variables-in-squeel-or-fun-with-bindings-and-instance_eval
 ---
 
 A few weeks ago, I added an interesting feature to Squeel, and never really said much about it other than a single [tweet](https://twitter.com/erniemiller/status/111280426244505600) and a brief reference in the [README](https://github.com/ernie/squeel#readme). I'm calling the feature "sifters", and I wanted to write a little bit about the purpose they serve.

@@ -6,8 +6,11 @@ title: Advanced ActiveRecord 3 Queries with Arel
 tags:
 - arel
 - meta_search
-- rails
-- ruby
+- coding
+related:
+- 2010-05-11-activerecord-relation-vs-arel
+- 2010-05-03-why-i-forked-arel
+- 2010-04-15-introducing-metawhere
 ---
 
 If you’ve been playing with Rails 3, you might not know that aside from the documented ways to construct your queries (chaining wheres with SQL fragments and hash conditions), there are some other nifty tricks waiting under the hood for you to discover.

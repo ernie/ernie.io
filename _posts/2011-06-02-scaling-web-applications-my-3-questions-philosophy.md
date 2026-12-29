@@ -6,6 +6,10 @@ title: 'Scaling Web Applications: My "3 Questions" Philosophy'
 tags:
 - coding
 - scaling
+related:
+- 2011-08-30-slow-mysql-query-ill-give-you-a-hint
+- 2008-04-08-the-escalator-principle
+- 2014-01-31-the-willfully-ignorant-development-process
 ---
 
 As I see it, any reasonable plan for scaling web applications is going to address 3 questions:

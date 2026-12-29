@@ -6,6 +6,10 @@ tags:
 - philosophy
 - career
 - coding
+related:
+- 2015-05-11-you-should-be-a-conference-guide
+- 2014-04-28-talk-dont
+- 2016-03-15-talk-humane-development-empathy-unpacked
 ---
 Recently, my friend [Kinsey Ann Durham](https://twitter.com/KinseyAnnDurham)
 asked if I'd be willing to be a mentor for [gSchool](https://www.gschool.it/).

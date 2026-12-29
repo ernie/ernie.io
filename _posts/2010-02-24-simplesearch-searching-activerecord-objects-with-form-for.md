@@ -5,9 +5,10 @@ slug: simplesearch-searching-activerecord-objects-with-form-for
 title: SimpleSearch, searching ActiveRecord Objects with form_for
 tags:
 - coding
-- gem
-- rails
 - simplesearch
+related:
+- 2008-02-07-simple-model-search-with-rails
+- 2010-03-07-metasearch-object-based-searching-for-rails-3
 ---
 
 About 2 years ago, I made a basic how-to [post](/2008/02/07/simple-model-search-with-rails/) on building a search model that could be used with form_for. I still really enjoy this basic pattern for search forms, but it always seemed like most of the gems I found relating to search were far more involved than I need, providing integration with fulltext search engines, and so on.

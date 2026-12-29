@@ -5,9 +5,11 @@ slug: introducing-metawhere
 title: Introducing MetaWhere
 tags:
 - coding
-- gem
 - meta_where
-- rails
+related:
+- 2010-03-28-advanced-activerecord-3-queries-with-arel
+- 2010-07-26-metawhere-updates-in-more-detail
+- 2011-04-13-introducing-squeel
 ---
 
 Recently, I spent some time working on a [patch](https://rails.lighthouseapp.com/projects/8994/tickets/4368) to Rails core to allow ActiveRecord::PredicateBuilder to allow more powerful queries -- that is, support for additional Arel predicates beyond Equality and In. If you're not familiar with PredicateBuilder, that's where the magic happens when converting the arguments you supply to ActiveRecord::Relation#where or ActiveRecord::Base#find's :conditions hash into Arel predicates for a query. Anyway, after a brief discussion with [Pratik](http://m.onkey.org/) on [#rails-contrib](http://rubyonrails.org/community), where he shared a bit of insight into [his thoughts on tackling the same problem](http://gist.github.com/265308) and encouraged me to create a plugin, I came up with a bit of a hybrid -- something that I think scratches this particular itch pretty well for me: [MetaWhere](http://github.com/ernie/meta_where). Read on for how it works. [**Update**: If you're arriving via Ruby5 or the Rails weblog, you might also be interested in [the latest MetaWhere updates](/2010/04/26/metaupdates/), [why I forked Arel](/2010/05/03/why-i-forked-arel/), or the [MetaWhere page on GitHub](https://github.com/ernie/meta_where). Thanks for visiting!]

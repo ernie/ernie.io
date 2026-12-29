@@ -1,94 +1,72 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta name="author" content="Ernie Miller" />
-    <meta name="description" content="Ernie Miller is a values-driven engineering leader, conference speaker, and lover of people based in Naples, Florida." />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#d3e9ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#081a2b" media="(prefers-color-scheme: dark)">
+    <meta name="author" content="{{ site.title }}">
+    {% capture description %}{% include description.html %}{% endcapture %}
+    <meta name="description" content="{{ description }}">
     <meta content="{{ site.title }}" property="og:site_name">
-    {% if page.title %}<meta content="{{ page.title }}" property="og:title">{% else %}<meta content="{{ site.title }}" property="og:title">{% endif %}
-    {% if page.title %}<meta content="article" property="og:type">{% else %}<meta content="website" property="og:type">{% endif %}
-    {% if page.description %}<meta content="{{ page.description }}" property="og:description">{% else %}<meta content="Ernie Miller is a values-driven engineering leader, conference speaker, and lover of people based in Naples, Florida." property="og:description">{% endif %}
+    <meta content="{{ page.title | default: site.title | escape }}" property="og:title">
+    <meta content="{% if page.title %}article{% else %}website{% endif %}" property="og:type">
+    <meta content="{{ description }}" property="og:description">
+    <meta content="{{ site.url }}/assets/images/share.png" property="og:image">
+    <meta content="1200" property="og:image:width">
+    <meta content="630" property="og:image:height">
+    <meta content="The name Ernie Miller beside a coral sun setting into a deep green sea" property="og:image:alt">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="@erniemiller" name="twitter:site">
     {% if page.url %}<meta content="{{ site.url }}{{ page.url }}" property="og:url">{% endif %}
     {% if page.date %}<meta content="{{ page.date | date_to_xmlschema }}" property="article:published_time">{% endif %}
-    {% if page.tags %}{% for tag in page.tags %}<meta content="{{ tag }}" property="article:tag">{% endfor %}{% endif %}
-
-    <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
-    <link rel="stylesheet" href="/stylesheets/site.css" />
-    <link rel="icon" href="/assets/images/icon.png" sizes="32x32" />
+    {% for tag in page.tags %}<meta content="{{ tag }}" property="article:tag">{% endfor %}
+    <title>{% if page.title %}{{ page.title }} - {% elsif page.tag %}Posts tagged {{ page.tag }} - {% endif %}{{ site.title }}</title>
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem('theme') || ''; } catch (e) {}
+    </script>
+    <link rel="preload" href="/assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/stylesheets/site.css">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
+    <script defer src="/assets/js/sky.js"></script>
     {% include analytics.html %}
   </head>
-  <body>
-    <div id="container">
-      <hgroup id="site_header">
-        <h1><a href="/">{{ site.title }}</a></h1>
+  <body{% if page.url == '/' %} class="home"{% endif %}>
+    <div class="stage">
+      <button class="orb" type="button" aria-label="Switch between day and night"></button>
+      <header class="top">
+        <div class="who">
+          <a class="home-link" href="/" aria-hidden="true" tabindex="-1"><img src="/assets/images/portrait.jpg" alt="" width="68" height="68"></a>
+          <a class="name" href="/">{{ site.title }}</a>
+          <p class="tagline">{{ site.tagline }}</p>
+          <div class="links">
+            <a href="&#109;&#97;i&#108;to&#58;%65rni&#101;&#64;%6&#53;r%6E&#105;e&#46;%6&#57;%6F" aria-label="E-mail me" title="E-mail me">{% include icons/e-mail.svg %}</a>
+            <a href="https://x.com/erniemiller" aria-label="X" title="X">{% include icons/x.svg %}</a>
+            <a href="https://github.com/ernie" aria-label="GitHub" title="GitHub">{% include icons/github.svg %}</a>
+            <a href="https://www.linkedin.com/in/erniemiller" aria-label="LinkedIn" title="LinkedIn">{% include icons/linkedin.svg %}</a>
+            <a href="/feed.xml" aria-label="RSS" title="RSS">{% include icons/rss.svg %}</a>
+          </div>
+        </div>
         <nav>
-          <ul>
-            <li><a href="/">Writing</a></li><li><a href="/talks/">Speaking</a></li>
-          </ul>
+          <a href="/">Writing</a>
+          <a href="/talks/">Speaking</a>
+          <a href="/#projects">Projects</a>
+          <a href="/about/">About</a>
         </nav>
-        <h2>No, I don't work in NYC, DC, or the valley, and I'm cool with that.</h2>
-      </hgroup>
-      <div class="clear"></div>
-      <aside id="sidebar">
-        <section id="about">
-          <h1>About the Author</h1>
-          <p>
-            I'm Ernie Miller. But then, you probably knew that by looking at
-            the page title. I'm a values-driven engineering leader,
-            <a href="/talks/">conference speaker</a>, and lover of people based
-            in Naples, Florida.
-          </p>
-          <p>
-            <strong>Want to get in touch?</strong> <a href='&#109;&#97;i&#108;to&#58;%65rni&#101;&#64;%6&#53;r%6E&#105;e&#46;%6&#57;%6F'>E-mail me</a>, or go
-            the <a href="https://twitter.com/erniemiller" title="Twitter: Ernie Miller">280 character</a> route.
-          </p>
-        </section>
-        <section>
-          <a href="/archives/" title="Archives">View the archives</a>
-        </section>
-        <section id="lets-talk">
-          <h1>Let's Talk!</h1>
-          <dl>
-            {% for talk in site.data.upcoming_talks %}
-              <dt>{{ talk.dates }}</dt>
-              <dd>
-                <a href="{{talk.url}}">{{ talk.conference }}</a>
-                <em>{{ talk.location }}</em>
-              </dd>
-            {% endfor %}
-            <dt>TBD</dt>
-            <dd>
-              <a href="&#109;ail&#116;o&#58;e%&#55;2nie+spea%&#54;Bi&#37;&#54;Eg&#64;&#101;rn&#105;e%2E&#105;&#111;">Your event?</a>
-              <em>Your Location</em>
-            </dd>
-          </dl>
-          <a href="/talks">Past talks...</a>
-        </section>
-        <section id="links">
-          <h1>Links</h1>
-          <dl>
-            <a href="/feed.xml" title="RSS Feed">
-              <dt><img src="/assets/images/rss-icon.png" alt="RSS" /></dt>
-              <dd>RSS Feed</dd>
-            </a>
-            <a href="http://github.com/ernie" title="My GitHub profile">
-              <dt><img src="/assets/images/github-icon.png" alt="GitHub" /></dt>
-              <dd>GitHub</dd>
-            </a>
-            <a href="http://www.linkedin.com/in/erniemiller" title="My LinkedIn profile">
-              <dt><img src="/assets/images/linkedin-icon.png" alt="LinkedIn" /></dt>
-              <dd>LinkedIn</dd>
-            </a>
-          </dl>
-        </section>
-      </aside>
-      <section id="content">
-        {{ content }}
-      </section>
-      <footer>
-      </footer>
-    </div> <!-- container -->
-    {% include disqus_comment_count.html %}
+      </header>
+      {% if page.url == '/' %}
+        {% include latest.html post=site.posts.first %}
+      {% else %}
+        <h1>{% if page.tag %}Posts tagged “{{ page.tag }}”{% else %}{{ page.title | smartify }}{% endif %}</h1>
+        {% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% endif %}
+      {% endif %}
+    </div>
+    <main>
+      {{ content }}
+    </main>
   </body>
 </html>

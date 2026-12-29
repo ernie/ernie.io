@@ -5,6 +5,9 @@ title: First Week at Wantful!
 tags:
 - career
 - life
+related:
+- 2013-09-07-on-funemployment-and-my-next-job
+- 2012-06-13-im-a-livingsocialite
 ---
 
 Today marks the middle of my first week at [Wantful](http://wantful.com).

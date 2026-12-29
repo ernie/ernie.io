@@ -5,6 +5,9 @@ slug: is-google-about-to-jump-the-shark
 title: Is Google about to jump the shark?
 tags:
 - technology
+related:
+- 2011-07-06-thoughts-on-the-facebook-event
+- 2008-03-31-why-us-networks-lag-behind
 ---
 
 I just read the [official announcement](http://googleblog.blogspot.com/2009/07/introducing-google-chrome-os.html) about Google Chrome OS, and while I can't say I'm entirely surprised, considering how long the rumor mill has been talking about something like this, I have to say I'm a bit disappointed.

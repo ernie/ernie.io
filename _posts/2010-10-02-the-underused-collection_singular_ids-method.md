@@ -6,7 +6,9 @@ title: The Underused collection_singular_ids Method
 tags:
 - coding
 - meta_search
-- rails
+related:
+- 2010-03-16-the-latest-on-metasearch
+- 2010-03-07-metasearch-object-based-searching-for-rails-3
 ---
 I was talking to someone a few weeks back, and he was jumping through a bunch of hoops to create fields in his form that allowed him to set associated objects. “You know about the collection_singular_ids methods, right?” I asked. “No, please explain,” he said. So I did. I wanted to write a quick post here, as well, in case it might help someone else.
 
@@ -68,7 +70,7 @@ Since all you’re doing is supplying an array of integers to an attribute write
 
 ...will do the trick.
 
-Of course, everyone hates multiple selection boxes, so let me make a gratuitous plug for [MetaSearch’s](/projects/metasearch/) collection_checks method:
+Of course, everyone hates multiple selection boxes, so let me make a gratuitous plug for [MetaSearch’s](https://github.com/activerecord-hackery/meta_search) collection_checks method:
 
 ```erb
 <%= f.label :category_ids, "Categories" %><br /> 

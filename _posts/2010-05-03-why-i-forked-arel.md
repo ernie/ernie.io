@@ -6,7 +6,10 @@ title: Why (fork) Arel?
 tags:
 - arel
 - coding
-- rails
+related:
+- 2010-05-11-activerecord-relation-vs-arel
+- 2010-05-20-arel-merge
+- 2010-04-10-ruby-1-9-basicobject-and-not
 ---
 In a [few](/2010/03/28/advanced-activerecord-3-queries-with-arel/) [recent](/2010/04/03/metasearch-testers-wanted/) [posts](/2010/04/10/ruby-1-9-basicobject-and-not/), you [may have noticed](/2010/04/15/introducing-metawhere/) me mention [my Arel fork on GitHub](http://github.com/ernie/arel). I’ve never really devoted a post to discussing that fork, what’s different about it, and why it exists, so here’s some background.
 

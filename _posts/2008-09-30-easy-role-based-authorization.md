@@ -5,8 +5,9 @@ slug: easy-role-based-authorization
 title: Easy Role-Based Authorization in Rails
 tags:
 - coding
-- rails
-- ruby
+related:
+- 2008-04-04-simplified-active-directory-authentication
+- 2012-05-11-why-your-ruby-class-macros-might-suck-mine-did
 ---
 
 Once user authentication has been added to your Rails app, authorization isn't far behind. In fact, very basic authorization functionality exists the moment you implement user authentication. At that point, users who are logged in will have authorization to access areas of your application that others do not. The next common step is to add a boolean attribute to the User model to track whether a user is a "normal" user or someone who should have access to administer the application as well, yielding a convenient syntax like @user.admin?.

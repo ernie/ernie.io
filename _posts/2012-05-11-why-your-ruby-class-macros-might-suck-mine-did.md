@@ -6,7 +6,10 @@ title: Why your Ruby class macros (might) suck (mine did)
 tags:
 - coding
 - ransack
-- ruby
+related:
+- 2011-04-01-ransack-the-library-formerly-known-as-metasearch-2-0
+- 2012-11-29-ruby-tidbit-include-vs-extend-with-module-class-variables
+- 2013-12-06-keynote-thats-not-very-ruby-of-you
 ---
 
 An [issue on GitHub](https://github.com/ernie/ransack/issues/96) just reminded me of a feature I added to Ransack a long while ago, but never got around to documenting. Sorry! :( Anyway, here's a quick writeup. I'll try and find time to get something written up for the official documentation as well, soon, if Ryan doesn't beat me to it. But this post is about more than how to limit searches in Ransack. It's about how I was stupid, and how I learned to be less stupid.

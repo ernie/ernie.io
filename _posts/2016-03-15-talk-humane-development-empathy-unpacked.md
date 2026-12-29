@@ -5,8 +5,12 @@ title: 'Talk: "Humane Development: Empathy Unpacked"'
 talk: 'Humane Development: Empathy Unpacked'
 conference: RubyConf Australia 2016
 tags:
-- talk
+- speaking
 - conferences
+related:
+- 2014-12-17-humane-development
+- 2018-05-17-talk-stating-the-obvious
+- 2021-08-04-reclaiming-the-manager-readme
 ---
 
 **Conference**: [RubyConf Australia](http://www.rubyconf.org.au/2016)  

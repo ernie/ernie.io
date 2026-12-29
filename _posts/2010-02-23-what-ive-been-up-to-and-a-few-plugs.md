@@ -6,6 +6,10 @@ title: What I've been up to, and a few plugs
 tags:
 - coding
 - life
+related:
+- 2009-01-08-a-new-year
+- 2010-02-24-simplesearch-searching-activerecord-objects-with-form-for
+- 2010-03-07-metasearch-object-based-searching-for-rails-3
 ---
 
 So I've been really silent on here for quite some time, but I've been very busy. Despite the long period of inactivity, the blog continues to get quite a few hits, so I thought it time to update everyone on what's been happening.

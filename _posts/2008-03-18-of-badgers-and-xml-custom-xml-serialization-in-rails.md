@@ -5,7 +5,10 @@ slug: of-badgers-and-xml-custom-xml-serialization-in-rails
 title: 'Of Badgers and XML: Custom XML Serialization in Rails'
 tags:
 - coding
-- rails
+related:
+- 2008-02-22-parsing-the-wow-armory-with-rails
+- 2008-04-09-you-know-your-api-needs-documentation-when
+- 2014-07-10-snmp-in-elixir
 ---
 
 At the company where I work, we use billing software called ICOMS that has been around for ages. This is, of course, because of the commonly-held belief that only old software can possibly be enterprise-class. Well, that, and the fact that once you get yourself tied to a billing vendor it is extremely expensive to migrate to another one. Anyway, this particular billing software does have an API. Well, that's what they call it anyway. I'd call it something between a trip to the dentist's office and having a live badger loosed in my pants. Oh, right. The title said something about customizing your XML serialization in Rails. Click the link.

@@ -7,6 +7,10 @@ tags:
 - coding
 - design
 - philosophy
+related:
+- 2014-12-17-humane-development
+- 2010-08-04-coder-archetypes-the-line-worker-and-the-artist
+- 2014-01-31-the-willfully-ignorant-development-process
 ---
 
 One of the reasons I've been such a proponent of people at my current job reading [_Getting Real_](http://gettingreal.37signals.com) is that it describes the way I've approached development ever since I got started in the field. Now, mind you, I'm not a "classically trained" developer. As such, I just went with the way of doing things that made the most sense. Silly me. While the number of programmers doing things in a manner that makes sense is growing every day, we, members of the so-called [agile development](http://en.wikipedia.org/wiki/Agile_software_development) crowd, are still decidedly counterculture in the corporate world.

@@ -4,10 +4,12 @@ layout: post
 slug: metasearch-and-metawhere-0-5-0-released
 title: MetaSearch and MetaWhere 0.5.0 released!
 tags:
-- gem
+- coding
 - meta_search
 - meta_where
-- rails
+related:
+- 2010-06-30-scoping-searches-with-metasearch
+- 2010-07-26-metawhere-updates-in-more-detail
 ---
 
 With the [release](http://weblog.rubyonrails.org/2010/6/8/rails-3-0-beta-4-now-rc-in-days) of Rails 3.0.0.beta4 and Arel 0.4.0, all of the pieces have come together in gem form to allow a new gem release of both [MetaSearch](https://github.com/ernie/meta_search) and [MetaWhere](https://github.com/ernie/meta_where).

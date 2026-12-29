@@ -5,9 +5,10 @@ slug: why-metawhere-0-9-2-raises-errors-and-why-youll-thank-me-later
 title: Why MetaWhere 0.9.2 raises errors (and why you'll thank me later)
 tags:
 - coding
-- gem
 - meta_where
-- rails
+related:
+- 2010-07-26-metawhere-updates-in-more-detail
+- 2011-02-18-the-metawhere-2-0-rewrite
 ---
 If you updated MetaWhere recently, and your application started raising MetaWhereInAssociationErrors, I’m sorry. But not *too* sorry. Because that error probably saved you from running into strange, confusing problems later. Let me explain.
 
