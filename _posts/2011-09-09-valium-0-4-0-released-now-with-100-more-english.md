@@ -18,7 +18,7 @@ Just a quick update about Valium [0.4.0](https://github.com/ernie/valium/tree/v0
 
 ## The solution
 
-I figure this is going to be the tip of the iceberg in terms of potential gotchas, so before we get anywhere near to 1.0, I'm pulling out the [] syntax, but adding a new alias: values_of. This is just to help code read better -- the functionality is exactly the same. So now, instead of:
+I figure this is going to be the tip of the iceberg in terms of potential gotchas, so before we get anywhere near to 1.0, I'm pulling out the [] syntax, but adding a new alias: values_of. This is just to help code read better—the functionality is exactly the same. So now, instead of:
 
 ```ruby
     # Don't do this. It won't work anymore. :(

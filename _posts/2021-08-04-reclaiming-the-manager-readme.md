@@ -61,7 +61,7 @@ manual, Manager READMEs are **not**...
 * a map of your personality minefield
 * a contract
 * a stage on which to make a convincing performance as an inspirational leader
-* just a bullet list. Please, _please_, **please** hear me on this -- if your
+* just a bullet list. Please, _please_, **please** hear me on this—if your
   README is a bullet list, you don't have a README yet. Let's fix that.
 
 ## So, why would I write a README, then?
@@ -81,7 +81,7 @@ the community sentiment turned into:
 This kind of pattern happens too frequently. Overwhelmed with potentially
 useful tools and information, we absorb the prevalent public sentiment, which
 is often an echo of words written by a few influential people, and make our
-decision once and forever -- thing bad. We owe ourselves the kindness of
+decision once and forever—thing bad. We owe ourselves the kindness of
 revisiting those decisions from time to time.
 
 READMEs are just a tool. Like any other tool, they aren't inherently good or
@@ -138,8 +138,7 @@ leadership rooted in some values we can align on. As I
 the few tools folks have to hold leadership accountable.
 
 To put it another way: **leadership, like 8-ball, requires that you call your
-shots.** I need to know what you're going to do and -- every bit as important --
-how you intend to do it. Far too many people are playing slop and getting away
+shots.** I need to know what you're going to do and—every bit as important—how you intend to do it. Far too many people are playing slop and getting away
 with it because they got a desirable result and confidently looked the part
 while doing it. "I totally meant to do that" is not leading. It's luck. Wow,
 to be honest, I didn't realize how well that analogy was going to work when I
@@ -163,13 +162,13 @@ No. There is no template, because for these things to work, they have to
 represent you. You as in actual-you, not fresh-from-a-management-seminar-you.
 "Authenticity" has been uttered to the point of semantic satiation, but I do
 believe we have an inbuilt sense for when someone is being authentic, and we
-never quite lose it when we grow up -- we just sort of bury it. If you try to
+never quite lose it when we grow up—we just sort of bury it. If you try to
 write what you _think_ you should write instead of what is real, people will
 know you're full of crap, even if they can't quite explain _how_ they know.
 
 But here are a few things to consider as you write:
 
-* It wouldn't hurt to explain what the README's purpose is -- why did you write
+* It wouldn't hurt to explain what the README's purpose is—why did you write
   it, and what do you hope the reader gets out of it?
 * Err on the side of writing more, not less. Add section headers for
   scannability.

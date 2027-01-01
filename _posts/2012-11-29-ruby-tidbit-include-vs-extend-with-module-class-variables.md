@@ -11,7 +11,7 @@ related:
 - 2012-10-11-ruby-tidbit-super-and-parameter-reassignment
 ---
 
-Ruby class variables don't see a lot of use, largely due to one of their more interesting properties -- inheriting classes see (and modify) the same object as their parent. Still, you will at some point find yourself using them, so it's good to understand as much as possible about their behavior. Since modules can have "class variables", I ran a quick experiment last night to see how they behaved. I found the result a little surprising, so I thought I would share.
+Ruby class variables don't see a lot of use, largely due to one of their more interesting properties—inheriting classes see (and modify) the same object as their parent. Still, you will at some point find yourself using them, so it's good to understand as much as possible about their behavior. Since modules can have "class variables", I ran a quick experiment last night to see how they behaved. I found the result a little surprising, so I thought I would share.
 
 <!--more-->
 
@@ -67,9 +67,9 @@ Baz.singleton_class.class_variable_get :@@foo
 # => NameError: uninitialized class variable @@foo in Class
 ```
 
-I did a bit more digging, and it would appear that rb_include_module (which, by the way, is known as Module#append_features in Ruby-land, in a clear attempt to screw with my brain) doesn't actually append constants and class variables from a module to a singleton, but does add the module's instance methods. This is from experimentation only -- mentally parsing through the many #defines invoked in rb_include_module and include_class_new (which does the actual appending) was giving me a headache, and I suspect digging deeper would turn this from a Tidbit post into something more substantial, which I don't have time to write up, anyway. I'd welcome explanation from someone with deeper insight into MRI internals, though! :)
+I did a bit more digging, and it would appear that rb_include_module (which, by the way, is known as Module#append_features in Ruby-land, in a clear attempt to screw with my brain) doesn't actually append constants and class variables from a module to a singleton, but does add the module's instance methods. This is from experimentation only—mentally parsing through the many #defines invoked in rb_include_module and include_class_new (which does the actual appending) was giving me a headache, and I suspect digging deeper would turn this from a Tidbit post into something more substantial, which I don't have time to write up, anyway. I'd welcome explanation from someone with deeper insight into MRI internals, though! :)
 
-Anyway, that's it for now -- hope you found this little tidbit as interesting as I did!
+Anyway, that's it for now—hope you found this little tidbit as interesting as I did!
 
 ## [Update] BUT WAIT, THERE'S MORE!!
 

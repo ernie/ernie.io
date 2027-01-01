@@ -18,7 +18,7 @@ Today, I'm feeling mostly recovered from my first ever RailsConf, so I thought I
 
 ## CoffeeScript is happening...
 
-...whether you like it or not. Personally, I'm psyched -- it looks like it solves a lot of the annoyances I've had with Javascript syntax, and I got a sweet deal on [CoffeeScript: Accelerated JavaScript Development](http://www.amazon.com/gp/product/1934356786/ref=as_li_ss_tl?ie=UTF8&tag=metautonomous-20&linkCode=as2&camp=217145&creative=399349&creativeASIN=1934356786)![](http://www.assoc-amazon.com/e/ir?t=&l=as2&o=1&a=1934356786&camp=217145&creative=399349) during the conference, which I hope to put to good use starting this week.
+...whether you like it or not. Personally, I'm psyched—it looks like it solves a lot of the annoyances I've had with Javascript syntax, and I got a sweet deal on [CoffeeScript: Accelerated JavaScript Development](http://www.amazon.com/gp/product/1934356786/ref=as_li_ss_tl?ie=UTF8&tag=metautonomous-20&linkCode=as2&camp=217145&creative=399349&creativeASIN=1934356786)![](http://www.assoc-amazon.com/e/ir?t=&l=as2&o=1&a=1934356786&camp=217145&creative=399349) during the conference, which I hope to put to good use starting this week.
 
 ## The Rails Community is Awesome
 
@@ -44,6 +44,6 @@ There were tons of talks on design patterns, best practices, and so on, and even
 
 ## HTML5 is sooooo much more than semantic tags
 
-LocalStorage, audio, video, canvas drawing, web sockets, web workers -- this stuff is all crazy cool and I can't wait until more browsers support it. Mike Subelsky's [HTML5 tutorial](https://github.com/subelsky/html5tutorial/raw/master/tutorial.html) was a real eye-opener.
+LocalStorage, audio, video, canvas drawing, web sockets, web workers—this stuff is all crazy cool and I can't wait until more browsers support it. Mike Subelsky's [HTML5 tutorial](https://github.com/subelsky/html5tutorial/raw/master/tutorial.html) was a real eye-opener.
 
 That's about it, for now. What were some of your takeaways from RailsConf this year?

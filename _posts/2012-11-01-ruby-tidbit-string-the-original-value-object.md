@@ -36,7 +36,7 @@ class Slug < String
 end
 ```
 
-A formatted "record name" (name attribute on an ActiveRecord object) -- I use a unique index on the column, so I want to make sure the records are formatted consistently to avoid differences in spacing (that people might not immediately notice) from causing success/failure:
+A formatted "record name" (name attribute on an ActiveRecord object)—I use a unique index on the column, so I want to make sure the records are formatted consistently to avoid differences in spacing (that people might not immediately notice) from causing success/failure:
 
 ```ruby
 class RecordName < String
@@ -62,7 +62,7 @@ Now, you can check that the string you're receiving has been formatted elsewhere
 str = Slug.new(str) unless str.is_a? Slug
 ```
 
-If you're concerned about mutability, you can always freeze in the initializer -- I prefer to adhere to a contract that I won't mutate these objects. Or, with some additional work, the mutator methods could be updated to support the formatting requirements, too.
+If you're concerned about mutability, you can always freeze in the initializer—I prefer to adhere to a contract that I won't mutate these objects. Or, with some additional work, the mutator methods could be updated to support the formatting requirements, too.
 
 Now, a final example that yields somewhat mixed results: a refactoring of the Rating class in the article at Code Climate.
 
@@ -106,4 +106,4 @@ end
 
 To be clear, if your object differs significantly enough from a string (as above) then you probably want to reconsider using this pattern. For quick and easily reusable formatting consistency that fits your domain model, however? The original value object, String, is hard to beat.
 
-[Update] To be even clearer, this pattern is for value objects -- that is, you shouldn't be changing them. As nicholaides correctly points out in the comments below, Ruby does some voodoo to optimize certain string operations. Don't expect your custom initializer to be called on objects instantiated as a result of things like String#gsub.
+[Update] To be even clearer, this pattern is for value objects—that is, you shouldn't be changing them. As nicholaides correctly points out in the comments below, Ruby does some voodoo to optimize certain string operations. Don't expect your custom initializer to be called on objects instantiated as a result of things like String#gsub.

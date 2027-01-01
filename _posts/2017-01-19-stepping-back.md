@@ -78,7 +78,7 @@ have a chance to change some other peoples' lives. Yet it's been rejected by
 every other conference I submitted it to.
 
 I'm not faulting the organizers for how they've chosen to curate their programs,
-by the way -- that's their call. But, realizing that the only talk I was even
+by the way—that's their call. But, realizing that the only talk I was even
 remotely excited about submitting to the CFP would no doubt be rejected again,
 I started to question why I felt so compelled to submit, and I wasn't happy with
 the answers I found.

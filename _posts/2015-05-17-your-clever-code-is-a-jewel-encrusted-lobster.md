@@ -84,7 +84,7 @@ jewel-encrusted lobsters.
 
 I know I've written "one-of-a-kind" code before. Clever code, beautiful in its
 own absurd way. Code that gives me some serious pride of ownership. It's so
-sparkly and shiny -- how could anyone not see this code and immediately
+sparkly and shiny—how could anyone not see this code and immediately
 appreciate its worth?
 
 Only they don't. It's too clever for its own good. It's priced itself out of the

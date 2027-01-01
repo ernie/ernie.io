@@ -24,7 +24,7 @@ Every Rails application has a file called [script/runner](http://wiki.rubyonrail
 
 ## Putting the pieces together
 
-This is all good for inserting the data into the new database, but we will still need a way to get the data from the existing database. ActiveRecord is easy enough to bend to our will -- just toss something like the following into the top of the file you load with script/runner:
+This is all good for inserting the data into the new database, but we will still need a way to get the data from the existing database. ActiveRecord is easy enough to bend to our will—just toss something like the following into the top of the file you load with script/runner:
 
 ```ruby
     class LegacyObject < ActiveRecord::Base

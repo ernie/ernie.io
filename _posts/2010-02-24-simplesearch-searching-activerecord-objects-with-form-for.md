@@ -19,4 +19,4 @@ I put a simple, but more full-featured, solution together for a project last yea
 
 Anyway, check it out if you need a relatively lightweight search function. I call it SimpleSearch, for several obvious reasons, not the least of which was I didn't feel very creative when thinking up a name for it last night. [Here's its page at GitHub](http://github.com/ernie/simple_search).
 
-Let me know what you think -- does it fill a niche for you? It's got plenty of gaps right now as it was written to serve my needs, but I might flesh it out a bit more or mess with Rails 3.0 compatibility if anyone finds it useful.
+Let me know what you think—does it fill a niche for you? It's got plenty of gaps right now as it was written to serve my needs, but I might flesh it out a bit more or mess with Rails 3.0 compatibility if anyone finds it useful.

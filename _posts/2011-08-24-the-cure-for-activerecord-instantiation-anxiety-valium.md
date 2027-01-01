@@ -12,7 +12,7 @@ related:
 - 2011-07-16-benchmarking-rubys-enumerable
 ---
 
-No, not the drug -- the Ruby gem! Have you ever written code like this?
+No, not the drug—the Ruby gem! Have you ever written code like this?
 
 ```ruby
     Model.where(:attribute => 'value').map(&:id).each do |model_id|

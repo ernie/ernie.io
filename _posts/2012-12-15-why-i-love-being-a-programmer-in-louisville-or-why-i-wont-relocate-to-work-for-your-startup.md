@@ -15,7 +15,7 @@ related:
 
 *[Update: You can now [view my talk on this subject](/2013/05/02/talk-the-most-important-optimization-happiness/).]*
 
-*[Additional update: The more observant among you may notice I have since moved to Naples, FL. I have found a place that I enjoy even more, and for all the reasons outlined in this post, am still able to do my job from here. That is the point -- it's not about a specific city -- it's about finding **your** ideal city.]*
+*[Additional update: The more observant among you may notice I have since moved to Naples, FL. I have found a place that I enjoy even more, and for all the reasons outlined in this post, am still able to do my job from here. That is the point—it's not about a specific city—it's about finding **your** ideal city.]*
 
 For a while now, I've had the tagline you see on this site's header as of this writing:
 

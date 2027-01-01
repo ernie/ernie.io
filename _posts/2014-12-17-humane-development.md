@@ -90,7 +90,7 @@ marketing".
 This sounds good on the surface. Like a real sprint, the finish line is visible.
 The problem is that in a real sprint, you're going as fast as you can to reach
 that finish line, and after that, you get to rest. Software development is
-nothing like a sprint. It's not even a relay race -- unless you're handing the
+nothing like a sprint. It's not even a relay race—unless you're handing the
 baton off to an even more exhausted you at each checkpoint. Software development
 is a marathon.
 
@@ -304,7 +304,7 @@ kind of sleep deprivation study? You don't know, but they make you feel the
 concept of "work/life balance" is for lazy people.
 
 They're omnipresent. Maybe they think the organization can't survive without
-them. Maybe they're right -- that's a problem in itself. The worst kind of
+them. Maybe they're right—that's a problem in itself. The worst kind of
 omnipresent person seems to be proud of playing the hero. They make sure they
 have the timestamps that prove their dedication to the cause.
 

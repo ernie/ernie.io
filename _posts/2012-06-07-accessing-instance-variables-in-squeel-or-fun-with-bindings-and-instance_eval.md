@@ -79,7 +79,7 @@ def self.eval(&block;)
 end
 ```
 
-Ignore the first part -- that's for another instance method/variable workaround, [covered in the wiki](https://github.com/ernie/squeel/wiki/Common-issues), in which we avoid using instance_eval and instead yield the DSL instance. We're going to focus on the second one, which uses instance_eval. We pass the block's binding to the Squeel::DSL initializer, which makes use of Binding#eval to capture the caller:
+Ignore the first part—that's for another instance method/variable workaround, [covered in the wiki](https://github.com/ernie/squeel/wiki/Common-issues), in which we avoid using instance_eval and instead yield the DSL instance. We're going to focus on the second one, which uses instance_eval. We pass the block's binding to the Squeel::DSL initializer, which makes use of Binding#eval to capture the caller:
 
 **lib/squeel/dsl.rb**
 

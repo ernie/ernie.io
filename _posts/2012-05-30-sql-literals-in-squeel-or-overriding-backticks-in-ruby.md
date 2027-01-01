@@ -16,7 +16,7 @@ A little-known feature of the Squeel DSL is its support for creating SQL Literal
 
 > @[erniemiller](https://twitter.com/erniemiller) yea .. I was wondering how you got around the ` in ruby (instead of running it as shell code)
 > 
-> -- Eric Boehs (@ericboehs) [May 29, 2012](https://twitter.com/ericboehs/status/207614870475112448)
+> —Eric Boehs (@ericboehs) [May 29, 2012](https://twitter.com/ericboehs/status/207614870475112448)
 
 Read on for details on how it works.
 
@@ -66,10 +66,10 @@ In other words, unless you want to change the behavior of backticks in anything 
 
 I really like using backticks for creating SQL literals in the case of the Squeel DSL, for a number of reasons.
 
-1. **Backticks indicate that we want to drop down a level of abstraction -- from the Ruby interpreter, to the underlying system.** Backticks in the Squeel DSL likewise eliminate an abstraction, passing the string directly to the database, unmodified.
+1. **Backticks indicate that we want to drop down a level of abstraction—from the Ruby interpreter, to the underlying system.** Backticks in the Squeel DSL likewise eliminate an abstraction, passing the string directly to the database, unmodified.
 2. **Backticks carry with them a sense of danger.** Competent Ruby programmers know that you must be very careful with text you place inside backticks, since it will be getting passed to a shell. This inherent caution should carry over to the sending of literal strings to the database.
 3. **Backticks already provide useful interpolation functionality.** We don't need to do any custom interpolation with %{} or similar placeholders.
-4. **Backticks are extremely unlikely to collide with the default Ruby behavior in intentional usage.** If you actually _want_ to take the output of a system command and pass it unmodified to your database, _it should be more cumbersome_ -- also, may God have mercy on your soul.
+4. **Backticks are extremely unlikely to collide with the default Ruby behavior in intentional usage.** If you actually _want_ to take the output of a system command and pass it unmodified to your database, _it should be more cumbersome_—also, may God have mercy on your soul.
 5. **Backticks allow conciseness that isn't otherwise possible, and increase readability.** The alternative ways of generating a literal SQL string involve things like Arel.sql("my SQL") or monkey-patching String to add a method like literal. Overriding backticks makes the SQL literal string convenient to type, and can be made to stand out in a syntax highlighting editor, as well.
 
 So, that's why I think the backticks are a great fit for the Squeel DSL. Now that you know how to (ab)use custom backtick functionality in your own code, please consider your reasons for doing so. The criteria I outlined above would be a great place to start. Have fun!

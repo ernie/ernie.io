@@ -67,8 +67,8 @@ You can also supply an array of ActiveRecord objects, as well. It even works wit
 ```
 ## MetaSearch
 
-* You can override the key for search parameters that sort_link will use -- just pass the :search_key option at the end of your call to Model.search
+* You can override the key for search parameters that sort_link will use—just pass the :search_key option at the end of your call to Model.search
 * You can define your own custom sort scopes. Define scopes named "sort_by__asc" and "sort_by__desc" and sort_link @search, :name will work as you might expect.
-* Localization. First, for sort_link, it will localize the attribute names in the links it creates. More importantly, you can define your own localizations for form labels using the i18n key under meta_search.attributes, similarly to activerecord.attributes (under the model name). If one doesn't exist here, MetaSearch will look under meta_search.predicates.predicate_name -- the latter will localize the predicate name and use the AR localization for the attribute, if available. See lib/meta_search/locale/en.yml for an example. A big thanks to Marc-Antoine Duhaime for his donation in support of this functionality.
+* Localization. First, for sort_link, it will localize the attribute names in the links it creates. More importantly, you can define your own localizations for form labels using the i18n key under meta_search.attributes, similarly to activerecord.attributes (under the model name). If one doesn't exist here, MetaSearch will look under meta_search.predicates.predicate_name—the latter will localize the predicate name and use the AR localization for the attribute, if available. See lib/meta_search/locale/en.yml for an example. A big thanks to Marc-Antoine Duhaime for his donation in support of this functionality.
 
 That's about it! I'm excited about the updates, and I hope you find them useful!

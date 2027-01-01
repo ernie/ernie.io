@@ -152,7 +152,7 @@ I think what's happening is more subtle.
 We're being paid in goats.
 
 ![A goat](/assets/2015/goat.jpg)  
-<small>*[Goat, located in Fiesch, Valais (Switzerland)](https://en.wikipedia.org/wiki/Goat#/media/File:Hausziege_04.jpg) -- Armin Kübelbeck, [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)*</small>
+<small>*[Goat, located in Fiesch, Valais (Switzerland)](https://en.wikipedia.org/wiki/Goat#/media/File:Hausziege_04.jpg)—Armin Kübelbeck, [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)*</small>
 
 When "adjusting for market rate", companies aren't making an explicit statement
 about what you're worth to them. They're making an implicit statement about the

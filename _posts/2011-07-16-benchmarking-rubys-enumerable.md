@@ -212,7 +212,7 @@ Nothing fancy here. Just stop what we're doing and return true if we get a match
     }
 ```
 
-If I understand what I'm reading correctly (and I very well may not -- the MRI code is a maze of defines for the uninitiated like me) it looks like it comes down to the overhead involved in having Enumerable#any? call Array#each anyway, and ENUMFUNC(any) (any_iter_i to his friends) being more involved than simply returning early from a method. I'd welcome any correction from someone who has a better grasp of Ruby internals than I do.
+If I understand what I'm reading correctly (and I very well may not—the MRI code is a maze of defines for the uninitiated like me) it looks like it comes down to the overhead involved in having Enumerable#any? call Array#each anyway, and ENUMFUNC(any) (any_iter_i to his friends) being more involved than simply returning early from a method. I'd welcome any correction from someone who has a better grasp of Ruby internals than I do.
 
 **UPDATE:** So, to further clarify what's going on with each vs any?, Ruby is basically doing something very similar to this (although in C code):
 

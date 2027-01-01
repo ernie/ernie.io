@@ -23,7 +23,7 @@ Rails 3.1.0 has dropped, and hours later I received my first "report" that MetaW
 
 Some time ago, I blogged about a [MetaWhere 2.0 rewrite](/2011/02/18/the-metawhere-2-0-rewrite/). This rewrite made changes that were extensive enough that I decided to forgo a new version number and jump straight to releasing an entirely new gem, [Squeel](/2011/04/13/introducing-squeel/).
 
-Squeel was written in tandem with the Rails 3.1 beta development process, so it's ready to go on day one. It's also been backported to 3.0.x since then, and while doing so has required backporting and monkey-patching [certain ARel functionality](https://github.com/ernie/squeel/blob/master/lib/squeel/adapters/active_record/3.0/compat.rb) as well, I'm pretty happy with the results -- all specs are green against Rails 3.0.10.
+Squeel was written in tandem with the Rails 3.1 beta development process, so it's ready to go on day one. It's also been backported to 3.0.x since then, and while doing so has required backporting and monkey-patching [certain ARel functionality](https://github.com/ernie/squeel/blob/master/lib/squeel/adapters/active_record/3.0/compat.rb) as well, I'm pretty happy with the results—all specs are green against Rails 3.0.10.
 
 This means that there is a clear migration path ahead for your app, if you're using MetaWhere. You can migrate your MetaWhere queries to the Squeel DSL, first (I'd encourage you to bypass the Symbol extensions, if you can), then migrate to Rails 3.1 once all your specs are passing.
 

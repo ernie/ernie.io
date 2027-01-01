@@ -36,7 +36,7 @@ I don't talk about this very often, at least not with my peers, for two reasons:
 2. Working in our industry, I find that openly admitting my active involvement
    in my faith tends to bring mixed reaction. Many "Christians" (in the US,
    especially) have done a really phenomenal job of stigmatizing the word as
-   synonymous with ignorance or, worse, hate -- the very absence of the one
+   synonymous with ignorance or, worse, hate—the very absence of the one
    attribute we (all of humankind) should be endeavoring to exemplify. In the
    tech field, one so dominated by logic and reason, it's a bit odd to say, but
    I sometimes feel like a minority. This discourages me from speaking out.

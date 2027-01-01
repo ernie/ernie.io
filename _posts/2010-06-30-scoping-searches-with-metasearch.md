@@ -23,7 +23,7 @@ While the simplest (and probably most common) use case for MetaSearch is a simpl
 
 I'm glad you asked! :)
 
-So, let's say you have a bunch of Projects in your database, and you've already set up a scope to limit visibility. Maybe your scope looks something like this, assuming you're using MetaWhere -- you _are_ using MetaWhere, right?
+So, let's say you have a bunch of Projects in your database, and you've already set up a scope to limit visibility. Maybe your scope looks something like this, assuming you're using MetaWhere—you _are_ using MetaWhere, right?
 
 ```ruby
     scope :visible_to_user,
@@ -50,4 +50,4 @@ That's not so bad, but it's not very intuitive, either. We can do better. And so
     @projects = @search # Or maybe @search.paginate(...)
 ```
 
-Now, we're doing what should come naturally -- scoping the search before we ever hand it off to MetaSearch to begin with. It's that simple!
+Now, we're doing what should come naturally—scoping the search before we ever hand it off to MetaSearch to begin with. It's that simple!

@@ -95,7 +95,7 @@ Technically, if you're running Apache with mod_proxy_balancer on the same server
 
 See that huge regular expression? Rails is doing some pretty clever stuff on our behalf here. A lot of larger Rails installations are going to be running the load balancing proxy (or proxies) on completely different machines from the mongrel servers on the back end, but it's highly likely that no matter how many proxies the request gets forwarded through before it reaches your Rails app, on your network or your client's network, they'll be somewhere in the [RFC 1918](http://www.ietf.org/rfc/rfc1918.txt)-defined IP space for internal networks. So it strips those out, hopefully leaving you with the external IP that originated the request.
 
-One problem: if your clients are all on your internal network, this will leave the array empty, which means we're now falling back on @env['REMOTE_ADDR'], which is -- you guessed it -- 127.0.0.1. And this is why your Rails app continues to show all its naughty bits to your users, but only if your users are on your internal network. It thinks they're connecting from the local machine.
+One problem: if your clients are all on your internal network, this will leave the array empty, which means we're now falling back on @env['REMOTE_ADDR'], which is—you guessed it—127.0.0.1. And this is why your Rails app continues to show all its naughty bits to your users, but only if your users are on your internal network. It thinks they're connecting from the local machine.
 
 ## That wasn't all that interesting...
 

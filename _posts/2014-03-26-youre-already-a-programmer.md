@@ -26,7 +26,7 @@ On advice for a "non-programmer":
 
 First, realize that you are most likely already a programmer, and always were.
 You weren't taught to think of it as such, but if you've ever given a person
-directions to get somewhere, or instructions on how to do something -- if
+directions to get somewhere, or instructions on how to do something—if
 you've ever shared a recipe or written a blog post or written anything, at all,
 really, you've programmed.
 

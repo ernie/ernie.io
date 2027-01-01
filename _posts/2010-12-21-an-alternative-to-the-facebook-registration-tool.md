@@ -14,7 +14,7 @@ related:
 - 2010-12-08-announcing-figment
 ---
 
-With the [recent announcement](http://developers.facebook.com/blog/post/440) of the Facebook registration tool, there's no doubt that you, the intrepid Rails developer, will be looking into it as a possible means of new user signup, either by choice or by client request. My preference has always been to limit an app's dependence on Facebook as much as possible. I guess it's a holdover from my hardcore OSS zealot days, or something -- though I never had a hacker beard, I can't help feeling there's something inherently evil about Facebook (apart from their love affair with PHP ;)). Anyway, I recently implemented something very much like this feature using Devise and OmniAuth, so I thought I'd share.
+With the [recent announcement](http://developers.facebook.com/blog/post/440) of the Facebook registration tool, there's no doubt that you, the intrepid Rails developer, will be looking into it as a possible means of new user signup, either by choice or by client request. My preference has always been to limit an app's dependence on Facebook as much as possible. I guess it's a holdover from my hardcore OSS zealot days, or something—though I never had a hacker beard, I can't help feeling there's something inherently evil about Facebook (apart from their love affair with PHP ;)). Anyway, I recently implemented something very much like this feature using Devise and OmniAuth, so I thought I'd share.
 
 <!--more-->
 
@@ -65,7 +65,7 @@ At the time of this writing, you'll need the current master branch of Devise fro
     gem 'devise', :git => 'git://github.com/plataformatec/devise.git'
 ```
 
-In your user model, you'll want something like this -- note the :omniauthable addition:
+In your user model, you'll want something like this—note the :omniauthable addition:
 
 ```ruby
       devise :database_authenticatable, :registerable, :confirmable,
@@ -90,7 +90,7 @@ And lastly, to lay the groundwork for the various overrides we'll be doing, you'
       }
 ```
 
-Don't forget -- when overriding devise controllers you'll need to copy the generated views from app/views/devise/* to app/views/*.
+Don't forget—when overriding devise controllers you'll need to copy the generated views from app/views/devise/* to app/views/*.
 
 ## The "hard" part
 
@@ -220,7 +220,7 @@ Let's get our OmniAuthCallbacksController set up:
 
 You can probably see at this point how simply additional services can be added, mapping relevant fields from the OmniAuth hash into our User attributes.
 
-Now, let's use this data in our custom RegistrationsController -- this is Devise customization 101, so not going to go into details here:
+Now, let's use this data in our custom RegistrationsController—this is Devise customization 101, so not going to go into details here:
 
 **app/controllers/registrations_controller.rb**
 

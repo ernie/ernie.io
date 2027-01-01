@@ -53,7 +53,7 @@ you're working with SNMP. But what's this `UserId` and `TargetName` stuff?
 `TargetName` corresponds to an SNMP agent (connection details for the agent on
 a device you'd like to poll) and `UserId` is probably nothing like you'd expect
 it to be. It's actually an SNMP manager "user", which is a bundle of data that
-includes (among other things) a callback module -- that is, a module that
+includes (among other things) a callback module—that is, a module that
 implements the [snmpm_user](http://www.erlang.org/doc/man/snmpm_user.html)
 behaviour. We can write our own callback module, or use the one provided with
 Erlang, `snmpm_user_default`, which logs handler calls to info. We can also get
@@ -149,7 +149,7 @@ This is where the really interesting stuff is. We're defining:
 Whew! That's a whole lot of configuration. For more details, you can read the
 [Erlang SNMP documentation](http://www.erlang.org/doc/apps/snmp/snmp_intro.html),
 but it's a pretty dense read if you just want to do a bit of SNMP polling,
-which -- **get ready for it** -- we're finally able to do!
+which—**get ready for it**—we're finally able to do!
 
 If you fire up an `iex -S mix` session in your app, and you've configured
 everything correctly, you should now be able to run the following...
@@ -171,7 +171,7 @@ everything correctly, you should now be able to run the following...
 
 Note that we're using character lists and not binaries in our function call,
 and the numeric OID is expressed as a list instead of a string, as you may be
-used to. We could also have specified multiple OIDs in our request -- notice
+used to. We could also have specified multiple OIDs in our request—notice
 that it's a list of lists.
 
 The result is a tuple consisting of `{:ok, reply, remaining}`, as we saw

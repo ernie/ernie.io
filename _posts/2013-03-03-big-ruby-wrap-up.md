@@ -22,8 +22,7 @@ amazing job of keeping things moving along on schedule, and making adjustments
 on the fly. Seeing how well they handled everything was inspiring.
 
 Second, the talks were very high-quality, moreso considering the number of
-first-timers who spoke. A personal favorite of mine was Jim Weirich's keynote --
-he never disappoints, but when you add flying robots to an already solid talk,
+first-timers who spoke. A personal favorite of mine was Jim Weirich's keynote—he never disappoints, but when you add flying robots to an already solid talk,
 it goes from good to great. I need to figure out a way to convince my wife it's
 necessary for my career advancement that I obtain a flying robot. I also really
 enjoyed Joe Kutner's talk,

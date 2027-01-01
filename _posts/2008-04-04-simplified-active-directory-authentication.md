@@ -16,7 +16,7 @@ A central source for user authentication is a worthwhile thing for a company to 
 
 ## Authenticating is half the battle
 
-In my case, most of my Rails projects end up having an ActiveRecord-based User model. I'm not looking at giving that up anytime soon -- pretty much every app I write maintains some sort of concept of "ownership" over tickets, notes, or _something_, and I like keeping that in the database for the convenience of has_many and belongs_to and foreign key constraints. Still, if I'm going to go through the hassle of authenticating against the corporate directory server anyway, there's no reason not to take a few more steps to make the thing more readily reusable by my coworkers, and make certain user attributes more readily available for database caching by exposing them using attribute names similar to what we tend to use in ActiveRecord.
+In my case, most of my Rails projects end up having an ActiveRecord-based User model. I'm not looking at giving that up anytime soon—pretty much every app I write maintains some sort of concept of "ownership" over tickets, notes, or _something_, and I like keeping that in the database for the convenience of has_many and belongs_to and foreign key constraints. Still, if I'm going to go through the hassle of authenticating against the corporate directory server anyway, there's no reason not to take a few more steps to make the thing more readily reusable by my coworkers, and make certain user attributes more readily available for database caching by exposing them using attribute names similar to what we tend to use in ActiveRecord.
 
 And hey, while we're at it, some of the values stored in these attributes are just downright goofy in format. Let's provide a configurable way to override the values we get back from the Net::LDAP::Entry in our accessors.
 
@@ -93,7 +93,7 @@ Then we could add some attr_readers and call it a day, right? Well, I guess. But
 
 Of course, if you've ever used an LDAP browser, you'll know there are single value and multi-value attributes. The difference is that the latter can have multiple occurrences in the same directory entry. For instance, a person can have only one givenName, so givenName is a single valued attribute. However, a person can belong to multiple groups, which is why memberOf is a multi-value attribute. Net::LDAP doesn't care one way or the other. It returns all attributes in an array.
 
-We'd rather have things nice and predictable for the developer using our class, though -- let's only return an array for multi-value attributes. We'll handle single valued attributes in one configuration hash, and multi-valued in another. While we're at it, it would be really handy if we could also configure some simple preprocessing on these attributes if they aren't quite in the format we would like to work with. Let's see what we can do.
+We'd rather have things nice and predictable for the developer using our class, though—let's only return an array for multi-value attributes. We'll handle single valued attributes in one configuration hash, and multi-valued in another. While we're at it, it would be really handy if we could also configure some simple preprocessing on these attributes if they aren't quite in the format we would like to work with. Let's see what we can do.
 
 In the configuration section:
 

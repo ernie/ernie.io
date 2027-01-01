@@ -56,13 +56,13 @@ Let's get started. In our ApplicationController, we just need to add a few lines
       helper_method :mobile_request?
 ```
 
-At this point, we can connect to m.mydomain.com (assuming our server is properly configured -- I'd suggest [ghosting](https://github.com/bjeanes/ghost) m.[yourhostname].local if you're testing locally on OS X) and our app will render from app/mobile_views before falling back to the standard app/views.
+At this point, we can connect to m.mydomain.com (assuming our server is properly configured—I'd suggest [ghosting](https://github.com/bjeanes/ghost) m.[yourhostname].local if you're testing locally on OS X) and our app will render from app/mobile_views before falling back to the standard app/views.
 
 If you're OK with telling people to access another URL for the mobile version of your site, I guess you could stop here. It's that easy. But it's not much harder to handle toggling back and forth, so let's do that, too.
 
 ## Device Autodetection and Site Preferences
 
-We'll need to add some methods and a couple more before_filters to our ApplicationController, for starters -- here's what the full file will look like:
+We'll need to add some methods and a couple more before_filters to our ApplicationController, for starters—here's what the full file will look like:
 
 **app/controllers/application_controller.rb**:
 
@@ -115,7 +115,7 @@ We'll need to add some methods and a couple more before_filters to our Applicati
     end
 ```
 
-There's nothing too complex going on here. We're going to check if a user has specifically requested the mobile or full site in set_mobile_preferences, and if the user's asked for the full site, we'll store a "permanent" cookie that says so -- this way the next time they visit our application from this device, they'll immediately be in their preferred viewing format, because the next filter,  redirect_to_mobile_if_applicable, only redirects if the request isn't already being made to m.mydomain.com, the user hasn't previously stored a cookie that says they'd like the full site, and the user agent appears to be a browser we'd like to redirect to the mobile site. You may want to season your mobile_browser? method to taste. The one I used here works well for my needs.
+There's nothing too complex going on here. We're going to check if a user has specifically requested the mobile or full site in set_mobile_preferences, and if the user's asked for the full site, we'll store a "permanent" cookie that says so—this way the next time they visit our application from this device, they'll immediately be in their preferred viewing format, because the next filter,  redirect_to_mobile_if_applicable, only redirects if the request isn't already being made to m.mydomain.com, the user hasn't previously stored a cookie that says they'd like the full site, and the user agent appears to be a browser we'd like to redirect to the mobile site. You may want to season your mobile_browser? method to taste. The one I used here works well for my needs.
 
 The only thing that remains is to place a link allowing the mobile user to toggle between sites. I put mine in the footer of my application layouts. For the mobile page, it's a simple link_to.
 

@@ -11,13 +11,13 @@ related:
 - 2012-04-23-squeel-1-0-released
 ---
 
-Why, I'm glad you asked! It's been a while since I've made any updates about Squeel -- since before RailsConf, actually! A lot's been added since then.
+Why, I'm glad you asked! It's been a while since I've made any updates about Squeel—since before RailsConf, actually! A lot's been added since then.
 
 <!--more-->
 
 ## Improvements to in/not in with empty arrays
 
-ARel converts an empty array to (NULL).  This means that calling Model.where{attribute.in []} would generate SQL that looks for a value IN (NULL). Equality tests against NULL are undefined, so IN queries work like you might expect -- none of the comparisons are true, so nothing is returned. NOT IN, however, is a different beast. Since equality tests against NULL are undefined, if you have a NULL in a NOT IN list, you will never get a row back, because while undefined isn't true, it isn't actually false, either. Squeel will now force an empty array to generate a true or false SQL string (1=1 or 1=0, respectively) when used with in/not in, so things behave as you would otherwise expect.
+ARel converts an empty array to (NULL).  This means that calling Model.where{attribute.in []} would generate SQL that looks for a value IN (NULL). Equality tests against NULL are undefined, so IN queries work like you might expect—none of the comparisons are true, so nothing is returned. NOT IN, however, is a different beast. Since equality tests against NULL are undefined, if you have a NULL in a NOT IN list, you will never get a row back, because while undefined isn't true, it isn't actually false, either. Squeel will now force an empty array to generate a true or false SQL string (1=1 or 1=0, respectively) when used with in/not in, so things behave as you would otherwise expect.
 
 ## Enhancements to subquery support
 

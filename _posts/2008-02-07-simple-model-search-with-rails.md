@@ -44,7 +44,7 @@ I wanted to be able to wrap my search form in a form_for against a Search model 
     <% end %>
 ```
 
-Note the :get method being used -- this is both to convince the index action that I'm not intending to create a new record, and to make sure that we have a nice (albeit long) copy/pastable URL to send someone with a search we've done.
+Note the :get method being used—this is both to convince the index action that I'm not intending to create a new record, and to make sure that we have a nice (albeit long) copy/pastable URL to send someone with a search we've done.
 
 Now for the controller code.
 
@@ -193,7 +193,7 @@ A few things we're doing here of note. We're using the date_from_options method 
 
 We also happen to be storing the MAC addresses of cable modems, but we store them without formatting, so we're making sure that our modem_mac attribute behaves the same way. You could probably imagine how this could be extended to any special-case attributes you commonly store in your models.
 
-With the special-case attributes of dates and MAC addresses out of the way, we're tasked with creating a reader for every single remaining attribute of the Offense model. Oh, wait, no we aren't -- method_missing to the rescue! To avoid readers for attributes that don't exist, we'll just do a quick check that the requested attribute is a valid attribute of the model we've been instantiated to search.
+With the special-case attributes of dates and MAC addresses out of the way, we're tasked with creating a reader for every single remaining attribute of the Offense model. Oh, wait, no we aren't—method_missing to the rescue! To avoid readers for attributes that don't exist, we'll just do a quick check that the requested attribute is a valid attribute of the model we've been instantiated to search.
 
 The real magic of returning a valid value for ActiveRecord's find method is saved for the conditions method. First we handle date range searching, then we just call the attribute readers for all other parameters that were supplied. If the param ends in _id we assume it to be an integer, like the ones from the lookup tables we use for our collection_selects, and do an equality test. Otherwise, we add a LIKE condition, and wildcard both ends of it.
 

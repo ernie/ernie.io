@@ -43,7 +43,7 @@ line you could remove in your `ApplicationController`, but
 [later](https://github.com/rails/rails/commit/090d12b49b80303ad521ce75b01ea89752417303),
 it was baked into `ActionController::Base`. Your `ProductsHelper` module is
 available in product views, of course... but it's also available in views for
-posts, comments, widgets, honey badgers -- anything, anywhere, can access all
+posts, comments, widgets, honey badgers—anything, anywhere, can access all
 helpers.  This bears repeating: **Helpers exist by default in a giant global
 namespace for all views.**
 
@@ -52,7 +52,7 @@ of developers, but at some point, you'll end up with an obscure error that
 doesn't show up in development, just production. You'll track the root cause
 down to two helper files containing a method with the same name. The order in
 which the helper modules are being autoloaded in production will determine which
-implementation for the method is being used -- last one wins.
+implementation for the method is being used—last one wins.
 
 This simple configuration line will allow common sense to once again prevail:
 `ProductsHelper` methods will be used for product views, but honey badger views

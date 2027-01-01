@@ -36,7 +36,7 @@ There are going to be a whole lot of changes between how Ransack works, and how 
 
 I'm still sorting those out.
 
-The most obvious, though, will be an attempt at decoupling the library from ActiveRecord as much as possible. I'm not intimately familiar with DataMapper internals, but my aim is to give someone who is familiar with DM the tools they need to make this happen, via a suitable [context](https://github.com/ernie/ransack/blob/master/lib/ransack/adapters/active_record/context.rb). To support this change, I won't be making any assumptions about what should be delegated to the underlying AR::Relation anymore -- because it may not even be a relation. You'll get at the search result object by calling @search.result, and you can do with it whatever you like. The goal of any adapter's context should be to return an object that makes sense for this adapter.
+The most obvious, though, will be an attempt at decoupling the library from ActiveRecord as much as possible. I'm not intimately familiar with DataMapper internals, but my aim is to give someone who is familiar with DM the tools they need to make this happen, via a suitable [context](https://github.com/ernie/ransack/blob/master/lib/ransack/adapters/active_record/context.rb). To support this change, I won't be making any assumptions about what should be delegated to the underlying AR::Relation anymore—because it may not even be a relation. You'll get at the search result object by calling @search.result, and you can do with it whatever you like. The goal of any adapter's context should be to return an object that makes sense for this adapter.
 
 Additionally, I'll be rethinking the way that associations and attributes are authorized for search, and how to approach custom search methods.
 
@@ -81,7 +81,7 @@ The biggest change, though, is the move toward enabling more complex search form
     <% end %>
 ```
 
-The bad news: nested attributes make for some seriously verbose parameters, which means we need to submit via POST instead of the more RESTfully-correct GET. :( The good news? Advanced search forms with functionality like this (excuse the ugly -- this is a proof of concept, not a fashion show):
+The bad news: nested attributes make for some seriously verbose parameters, which means we need to submit via POST instead of the more RESTfully-correct GET. :( The good news? Advanced search forms with functionality like this (excuse the ugly—this is a proof of concept, not a fashion show):
 
 This will allow you to provide advanced search form capabilities that are far beyond what is easily possible with MetaSearch, today.
 

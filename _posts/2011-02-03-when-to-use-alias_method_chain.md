@@ -91,7 +91,7 @@ When you call a method on an object, if that object's class contains a matching 
 
 So, how does a class get a new ancestor?
 
-The first way is obvious -- inheritance. For instance, Person implicitly inherits from Object, so it gets all the methods defined on Objects automatically. If we had used class Person < MyClass in our class definition, then we'd have inherited the methods of the MyClass class, which itself would inherit from either Object or another superclass, and so on.
+The first way is obvious—inheritance. For instance, Person implicitly inherits from Object, so it gets all the methods defined on Objects automatically. If we had used class Person < MyClass in our class definition, then we'd have inherited the methods of the MyClass class, which itself would inherit from either Object or another superclass, and so on.
 
 The second way is less obvious. Including a module into a class inserts that module as the most immediate ancestor of the class.
 

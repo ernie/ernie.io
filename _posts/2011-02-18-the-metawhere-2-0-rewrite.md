@@ -33,7 +33,7 @@ You get a MetaWhere that is:
 
 ## Modern
 
-MetaWhere 2.0 is being targeted from the start at ActiveRecord 3.1. Assuming that there isn't too much hackery involved in doing so, it will be backported to work with ActiveRecord 3.0.x, as far back as their joint ARel dependencies will allow. Its gemspec is no longer full of Jeweler crud -- it's a lean and mean bundler gem gemspec. It doesn't depend on Git submodules for vendored Rails/ARel during testing, instead using the Gemfile with Bundler to load up required dependencies before running RSpec. Speaking of which, MetaWhere 2.0 is being tested with RSpec and Machinist instead of Test::Unit/Shoulda and fixtures. Dropping the fixtures makes tests less brittle, and switching from Test::Unit to RSpec brings me in line with pretty much everyone else these days, making it easier for others to contribute tests. All of this will help it to be...
+MetaWhere 2.0 is being targeted from the start at ActiveRecord 3.1. Assuming that there isn't too much hackery involved in doing so, it will be backported to work with ActiveRecord 3.0.x, as far back as their joint ARel dependencies will allow. Its gemspec is no longer full of Jeweler crud—it's a lean and mean bundler gem gemspec. It doesn't depend on Git submodules for vendored Rails/ARel during testing, instead using the Gemfile with Bundler to load up required dependencies before running RSpec. Speaking of which, MetaWhere 2.0 is being tested with RSpec and Machinist instead of Test::Unit/Shoulda and fixtures. Dropping the fixtures makes tests less brittle, and switching from Test::Unit to RSpec brings me in line with pretty much everyone else these days, making it easier for others to contribute tests. All of this will help it to be...
 
 ## Well-tested
 
@@ -106,15 +106,15 @@ Check out these queries, straight from the test console (rake console in the gem
 As you might have noticed above, the DSL allows us to use more traditional Ruby operators for conditions:
 
 * == for equality
-* != for inequality -- Ruby 1.9 only, ^ is fallback for Ruby 1.8
+* != for inequality—Ruby 1.9 only, ^ is fallback for Ruby 1.8
 * =~ for matches (SQL LIKE)
-* !~ for does not match (SQL NOT LIKE) -- Ruby 1.9 only, no fallback provided for Ruby 1.8
+* !~ for does not match (SQL NOT LIKE)—Ruby 1.9 only, no fallback provided for Ruby 1.8
 * > for greater than
 * >= for greater than or equal to
 * < for less than
 * <= for less than or equal to
-* >> for inclusion (SQL IN) -- mnemonic: value >> [1,2,3] value is moving into the list
-* << for exclusion (SQL NOT IN) -- mnemonic: value << [1,2,3] value is moving out of the list
+* >> for inclusion (SQL IN)—mnemonic: value >> [1,2,3] value is moving into the list
+* << for exclusion (SQL NOT IN)—mnemonic: value << [1,2,3] value is moving out of the list
 
 We can also do some fun things with normal method calls, such as the polymorphic belongs_to example above, notable(Article) or a SQL function call via max(salary).
 

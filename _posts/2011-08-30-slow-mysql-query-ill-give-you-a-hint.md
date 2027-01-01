@@ -48,7 +48,7 @@ No rocket science here. Article has_many :comments and Comment belongs_to :artic
 
 ## Simple Select
 
-Now, let's say we want to do something really simple, like post a list of the 3 most recent comments on our blog's homepage. But we only want to include comments against published articles, just in case we make a mistake and need to "un-publish" one later -- we don't want comments against articles a person can't read showing up on our homepage!
+Now, let's say we want to do something really simple, like post a list of the 3 most recent comments on our blog's homepage. But we only want to include comments against published articles, just in case we make a mistake and need to "un-publish" one later—we don't want comments against articles a person can't read showing up on our homepage!
 
 ```ruby
     Comment.joins(:article).

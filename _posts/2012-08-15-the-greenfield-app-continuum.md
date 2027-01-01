@@ -16,7 +16,7 @@ My last post, [Persistence is a Solved Problem](/2012/07/17/persistence-is-a-sol
 
 > [@jeffreyiacono](https://twitter.com/jeffreyiacono) I'll see what I can do. It'll probably end up being a separate post if/when I get the time to write it :)
 > 
-> -- Ernie Miller (@erniemiller) [July 19, 2012](https://twitter.com/erniemiller/status/225950063229272064)
+> —Ernie Miller (@erniemiller) [July 19, 2012](https://twitter.com/erniemiller/status/225950063229272064)
 
 Anyway, better late than never, right? Here goes. Bear with me, this post is going to be heavy on philosophy and light on code.
 
@@ -50,7 +50,7 @@ Second, because of the Active Record pattern (particularly ActiveRecord, as impl
 [...]
 Another argument against Active Record is the fact that **it couples the object design to the database design.** This makes it more difficult to refactor either design as the project goes forward.
 
-(Incidentally, Martin recommends the Data Mapper pattern as an alternative that addresses these concerns. Thankfully, we have [a partial](http://solnic.eu/2012/01/10/ruby-datamapper-status.html) -- thanks for the correction, [@lsegal](http://twitter.com/lsegal) -- [implementation of this pattern](http://datamapper.org) in the Ruby world, too.)
+(Incidentally, Martin recommends the Data Mapper pattern as an alternative that addresses these concerns. Thankfully, we have [a partial](http://solnic.eu/2012/01/10/ruby-datamapper-status.html)—thanks for the correction, [@lsegal](http://twitter.com/lsegal)—[implementation of this pattern](http://datamapper.org) in the Ruby world, too.)
 
 So, the Active Record pattern excels for simple domain logic such as CRUD operations. It should come as no surprise, then, that following this particular well-worn path as we think about modeling our non-trivial application's domain may well end with us looking up to see a dark forest surrounds us, and the path has all but disappeared.
 
